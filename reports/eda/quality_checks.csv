@@ -1,0 +1,18 @@
+dataset,check,passed,detail
+robomimic,all attempts present,True,3900 attempts
+robomimic,equal attempt length,True,"all attempts are 150 steps, so length cannot leak the outcome"
+robomimic,no missing values,True,"NaN counts {'obj': 0, 'eef_pos': 0, 'eef_quat': 0, 'grip': 0, 'joint_pos': 0, 'joint_vel': 0, 'actions': 0}"
+robomimic,no constant columns,True,constant: none
+robomimic,no duplicate attempts,True,0 attempts with identical action sequences
+robomimic,end-effector quaternion sign flips,True,0 step-to-step sign flips; features use a sign-consistent quaternion
+robomimic,eef_quat vs eef_quat_site,True,median |dot| = 0.707 (1.0 = same rotation); site quaternion kept out of features to avoid duplication
+robomimic,object-state layout,True,can position = object[7:10] (median start height 0.860 m); object[0:7] is the relative pose
+armnetbench,episode count,True,2499 episodes in metadata
+armnetbench,frames match metadata length,True,0 episodes where frame count differs from 'length'
+armnetbench,"frames in order, no gaps",True,0 out-of-order or missing frames
+armnetbench,steady 20 Hz timing,True,"median step 0.0500 s, 0 irregular steps"
+armnetbench,no missing values,True,"NaN in state: 0, in action: 0"
+armnetbench,no constant joints,True,constant: none
+armnetbench,no duplicate episodes,True,0 episodes with identical first 2 s of joint data
+armnetbench,success label matches reward,True,0 episodes disagree
+armnetbench,label consistency,True,"{0: {'failure': 1532, 'suboptimal': 52, 'successful': 0}, 1: {'failure': 0, 'suboptimal': 0, 'successful': 915}}"
