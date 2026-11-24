@@ -1,0 +1,21 @@
+metric,value,source
+real arm: attempts kept,2047,armnetbench_episodes_clean.csv
+real arm: failure rate,0.7484,armnetbench_episodes_clean.csv
+"real arm: failure rate, lowest policy",0.536 (pi0.5),per policy
+"real arm: failure rate, highest policy",0.859 (smolvla),per policy
+"real arm: failure rate, lowest task",0.500 (Put the eye drops into the basket),per task
+"real arm: failure rate, highest task",1.000 (Push the Displayport cable into the cable holder on the white block),per task
+real arm: tasks with no success at all,1,per task
+"real arm: success length, median s",11.0,cut at completion
+"real arm: failure length, median s",24.15,runs until the operator stops it
+"real arm: failure time after 5 s, median s",19.15,time an alarm at 5 s could save
+"real arm: failure time after 5 s, 25th pct s",16.6875,
+"real arm: failure time after 5 s, 75th pct s",27.212500000000002,
+real arm: failures still running at 5 s,0.9993,
+simulator: attempts,3900,robomimic_attempts_clean.csv
+simulator: failure rate,0.8159,robomimic_attempts_clean.csv
+"simulator: failure rate, checkpoints 7-12 (0-based)",0.6028,within-policy set
+simulator: outcome type 'never lifted' (estimate),2646,to be checked on 30 replays (Task 06)
+simulator: outcome type 'success' (estimate),718,to be checked on 30 replays (Task 06)
+simulator: outcome type 'lifted then dropped' (estimate),461,to be checked on 30 replays (Task 06)
+"simulator: outcome type 'lifted, not placed' (estimate)",75,to be checked on 30 replays (Task 06)

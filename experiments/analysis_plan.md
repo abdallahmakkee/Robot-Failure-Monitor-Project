@@ -1,0 +1,227 @@
+# Analysis plan: one entry per experiment, written before it runs
+
+Fixed on 24 Nov 2026 (Task 01, Rasha), before any model or rule is scored. Each entry gives the question, the
+plot or table that answers it, and what each outcome means. Results that are not listed here as **primary** are
+labelled **secondary** in the report.
+
+To change an entry, add a dated note under it saying what changed and why. Never edit it silently, and never
+change it after that experiment has produced numbers. Cost weights and the deployment bar are in
+[`configs/costs_and_bar.json`](../configs/costs_and_bar.json), with reasons in
+[`reports/problem/problem_evidence.md`](../reports/problem/problem_evidence.md).
+
+## Shared definitions (apply to every entry)
+
+- **Failure = positive class.** *Detection* = share of failures with an alarm by the prediction time.
+  *False-alarm rate* = share of successes with an alarm by that time.
+- **Prediction times.** Can: steps 15, 30, 45, 60 (0.75, 1.5, 2.25, 3 s). Real arm: 2, 4, 5, 6, 8 s. Attempts that
+  already ended are dropped at that time.
+- **Threshold at a fixed false-alarm rate.** Chosen on validation folds only (nested CV), then applied unchanged
+  to the test fold. Detection is never read off the test fold's own curve.
+- **Best rule.** The rule with the highest validation-fold detection at the operating point, chosen per dataset
+  and per prediction time on training data. The report always shows the best rule, never the average rule. On the
+  real arm, rules get per-task thresholds.
+- **"Beats" (fixed now).** A paired bootstrap 95% interval of the detection difference (same attempts, 1,000
+  resamples by attempt) lies entirely above 0.
+- **"Clearly beats"** = beats, and the point difference is at least 5 percentage points.
+- **"Matches"** = the lower 95% bound of (candidate − reference) is no lower than −5 points.
+- ROC-AUC differences are tested with DeLong; everything else uses the paired bootstrap.
+- **Checkpoint numbers** are 0-based, as in `data/processed/robomimic_attempts_clean.csv`. The plan's table
+  checkpoints 10–13 are 9–12 here.
+- **Lockbox.** Opened once, on Dec 1, only for E1, E2, E17 and E18. No entry below is re-run on the lockbox
+  after it is opened.
+
+## Primary experiments
+
+### E1. Real arm, unseen policies (primary comparison 1)
+- **Question:** On the 2 lockbox policies, does the ML monitor (cheap sensors, no task input) catch more failures
+  at 5 s with 10% false alarms than the best rule given the task?
+- **Plot:** Detection vs false-alarm curves at 5 s, ML and best rule on one plot, with the 10% point marked and
+  its bootstrap interval. Beside it, the paired difference with its 95% interval. Secondary panel: the same at
+  2, 4, 6 and 8 s, and detection at the deployment bar's 2.1% false-alarm rate.
+- **Outcomes:**
+    - Interval above 0: ML beats rules on a real arm, the headline.
+    - Interval includes 0: no evidence ML is better. Decision table row: "Deploy the best rule".
+    - Interval below 0: the rule is better; say so first in the talk.
+
+### E2. Simulation, unseen checkpoints (primary comparison 2)
+- **Question:** On held-out Can checkpoints, does the adaptive monitor (A5) catch more failures by 2.25 s at 5%
+  false alarms than the best non-ML baseline, rule-based escalation (R9) included?
+- **Plot:** Detection vs false alarms at 2.25 s for A5, best rule, cheap-only and full-sensor models. Also a
+  bar of the paired difference with its interval, and precision after reweighting to 5%, 10% and 20% failures.
+- **Outcomes:**
+    - Interval above 0: the adaptive monitor beats rules on unseen policies.
+    - Includes 0: no gain over rules, so the decision table decides.
+    - Below 0: rules win in simulation; report beside E1.
+
+### E3. Closed loop in the simulator (primary comparison 3, if it runs; go/no-go Nov 28)
+- **Question:** With frozen disturbances (10–20% failure), does our monitor give more successful picks per hour
+  than no monitor, a timeout (R0) and the best rule? Four setups, same seeds, about 500 attempts each.
+- **Plot:** Successful picks per hour per setup with 95% intervals. Stacked bars of where time went: successful
+  cycles, failures needing a person, aborts that saved a pick, needless aborts.
+- **Outcomes:**
+    - Monitor above all three (intervals do not overlap the best rule): early warnings save real picks.
+    - Offline gains but no gain here: do not deploy; say whether alarms came too late (see E16) or retries were
+      no better.
+    - Not running by Nov 28: replace it with the offline replay estimate, labelled "estimate" everywhere.
+
+## Secondary experiments
+
+### E4. Within-policy upper bound
+- **Question:** Inside one checkpoint or policy (5-fold stratified CV × 3 seeds), how much better is ML than the
+  best rule? This is the best case.
+- **Plot:** ROC-AUC per prediction time, best rule against gradient-boosted trees, one panel per checkpoint
+  (Can 7–12) and per real-arm policy with enough of both outcomes, with fold spread.
+- **Outcomes:**
+    - The within-policy gain is much larger than the unseen-policy gain (E1, E2): the gap is the cost of a new
+      policy, so recommend retraining per policy.
+    - The two gains are similar: the monitor transfers.
+
+### E5. Random split, shown once on purpose (shortcut demonstration)
+- **Question:** How much does a random split overstate performance compared with leave-one-policy-out?
+- **Plot:** ROC-AUC under random split against leave-one-policy-out, side by side, for Lift and Can.
+- **Outcomes:**
+    - A large gap (as on Lift, 0.90–0.95 against 0.31–0.64): confirms why only unseen-policy splits are used.
+    - A small gap on Can: the policy shortcut is weaker there; report it, but no change to the protocol.
+
+### E6. Shortcut controls: policy fingerprint, action ablation, progress-only model
+- **Question:** Can a classifier tell which policy made an attempt from its first seconds? Does the monitor's
+  score fall without action features, or with progress features only?
+- **Plot:** Fingerprint accuracy per prediction time against chance (1/13 on Can, 1/7 on the real arm), before
+  and after fixes. Detection at the operating point for full features, without actions, and progress-only.
+- **Outcomes:**
+    - Fingerprint well above chance and a large drop without actions: the monitor partly recognises policies.
+      Leave-one-policy-out results are the honest ones, and a large drop goes in the limitations.
+    - Fingerprint near chance and a small drop: the monitor reads behaviour, not identity.
+
+### E7. Learning curve over number of training policies
+- **Question:** Does unseen-policy detection keep rising with more training checkpoints (2, 4, 6, 8, 10)?
+- **Plot:** Detection at 2.25 s and 5% false alarms against the number of training checkpoints, mean and
+  spread over draws.
+- **Outcomes:**
+    - Still rising at 10: more policies would help; this is a data limitation.
+    - Flat after a few: more policies would not help.
+
+### E8. Class balance
+- **Question:** With mostly-failure training data, which is best: no resampling with a validation threshold,
+  class weights, or undersampling?
+- **Plot:** PR-AUC and detection at the fixed false-alarm rate for the three options, per dataset.
+- **Outcomes:**
+    - Choose the best on validation folds only.
+    - If all three are within each other's intervals, keep the simplest (no resampling).
+
+### E9. Calibration
+- **Question:** After Platt or isotonic calibration fitted inside training folds, does a predicted risk mean
+  that risk, also on unseen policies?
+- **Plot:** Reliability diagrams (within-policy and unseen policy), with Brier score and expected calibration
+  error.
+- **Outcomes:**
+    - Well calibrated: risk percentages can be shown to operators, and the 9.1% cost threshold (1/11) is a valid
+      sanity check.
+    - Poorly calibrated on unseen policies: the dashboard shows risk bands, not exact percentages. A5, which
+      depends on calibrated risk, is flagged.
+
+### E10. ML ladder: does each step earn its place?
+- **Question:** Does each model (M1 logistic regression → M2 random forest → M3 gradient-boosted trees, plus M4
+  one-class and M5 sequence) beat the one below on validation folds, with the same 30-trial budget?
+- **Plot:** Detection at the operating point per model and tier (cheap, full), with intervals, in ladder order.
+- **Outcomes:**
+    - A step that does not beat the one below is dropped, and the simpler model is kept.
+    - M4 above M3 on unseen policies: success-only training generalises better.
+    - M5 above M3: step order adds information beyond summaries.
+
+### E11. Rules: which rule is strongest?
+- **Question:** Tuned on training folds only, which of R0–R9, S1 and T1 is best at each prediction time, with
+  and without task information?
+- **Plot:** Detection at the operating point for every rule, sorted, per dataset and time. Separately, the best
+  rule with and without per-task thresholds on the real arm.
+- **Outcomes:**
+    - The best rule is the baseline in E1–E3.
+    - A large with-task vs without-task gap confirms that ML without the task must be compared with rules given
+      the task.
+
+### E12. Adaptive monitor, cost curve and decision table
+- **Question:** At the same tracking budget, does the cost-based gate (A5) catch more failures than the
+  uncertainty band (A1) and random requests (A3)? How much tracking does the monitor need to match the
+  full-sensor model?
+- **Plot:** Detection at 2.25 s and 5% false alarms against the share of attempts requesting tracking. Lines for
+  A5, A1 and A3, with cheap-only and full-sensor as flat references.
+- **Outcomes (decision table, with "clearly beats" and "matches" as defined above):**
+
+| Result | Recommendation |
+|---|---|
+| Full clearly beats cheap-only, and A5 matches full at ≤ 30% tracking | Adaptive monitor (main hypothesis) |
+| Full clearly beats cheap-only, but A5 needs > 70% tracking to match | Always-on tracking, with its cost stated |
+| Full does not clearly beat cheap-only | Cheap-only monitor: tracking is not worth its cost here (a valid finding) |
+| No ML model beats the best rule on unseen policies (E1, E2) | Deploy the best rule; per-policy monitor if ML wins within-policy (E4) |
+| Offline gains but no picks-per-hour gain (E3) | Do not deploy; report why |
+
+  Between 30% and 70% tracking, report the cost curve and use the cost score (E17) at 10 : 1 : 0.2 to choose.
+  A5 not above A3: the gate adds nothing beyond spending budget.
+
+### E13. Imperfect sensors (plan test 3)
+- **Question:** With object-state noise, 100–300 ms delay and dropped frames (Task 02 wrapper) and small joint
+  noise, does the adaptive monitor keep at least 90% of its clean detection rate?
+- **Plot:** Detection at the operating point against noise level, delay and drop rate, one panel each, with the
+  90% line.
+- **Outcomes:**
+    - At or above 90% at the realistic setting (middle of each range): pass.
+    - Below: report the setting where it fails, and recommend the cheap-only fallback.
+
+### E14. Latency (plan test 4)
+- **Question:** Is the prediction time per step inside the Docker API on a laptop CPU under 10 ms?
+- **Plot:** Histogram of per-step latency with median, 95th and 99th percentile marked, and the 10 ms and
+  50 ms lines.
+- **Outcomes:**
+    - 99th percentile under 10 ms: pass.
+    - Median under 10 ms but 99th above: pass, not conclusive; report the tail.
+    - Median above 10 ms: fail; simplify the model or features.
+
+### E15. Error analysis by failure type, and the label check
+- **Question:**
+    - Are the automatic failure types right? Task 06: 30 watched replays, 10 per type.
+    - Which types does the monitor miss?
+    - Does object state help more for "lifted then dropped" than for "never lifted"? This was predicted in
+      advance.
+- **Plot:** Agreement table, automatic type against watched type. Detection per failure type for cheap-only
+  and full, with intervals. Five missed failures and five false alarms as case studies with risk curves and top
+  sensors.
+- **Outcomes:**
+    - Agreement of 27 or more out of 30: use the automatic types.
+    - Fewer: report per-type results only for the watched sample, and say so.
+    - Full minus cheap larger for "dropped" than for "never lifted": prediction confirmed. Otherwise, rejected.
+
+### E16. Is the warning early enough?
+- **Question:** For caught failures, is the lead time (failure time minus alarm time) at least the abort time
+  measured in Task 05?
+- **Plot:** Cumulative share of caught failures against lead time, with the measured abort time as a vertical
+  line, ML against best rule.
+- **Outcomes:**
+    - The share to the right of the line is the "saved share" used by the deployment bar (E18).
+    - Under 50%: alarms come too late to save most failures, and that is the headline limitation.
+    - On the real arm the failure moment is not recorded (failures run until the operator stops them). There, lead
+      time is measured on Can only, and the real arm uses time saved = attempt length − alarm time, labelled as an
+      upper bound.
+
+### E17. Cost score and its sensitivity
+- **Question:** What share of the no-monitor cost does each approach remove, at 10 : 1 : 0.2 and 5%, 10% and
+  20% failures? Does the ranking hold over the weight grid?
+- **Plot:** Cost saving against missed-failure weight (3–50, log axis), one line per approach, at 5% failures
+  and tracking 0.2. A small table for the other failure rates and tracking weights.
+- **Outcomes:**
+    - Same ranking for every missed-failure weight from 5 to 20: the conclusion is robust.
+    - The ranking flips inside that range: report the crossover weight, and that the recommendation depends on
+      the cell's reset cost.
+
+### E18. Deployment bar verdict
+- **Question:** Does the recommended monitor prevent at least 12 resets per shift with at most 6 false alarms per
+  hour in the reference cell (300 attempts per hour, 5% failures, 8-hour shift)?
+- **Plot:** Detection against false-alarm rate with the pass region shaded (`reports/problem/deployment_bar.png`)
+  and the monitor's lockbox point with its 95% box. Beside it, a table of resets prevented per shift, false alarms
+  per hour and net minutes per shift.
+- **Outcomes:**
+    - The verdict comes from `evaluation.costs.bootstrap_bar`, using the saved share from E16:
+        - **Clear pass:** recommend deployment in such a cell.
+        - **Pass, not conclusive:** recommend a supervised pilot, not deployment.
+        - **Fail:** not worth deploying as is; state which of X or Y failed.
+    - Fixed now: a fail on Y with a pass on X means the monitor needs a slower cell or a stricter threshold. It
+      does not mean it is useless.

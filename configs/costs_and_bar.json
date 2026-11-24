@@ -1,0 +1,47 @@
+{
+  "_about": "Task 01 (Rasha): cost weights and deployment bar, fixed on 2026-11-24 before any model or rule is scored. Read by evaluation/costs.py. Reasons and sources: reports/problem/problem_evidence.md. Do not edit after the Nov 25 sign-off; a change needs all three signatures and a note in reports/problem/problem_evidence.md.",
+  "version": "1.0",
+  "frozen_on": "2026-11-24",
+
+  "cost_weights": {
+    "_about": "Extra cost of each event compared with the correct decision, in units of one false alarm (about 11 s of cell time). Correct passes and caught failures cost 0.",
+    "missed_failure": 10.0,
+    "false_alarm": 1.0,
+    "tracking_request": 0.2
+  },
+
+  "sensitivity_grid": {
+    "_about": "Every cost result is also shown over this grid. The headline conclusion is called robust only if it holds for all missed_failure weights from 5 to 20 at tracking_request 0.2.",
+    "missed_failure": [3, 5, 10, 20, 50],
+    "tracking_request": [0.05, 0.1, 0.2, 0.5, 1.0],
+    "robust_if_holds_for_missed_failure": [5, 10, 20]
+  },
+
+  "reference_failure_rates": [0.05, 0.10, 0.20],
+
+  "reference_cell": {
+    "_about": "Cell used to turn detection and false-alarm rates into resets per shift and false alarms per hour.",
+    "attempts_per_hour": 300,
+    "failure_rate": 0.05,
+    "shift_hours": 8,
+    "reset_seconds": 90,
+    "false_alarm_seconds": 11,
+    "missed_failure_watch_seconds": 19
+  },
+
+  "deployment_bar": {
+    "_about": "Worth deploying if it prevents at least min_resets_prevented_per_shift resets per shift with at most max_false_alarms_per_hour false alarms per hour, in the reference cell.",
+    "min_resets_prevented_per_shift": 12,
+    "max_false_alarms_per_hour": 6,
+    "prevented_reset_requires_lead_time_at_least_abort_time": true
+  },
+
+  "primary_operating_points": {
+    "_about": "Copied from the plan (section 8), so code and plan agree.",
+    "real_arm": {"time_s": 5, "false_alarm_rate": 0.10},
+    "simulation_can": {"time_s": 2.25, "false_alarm_rate": 0.05},
+    "secondary_false_alarm_rates": [0.05, 0.10, 0.20]
+  },
+
+  "bootstrap": {"resamples": 1000, "unit": "attempt", "confidence": 0.95, "seed": 490}
+}

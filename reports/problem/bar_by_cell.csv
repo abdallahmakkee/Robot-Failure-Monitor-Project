@@ -1,0 +1,10 @@
+attempts_per_hour,failure_rate,failures_per_shift,max_false_alarm_rate,min_detection_rate,reference_cell
+150,0.05,60.0,0.0421,0.2,False
+150,0.1,120.0,0.0444,0.1,False
+150,0.2,240.0,0.05,0.05,False
+300,0.05,120.0,0.0211,0.1,True
+300,0.1,240.0,0.0222,0.05,False
+300,0.2,480.0,0.025,0.025,False
+600,0.05,240.0,0.0105,0.05,False
+600,0.1,480.0,0.0111,0.025,False
+600,0.2,960.0,0.0125,0.0125,False
