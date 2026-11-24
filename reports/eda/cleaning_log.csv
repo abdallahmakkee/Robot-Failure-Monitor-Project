@@ -1,0 +1,15 @@
+dataset,step,before,after,removed,note
+robomimic,raw attempts,3900,3900,0,13 checkpoints x 300
+robomimic,checkpoints with >=15 successes and >=15 failures (within-policy tests),3900,1800,2100,"checkpoints [7, 8, 9, 10, 11, 12]"
+robomimic,attempts still running at step 15 (eligible for a prediction there),3900,3900,0,already-successful attempts are excluded at that step
+robomimic,attempts still running at step 30 (eligible for a prediction there),3900,3900,0,already-successful attempts are excluded at that step
+robomimic,attempts still running at step 45 (eligible for a prediction there),3900,3899,1,already-successful attempts are excluded at that step
+robomimic,attempts still running at step 60 (eligible for a prediction there),3900,3817,83,already-successful attempts are excluded at that step
+armnetbench,raw episodes,2499,2499,0,
+armnetbench,remove teleoperated human demonstrations,2499,2099,400,not robot-policy attempts
+armnetbench,remove 'suboptimal' attempts,2099,2047,52,neither a clean success nor a failure
+armnetbench,attempts still running at 2 s (eligible for a prediction there),2047,2047,0,attempts that already ended are dropped at that time
+armnetbench,attempts still running at 4 s (eligible for a prediction there),2047,2047,0,attempts that already ended are dropped at that time
+armnetbench,attempts still running at 5 s (eligible for a prediction there),2047,2045,2,attempts that already ended are dropped at that time
+armnetbench,attempts still running at 6 s (eligible for a prediction there),2047,2035,12,attempts that already ended are dropped at that time
+armnetbench,attempts still running at 8 s (eligible for a prediction there),2047,1939,108,attempts that already ended are dropped at that time

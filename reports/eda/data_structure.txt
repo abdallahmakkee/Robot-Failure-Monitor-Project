@@ -1,0 +1,848 @@
+==============================================================================
+ROBOMIMIC CAN MG (simulator)
+==============================================================================
+File: data/raw/robomimic/v1.5/can/mg/low_dim_sparse_v15.hdf5  (1.10 GB)
+Top-level groups: ['data']
+data.attrs['env_args'] = {
+    "env_name": "PickPlaceCan",
+    "env_version": "1.5.1",
+    "type": 1,
+    "env_kwargs": {
+        "has_renderer": false,
+        "has_offscreen_renderer": false,
+        "ignore_done": true,
+        "use_object_obs": true,
+        "use_camera_obs": false,
+        "control_freq": 20,
+        "controller_configs": {
+            "type": "BASIC",
+            "body_parts": {
+                "right": {
+                    "type": "OSC_POSE",
+                    "input_max": 1,
+                    "input_min": -1,
+                    "output_max": [
+                        0.05,
+              
+data.attrs['total'] = np.int64(585000)
+Number of attempts: 3900
+First keys in numeric order: ['demo_1', 'demo_2', 'demo_3'] ... last: ['demo_3898', 'demo_3899', 'demo_3900']
+Keys in one attempt (demo_1): ['actions', 'dones', 'next_obs', 'obs', 'rewards', 'states']
+Attributes of one attempt (long values cut to 120 characters):
+  camera_info: {}
+  model_file: <?xml version='1.0' encoding='utf8'?>
+<mujoco model="base">
+  <compiler angle="radian" meshdir="meshes/" autolimits="tru
+  num_samples: 150
+  actions: shape (150, 7), dtype float32
+  dones: shape (150,), dtype int64
+  rewards: shape (150,), dtype float64
+  states: shape (150, 71), dtype float64
+Observation keys (shape, dtype, first-step values):
+  obs/object: shape (150, 14), dtype float64, step0 [-0.0, -0.123, 0.99, -1.0, 0.015, -0.027, 0.003, 0.138, -0.119, 0.86, 0.0, 0.0, 0.595, -0.804]
+  obs/robot0_eef_pos: shape (150, 3), dtype float64, step0 [-0.056, -0.116, 0.99]
+  obs/robot0_eef_quat: shape (150, 4), dtype float64, step0 [1.0, -0.015, 0.027, 0.003]
+  obs/robot0_eef_quat_site: shape (150, 4), dtype float32, step0 [0.7179999947547913, 0.6959999799728394, 0.017000000923871994, 0.020999999716877937]
+  obs/robot0_gripper_qpos: shape (150, 2), dtype float64, step0 [0.021, -0.021]
+  obs/robot0_gripper_qvel: shape (150, 2), dtype float64, step0 [0.0, 0.0]
+  obs/robot0_joint_pos: shape (150, 7), dtype float64, step0 [-0.033, 0.241, -0.004, -2.609, -0.015, 2.904, 0.794]
+  obs/robot0_joint_pos_cos: shape (150, 7), dtype float64, step0 [0.999, 0.971, 1.0, -0.861, 1.0, -0.972, 0.701]
+  obs/robot0_joint_pos_sin: shape (150, 7), dtype float64, step0 [-0.033, 0.239, -0.004, -0.508, -0.015, 0.236, 0.713]
+  obs/robot0_joint_vel: shape (150, 7), dtype float64, step0 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+Attempt length: min 150, max 150, unique [np.int64(150)]
+Successes: 718 of 3900 (18.4%)
+First success step: min 44, median 75, max 149
+Success rate by checkpoint (assumes 300 attempts per checkpoint, stored in order):
+  checkpoint  0:   0/300 = 0.0%
+  checkpoint  1:   0/300 = 0.0%
+  checkpoint  2:   0/300 = 0.0%
+  checkpoint  3:   0/300 = 0.0%
+  checkpoint  4:   0/300 = 0.0%
+  checkpoint  5:   0/300 = 0.0%
+  checkpoint  6:   3/300 = 1.0%
+  checkpoint  7:  24/300 = 8.0%
+  checkpoint  8:  31/300 = 10.3%
+  checkpoint  9: 130/300 = 43.3%
+  checkpoint 10: 132/300 = 44.0%
+  checkpoint 11: 195/300 = 65.0%
+  checkpoint 12: 203/300 = 67.7%
+
+==============================================================================
+ARMNETBENCH (real SO-101 arm)
+==============================================================================
+124 files. Folder tree (up to 80 entries):
+  data/chunk-000/file-000.parquet  (0.33 MB)
+  data/chunk-000/file-001.parquet  (0.38 MB)
+  data/chunk-000/file-002.parquet  (0.27 MB)
+  data/chunk-000/file-003.parquet  (0.33 MB)
+  data/chunk-000/file-004.parquet  (0.70 MB)
+  data/chunk-000/file-005.parquet  (0.37 MB)
+  data/chunk-000/file-006.parquet  (0.34 MB)
+  data/chunk-000/file-007.parquet  (0.36 MB)
+  data/chunk-000/file-008.parquet  (0.49 MB)
+  data/chunk-000/file-009.parquet  (0.42 MB)
+  data/chunk-000/file-010.parquet  (0.44 MB)
+  data/chunk-000/file-011.parquet  (0.36 MB)
+  data/chunk-000/file-012.parquet  (0.37 MB)
+  data/chunk-000/file-013.parquet  (0.17 MB)
+  data/chunk-000/file-014.parquet  (0.19 MB)
+  data/chunk-000/file-015.parquet  (0.37 MB)
+  data/chunk-000/file-016.parquet  (0.37 MB)
+  data/chunk-000/file-017.parquet  (0.37 MB)
+  data/chunk-000/file-018.parquet  (0.39 MB)
+  data/chunk-000/file-019.parquet  (0.38 MB)
+  data/chunk-000/file-020.parquet  (0.36 MB)
+  data/chunk-000/file-021.parquet  (0.36 MB)
+  data/chunk-000/file-022.parquet  (0.31 MB)
+  data/chunk-000/file-023.parquet  (0.39 MB)
+  data/chunk-000/file-024.parquet  (0.61 MB)
+  data/chunk-000/file-025.parquet  (0.72 MB)
+  data/chunk-000/file-026.parquet  (0.72 MB)
+  data/chunk-000/file-027.parquet  (0.21 MB)
+  data/chunk-000/file-028.parquet  (0.18 MB)
+  data/chunk-000/file-029.parquet  (0.64 MB)
+  data/chunk-000/file-030.parquet  (0.76 MB)
+  data/chunk-000/file-031.parquet  (0.94 MB)
+  data/chunk-000/file-032.parquet  (0.72 MB)
+  data/chunk-000/file-033.parquet  (0.45 MB)
+  data/chunk-000/file-034.parquet  (0.51 MB)
+  data/chunk-000/file-035.parquet  (0.38 MB)
+  data/chunk-000/file-036.parquet  (0.47 MB)
+  data/chunk-000/file-037.parquet  (0.53 MB)
+  data/chunk-000/file-038.parquet  (0.80 MB)
+  data/chunk-000/file-039.parquet  (0.71 MB)
+  data/chunk-000/file-040.parquet  (0.32 MB)
+  data/chunk-000/file-041.parquet  (0.27 MB)
+  data/chunk-000/file-042.parquet  (0.76 MB)
+  data/chunk-000/file-043.parquet  (0.87 MB)
+  data/chunk-000/file-044.parquet  (1.14 MB)
+  data/chunk-000/file-045.parquet  (0.41 MB)
+  data/chunk-000/file-046.parquet  (0.48 MB)
+  data/chunk-000/file-047.parquet  (0.51 MB)
+  data/chunk-000/file-048.parquet  (0.48 MB)
+  data/chunk-000/file-049.parquet  (0.50 MB)
+  data/chunk-000/file-050.parquet  (0.50 MB)
+  data/chunk-000/file-051.parquet  (0.54 MB)
+  data/chunk-000/file-052.parquet  (0.27 MB)
+  data/chunk-000/file-053.parquet  (0.21 MB)
+  data/chunk-000/file-054.parquet  (0.65 MB)
+  data/chunk-000/file-055.parquet  (0.77 MB)
+  data/chunk-000/file-056.parquet  (0.80 MB)
+  data/chunk-000/file-057.parquet  (0.76 MB)
+  data/chunk-000/file-058.parquet  (0.68 MB)
+  data/chunk-000/file-059.parquet  (0.36 MB)
+  data/chunk-000/file-060.parquet  (0.14 MB)
+  data/chunk-000/file-061.parquet  (0.19 MB)
+  data/chunk-000/file-062.parquet  (0.43 MB)
+  data/chunk-000/file-063.parquet  (0.45 MB)
+  data/chunk-000/file-064.parquet  (0.28 MB)
+  data/chunk-000/file-065.parquet  (0.21 MB)
+  data/chunk-000/file-066.parquet  (0.34 MB)
+  data/chunk-000/file-067.parquet  (0.54 MB)
+  data/chunk-000/file-068.parquet  (0.70 MB)
+  data/chunk-000/file-069.parquet  (0.66 MB)
+  data/chunk-000/file-070.parquet  (0.37 MB)
+  data/chunk-000/file-071.parquet  (0.26 MB)
+  data/chunk-000/file-072.parquet  (0.15 MB)
+  data/chunk-000/file-073.parquet  (0.23 MB)
+  data/chunk-000/file-074.parquet  (0.20 MB)
+  data/chunk-000/file-075.parquet  (0.22 MB)
+  data/chunk-000/file-076.parquet  (0.19 MB)
+  data/chunk-000/file-077.parquet  (0.31 MB)
+  data/chunk-000/file-078.parquet  (0.12 MB)
+  data/chunk-000/file-079.parquet  (0.02 MB)
+
+--- meta/ files ---
+[meta/episodes/chunk-000/file-000.parquet] 2499 rows x 125 columns
+  episode_index: int64, 2499 unique, first np.int64(0)
+  tasks: object, sequence of length 1, first ["Insert the colourful ring into the central wooden peg"]
+  length: int64, 689 unique, first np.int64(510)
+  data/chunk_index: int64, 1 unique, first np.int64(0)
+  data/file_index: int64, 120 unique, first np.int64(0)
+  dataset_from_index: int64, 2499 unique, first np.int64(0)
+  dataset_to_index: int64, 2499 unique, first np.int64(510)
+  videos/observation.images.front/chunk_index: int64, 1 unique, first np.int64(0)
+  videos/observation.images.front/file_index: int64, 143 unique, first np.int64(0)
+  videos/observation.images.front/from_timestamp: float64, 2237 unique, first np.float64(0.0)
+  videos/observation.images.front/to_timestamp: float64, 2368 unique, first np.float64(25.5)
+  videos/observation.images.top/chunk_index: int64, 1 unique, first np.int64(0)
+  videos/observation.images.top/file_index: int64, 180 unique, first np.int64(0)
+  videos/observation.images.top/from_timestamp: float64, 2172 unique, first np.float64(0.0)
+  videos/observation.images.top/to_timestamp: float64, 2331 unique, first np.float64(25.5)
+  videos/observation.images.wrist/chunk_index: int64, 1 unique, first np.int64(0)
+  videos/observation.images.wrist/file_index: int64, 183 unique, first np.int64(0)
+  videos/observation.images.wrist/from_timestamp: float64, 2145 unique, first np.float64(0.0)
+  videos/observation.images.wrist/to_timestamp: float64, 2306 unique, first np.float64(25.5)
+  stats/action/min: object, sequence of length 6, first [-13.686050415039062, -100.11186981201172, 57.148414611816406, 17.093082427978516, -9.596700668334961, 0.9455980658531189]
+  stats/action/max: object, sequence of length 6, first [-2.579019546508789, -10.478546142578125, 100.30956268310547, 69.2652587890625, -0.23349761962890625, 15.585152626037598]
+  stats/action/mean: object, sequence of length 6, first [-9.273123741149902, -41.02987289428711, 72.69598388671875, 34.86583709716797, -5.641934394836426, 7.509984970092773]
+  stats/action/std: object, sequence of length 6, first [3.2374353408813477, 37.45050048828125, 16.080425262451172, 21.62622833251953, 3.4222185611724854, 6.548839569091797]
+  stats/action/count: object, sequence of length 1, first [510]
+  stats/action/q01: object, sequence of length 6, first [-13.408152675628662, -99.67984008789062, 57.30465812683106, 17.448896598815917, -9.474792098999023, 1.027872335910797]
+  stats/action/q10: object, sequence of length 6, first [-12.744174003601074, -98.39090728759766, 60.23443794250488, 18.199132919311523, -8.997455596923828, 1.1456719636917114]
+  stats/action/q50: object, sequence of length 6, first [-10.707144737243652, -16.304710388183594, 62.75936508178711, 20.969475746154785, -7.317697048187256, 1.7097828388214111]
+  stats/action/q90: object, sequence of length 6, first [-4.516085624694824, -11.3748779296875, 98.26084899902344, 68.14877319335938, -0.8439788818359375, 14.976146697998047]
+  stats/action/q99: object, sequence of length 6, first [-3.5722102165222167, -10.560111618041992, 99.54949493408203, 69.0763946533203, -0.30297307968139653, 15.41796875]
+  stats/observation.state/min: object, sequence of length 6, first [-13.186813354492188, -99.29669952392578, 59.42856979370117, 17.406593322753906, -9.450549125671387, 1.2960436344146729]
+  stats/observation.state/max: object, sequence of length 6, first [-2.98901104927063, -11.560439109802246, 96.17582702636719, 75.42857360839844, -0.48351648449897766, 15.1432466506958]
+  stats/observation.state/mean: object, sequence of length 6, first [-9.30229377746582, -41.60661697387695, 72.70191955566406, 35.217529296875, -5.505183219909668, 7.179335117340088]
+  stats/observation.state/std: object, sequence of length 6, first [3.278050184249878, 37.24420166015625, 15.230536460876465, 21.776653289794922, 3.377824306488037, 6.143787860870361]
+  stats/observation.state/count: object, sequence of length 1, first [510]
+  stats/observation.state/q01: object, sequence of length 6, first [-13.186813354492188, -99.02442677815755, 59.51242698669434, 17.406593322753906, -9.450549125671387, 1.2960436344146729]
+  stats/observation.state/q10: object, sequence of length 6, first [-12.570865631103516, -98.32659040178571, 60.57140922546387, 18.02597713470459, -8.745979944864908, 1.2960436344146729]
+  stats/observation.state/q50: object, sequence of length 6, first [-10.901923043387276, -16.306976318359375, 62.591895739237465, 21.010918426513673, -7.253137241710316, 3.140491008758545]
+  stats/observation.state/q90: object, sequence of length 6, first [-4.5708353860037665, -12.2623291015625, 96.17062282562256, 68.04334004720052, -0.8357473487284646, 14.73598543802897]
+  stats/observation.state/q99: object, sequence of length 6, first [-3.2523173332214355, -11.57038329442342, 96.17530660629272, 69.01117161342076, -0.5718646049499512, 15.076212577819824]
+  stats/timestamp/min: object, sequence of length 1, first [0.0]
+  stats/timestamp/max: object, sequence of length 1, first [25.45]
+  stats/timestamp/mean: object, sequence of length 1, first [12.725]
+  stats/timestamp/std: object, sequence of length 1, first [7.361201781412235]
+  stats/timestamp/count: object, sequence of length 1, first [510]
+  stats/timestamp/q01: object, sequence of length 1, first [0.24991899990196395]
+  stats/timestamp/q10: object, sequence of length 1, first [2.5042799999196794]
+  stats/timestamp/q50: object, sequence of length 1, first [12.704639999999838]
+  stats/timestamp/q90: object, sequence of length 1, first [22.905000000079998]
+  stats/timestamp/q99: object, sequence of length 1, first [25.200081000098034]
+  stats/frame_index/min: object, sequence of length 1, first [0]
+  stats/frame_index/max: object, sequence of length 1, first [509]
+  stats/frame_index/mean: object, sequence of length 1, first [254.5]
+  stats/frame_index/std: object, sequence of length 1, first [147.22403562824474]
+  stats/frame_index/count: object, sequence of length 1, first [510]
+  stats/frame_index/q01: object, sequence of length 1, first [4.998379999901964]
+  stats/frame_index/q10: object, sequence of length 1, first [50.08559999991968]
+  stats/frame_index/q50: object, sequence of length 1, first [254.09279999999984]
+  stats/frame_index/q90: object, sequence of length 1, first [458.10000000008]
+  stats/frame_index/q99: object, sequence of length 1, first [504.00162000009806]
+  stats/episode_index/min: object, sequence of length 1, first [0]
+  stats/episode_index/max: object, sequence of length 1, first [0]
+  stats/episode_index/mean: object, sequence of length 1, first [0.0]
+  stats/episode_index/std: object, sequence of length 1, first [0.0]
+  stats/episode_index/count: object, sequence of length 1, first [510]
+  stats/episode_index/q01: object, sequence of length 1, first [3.9999999999994176e-16]
+  stats/episode_index/q10: object, sequence of length 1, first [3.999999999999417e-15]
+  stats/episode_index/q50: object, sequence of length 1, first [1.9999999999997088e-14]
+  stats/episode_index/q90: object, sequence of length 1, first [3.599999999999476e-14]
+  stats/episode_index/q99: object, sequence of length 1, first [3.9599999999994235e-14]
+  stats/index/min: object, sequence of length 1, first [0]
+  stats/index/max: object, sequence of length 1, first [509]
+  stats/index/mean: object, sequence of length 1, first [254.5]
+  stats/index/std: object, sequence of length 1, first [147.22403562824474]
+  stats/index/count: object, sequence of length 1, first [510]
+  stats/index/q01: object, sequence of length 1, first [4.998379999901964]
+  stats/index/q10: object, sequence of length 1, first [50.08559999991968]
+  stats/index/q50: object, sequence of length 1, first [254.09279999999984]
+  stats/index/q90: object, sequence of length 1, first [458.10000000008]
+  stats/index/q99: object, sequence of length 1, first [504.00162000009806]
+  stats/task_index/min: object, sequence of length 1, first [0]
+  stats/task_index/max: object, sequence of length 1, first [0]
+  stats/task_index/mean: object, sequence of length 1, first [0.0]
+  stats/task_index/std: object, sequence of length 1, first [0.0]
+  stats/task_index/count: object, sequence of length 1, first [510]
+  stats/task_index/q01: object, sequence of length 1, first [3.9999999999994176e-16]
+  stats/task_index/q10: object, sequence of length 1, first [3.999999999999417e-15]
+  stats/task_index/q50: object, sequence of length 1, first [1.9999999999997088e-14]
+  stats/task_index/q90: object, sequence of length 1, first [3.599999999999476e-14]
+  stats/task_index/q99: object, sequence of length 1, first [3.9599999999994235e-14]
+  stats/observation.images.front/min: object, sequence of length 3, first ["[array([0.])]", "[array([0.])]", "[array([0.])]"]
+  stats/observation.images.front/max: object, sequence of length 3, first ["[array([1.])]", "[array([1.])]", "[array([1.])]"]
+  stats/observation.images.front/mean: object, sequence of length 3, first ["[array([0.44710557])]", "[array([0.45575261])]", "[array([0.40166294])]"]
+  stats/observation.images.front/std: object, sequence of length 3, first ["[array([0.])]", "[array([0.])]", "[array([0.])]"]
+  stats/observation.images.front/count: object, sequence of length 1, first [8372160]
+  stats/observation.images.front/q01: object, sequence of length 3, first ["[array([0.03533226])]", "[array([0.05090783])]", "[array([0.05896671])]"]
+  stats/observation.images.front/q10: object, sequence of length 3, first ["[array([0.10591343])]", "[array([0.13329962])]", "[array([0.14913039])]"]
+  stats/observation.images.front/q50: object, sequence of length 3, first ["[array([0.47056576])]", "[array([0.44300301])]", "[array([0.3647167])]"]
+  stats/observation.images.front/q90: object, sequence of length 3, first ["[array([0.74903296])]", "[array([0.76473967])]", "[array([0.65495151])]"]
+  stats/observation.images.front/q99: object, sequence of length 3, first ["[array([0.99215275])]", "[array([0.99216125])]", "[array([0.99216107])]"]
+  stats/observation.images.top/min: object, sequence of length 3, first ["[array([0.])]", "[array([0.])]", "[array([0.])]"]
+  stats/observation.images.top/max: object, sequence of length 3, first ["[array([1.])]", "[array([1.])]", "[array([1.])]"]
+  stats/observation.images.top/mean: object, sequence of length 3, first ["[array([0.44503568])]", "[array([0.45564022])]", "[array([0.40073499])]"]
+  stats/observation.images.top/std: object, sequence of length 3, first ["[array([0.])]", "[array([0.])]", "[array([0.])]"]
+  stats/observation.images.top/count: object, sequence of length 1, first [8372160]
+  stats/observation.images.top/q01: object, sequence of length 3, first ["[array([0.07050232])]", "[array([0.10591888])]", "[array([0.1215009])]"]
+  stats/observation.images.top/q10: object, sequence of length 3, first ["[array([0.17249331])]", "[array([0.2235174])]", "[array([0.21971475])]"]
+  stats/observation.images.top/q50: object, sequence of length 3, first ["[array([0.45098221])]", "[array([0.41566037])]", "[array([0.36477966])]"]
+  stats/observation.images.top/q90: object, sequence of length 3, first ["[array([0.7018047])]", "[array([0.73727502])]", "[array([0.65883963])]"]
+  stats/observation.images.top/q99: object, sequence of length 3, first ["[array([0.94516904])]", "[array([0.99210531])]", "[array([0.99217117])]"]
+  stats/observation.images.wrist/min: object, sequence of length 3, first ["[array([0.])]", "[array([0.])]", "[array([0.])]"]
+  stats/observation.images.wrist/max: object, sequence of length 3, first ["[array([1.])]", "[array([1.])]", "[array([1.])]"]
+  stats/observation.images.wrist/mean: object, sequence of length 3, first ["[array([0.51319997])]", "[array([0.50905213])]", "[array([0.52030147])]"]
+  stats/observation.images.wrist/std: object, sequence of length 3, first ["[array([0.])]", "[array([0.])]", "[array([0.])]"]
+  stats/observation.images.wrist/count: object, sequence of length 1, first [7344000]
+  stats/observation.images.wrist/q01: object, sequence of length 3, first ["[array([0.00399666])]", "[array([0.0079359])]", "[array([-3.92156863e-13])]"]
+  stats/observation.images.wrist/q10: object, sequence of length 3, first ["[array([0.12949661])]", "[array([0.16065048])]", "[array([0.18032879])]"]
+  stats/observation.images.wrist/q50: object, sequence of length 3, first ["[array([0.48633974])]", "[array([0.46675597])]", "[array([0.50999083])]"]
+  stats/observation.images.wrist/q90: object, sequence of length 3, first ["[array([0.95695936])]", "[array([0.93720613])]", "[array([0.92142421])]"]
+  stats/observation.images.wrist/q99: object, sequence of length 3, first ["[array([0.99996188])]", "[array([0.99994658])]", "[array([0.99994289])]"]
+  meta/episodes/chunk_index: int64, 1 unique, first np.int64(0)
+  meta/episodes/file_index: int64, 3 unique, first np.int64(0)
+  success: int64, 2 unique, first np.int64(0)
+  success_class: str, 3 unique, first 'failure'
+  policy_repo_id: str, 67 unique, first 'villekuosmanen/armnetbench_ring_insert_diffusion'
+  policy_type: str, 8 unique, first 'diffusion'
+  value counts for tasks (8 distinct):
+      ["Insert the missing tool into the empty slot on the toolbox"]: 350
+      ["Put the eye drops on the shelf"]: 349
+      ["Push the Displayport cable into the cable holder on the white block"]: 320
+      ["Insert the colourful ring into the central wooden peg"]: 305
+      ["Stack the colouful blocks on top of each other"]: 305
+      ["Remove the small middle tool (3/8 Extension Bar 75mm) from the toolbox"]: 290
+      ["Put the eye drops into the basket"]: 290
+      ["Remove the power cable from cable holder"]: 290
+  value counts for data/chunk_index (1 distinct):
+      0: 2499
+  value counts for videos/observation.images.front/chunk_index (1 distinct):
+      0: 2499
+  value counts for videos/observation.images.top/chunk_index (1 distinct):
+      0: 2499
+  value counts for videos/observation.images.wrist/chunk_index (1 distinct):
+      0: 2499
+  value counts for stats/timestamp/min (1 distinct):
+      [0.0]: 2499
+  value counts for stats/frame_index/min (1 distinct):
+      [0]: 2499
+  value counts for stats/episode_index/std (1 distinct):
+      [0.0]: 2499
+  value counts for stats/task_index/min (1 distinct):
+      [0]: 2499
+  value counts for stats/task_index/max (1 distinct):
+      [0]: 2499
+  value counts for stats/task_index/mean (1 distinct):
+      [0.0]: 2499
+  value counts for stats/task_index/std (1 distinct):
+      [0.0]: 2499
+  value counts for stats/task_index/q01 (3 distinct):
+      [3.9999999999994176e-16]: 2336
+      [3.999999999999418e-16]: 101
+      [3.9999999999994167e-16]: 62
+  value counts for stats/task_index/q10 (2 distinct):
+      [3.999999999999417e-15]: 2296
+      [3.999999999999418e-15]: 203
+  value counts for stats/task_index/q50 (1 distinct):
+      [1.9999999999997088e-14]: 2499
+  value counts for stats/task_index/q90 (2 distinct):
+      [3.599999999999476e-14]: 2398
+      [3.5999999999994754e-14]: 101
+  value counts for stats/task_index/q99 (2 distinct):
+      [3.9599999999994235e-14]: 2183
+      [3.959999999999423e-14]: 316
+  value counts for stats/observation.images.front/max (1 distinct):
+      ["[array([1.])]", "[array([1.])]", "[array([1.])]"]: 2499
+  value counts for stats/observation.images.front/std (1 distinct):
+      ["[array([0.])]", "[array([0.])]", "[array([0.])]"]: 2499
+  value counts for stats/observation.images.top/max (1 distinct):
+      ["[array([1.])]", "[array([1.])]", "[array([1.])]"]: 2499
+  value counts for stats/observation.images.top/std (1 distinct):
+      ["[array([0.])]", "[array([0.])]", "[array([0.])]"]: 2499
+  value counts for stats/observation.images.wrist/min (2 distinct):
+      ["[array([0.])]", "[array([0.])]", "[array([0.])]"]: 2480
+      ["[array([0.01176471])]", "[array([0.00392157])]", "[array([0.])]"]: 19
+  value counts for stats/observation.images.wrist/max (1 distinct):
+      ["[array([1.])]", "[array([1.])]", "[array([1.])]"]: 2499
+  value counts for stats/observation.images.wrist/std (1 distinct):
+      ["[array([0.])]", "[array([0.])]", "[array([0.])]"]: 2499
+  value counts for meta/episodes/chunk_index (1 distinct):
+      0: 2499
+  value counts for meta/episodes/file_index (3 distinct):
+      0: 2394
+      1: 77
+      2: 28
+  value counts for success (2 distinct):
+      0: 1584
+      1: 915
+  value counts for success_class (3 distinct):
+      'failure': 1532
+      'successful': 915
+      'suboptimal': 52
+  value counts for policy_type (8 distinct):
+      'molmoact2': 480
+      'teleoperated': 400
+      'act': 330
+      'smolvla': 330
+      'diffusion': 240
+      'grootn1.7': 240
+      'pi0.5': 240
+      'pi0': 239
+
+[meta/info.json]
+{
+ "codebase_version": "v3.0",
+ "fps": 20,
+ "features": {
+  "action": {
+   "dtype": "float32",
+   "names": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+   ],
+   "shape": [
+    6
+   ]
+  },
+  "observation.state": {
+   "dtype": "float32",
+   "names": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+   ],
+   "shape": [
+    6
+   ]
+  },
+  "observation.images.front": {
+   "dtype": "video",
+   "shape": [
+    576,
+    1024,
+    3
+   ],
+   "names": [
+    "height",
+    "width",
+    "channels"
+   ],
+   "info": {
+    "video.height": 576,
+    "video.width": 1024,
+    "video.codec": "av1",
+    "video.pix_fmt": "yuv420p",
+    "video.is_depth_map": false,
+    "video.fps": 20,
+    "video.channels": 3,
+    "has_audio": false,
+    "video.extra_options": {},
+    "video.crf": null,
+    "video.fast_decode": null,
+    "video.preset": null,
+    "video.video_backend": "pyav",
+    "video.g": null
+   }
+  },
+  "observation.images.top": {
+   "dtype": "video",
+   "shape": [
+    576,
+    1024,
+    3
+   ],
+   "names": [
+    "height",
+    "width",
+    "channels"
+   ],
+   "info": {
+    "video.height": 576,
+    "video.width": 1024,
+    "video.codec": "av1",
+    "video.pix_fmt": "yuv420p",
+    "video.is_depth_map": false,
+    "video.fps": 20,
+    "video.channels": 3,
+    "has_audio": false,
+    "video.extra_options": {},
+    "video.crf": null,
+    "video.fast_decode": null,
+    "video.preset": null,
+    "video.video_backend": "pyav",
+    "video.g": null
+   }
+  },
+  "observation.images.wrist": {
+   "dtype": "video",
+   "shape": [
+    720,
+    1280,
+    3
+   ],
+   "names": [
+    "height",
+    "width",
+    "channels"
+   ],
+   "info": {
+    "video.height": 720,
+    "video.width": 1280,
+    "video.codec": "av1",
+    "video.pix_fmt": "yuv420p",
+    "video.is_depth_map": false,
+    "video.fps": 20,
+    "video.channels": 3,
+    "has_audio": false,
+    "video.extra_options": {},
+    "video.crf": null,
+    "video.fast_decode": null,
+    "video.preset": null,
+    "video.video_backend": "pyav",
+    "video.g": null
+   }
+  },
+  "timestamp": {
+   "dtype": "float32",
+   "shape": [
+    1
+   ],
+   "names": null
+  },
+  "frame_index": {
+   "dtype": "int64",
+   "shape": [
+    1
+   ],
+   "names": null
+  },
+  "episode_index": {
+   "dtype": "int64",
+   "shape": [
+    1
+   ],
+   "names": null
+  },
+  "index": {
+   "dtype": "int64",
+   "shape": [
+    1
+   ],
+   "names": null
+  },
+  "task_index": {
+   "dtype": "int64",
+   "shape": [
+    1
+   ],
+   "names": null
+  },
+  "next.reward": {
+   "dtype": "float32",
+   "shape": [
+    1
+   ],
+   "names": null
+  },
+  "next.done": {
+   "dtype": "bool",
+   "shape": [
+    1
+   ],
+   "names": null
+  }
+ },
+ "total_episodes": 2499,
+ "total_frames": 1127881,
+ "total_tasks": 8,
+ "chunks_size": 1000,
+ "data_files_size_in_mb": 100,
+ "video_files_size_in_mb": 200,
+ "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet",
+ "video_path": "videos/{video_key}/chunk-{chunk_index:03d}/file-{file_index:03d}.mp4",
+ "robot_type": "so-101",
+ "splits": {
+  "train": "0:2499"
+ }
+}
+
+[meta/stats.json]
+{
+ "next.done": {
+  "min": [
+   0.0
+  ],
+  "max": [
+   1.0
+  ],
+  "mean": [
+   0.002215659283856592
+  ],
+  "std": [
+   0.047018614868896594
+  ],
+  "count": [
+   1127881
+  ],
+  "q01": [
+   -1.000000013351432e-10
+  ],
+  "q10": [
+   -1.000000013351432e-10
+  ],
+  "q50": [
+   -1.000000013351432e-10
+  ],
+  "q90": [
+   -1.000000013351432e-10
+  ],
+  "q99": [
+   0.0001551309332663269
+  ]
+ },
+ "action": {
+  "min": [
+   -94.01449584960938,
+   -115.44058990478516,
+   -115.83919525146484,
+   -47.78022003173828,
+   -108.61538696289062,
+   -2.0891895294189453
+  ],
+  "max": [
+   63.19498825073242,
+   93.8440933227539,
+   115.72664642333984,
+   118.53665924072266,
+   155.38461303710938,
+   52.312599182128906
+  ],
+  "mean": [
+   -3.904279983312485,
+   -14.273754539870968,
+   28.939104290307643,
+   59.91596665952566,
+   18.66696124623138,
+   9.137355518600161
+  ],
+  "std": [
+   17.365515290531594,
+   39.745514719348925,
+   39.04047838351734,
+   21.448393239061044,
+   43.5848365855219,
+   9.901651707953391
+  ],
+  "count": [
+   1127881
+  ],
+  "q01": [
+   -19.09147305479943,
+   -99.00841525228012,
+   -2.471368500822739,
+   37.57609539056867,
+   -16.924642473669042,
+   0.69478642248189
+  ],
+  "q10": [
+   -14.500033330302962,
+   -55.664497704030765,
+   3.716703742213701,
+   46.75610862387817,
+   -3.0033431801688377,
+   1.1406098973279004
+  ],
+  "q50": [
+   -4.24199951704577,
+   -5.353667453868558,
+   23.602853113541112,
+   60.08687341178725,
+   21.449576149941787,
+   7.416685335313726
+  ],
+  "q90": [
+   7.275081529393302,
+   12.32499201721177,
+   62.01533364353187,
+   73.05300370002581,
+   35.74046743975256,
+   20.0464467096335
+  ],
+  "q99": [
+   13.173695670033352,
+   18.292916472552193,
+   95.348205847231,
+   80.19668946864674,
+   44.288007271570976,
+   23.782995407547233
+  ]
+ },
+ "next.reward": {
+  "min": [
+   0.0
+  ],
+  "max": [
+   1.0
+  ],
+  "mean": [
+   0.0008112557993939686
+  ],
+  "std": [
+   0.028470996978853625
+  ],
+  "count": [
+   1127881
+  ],
+  "q01": [
+   -2.2205045921489102e-11
+  ],
+  "q10": [
+   -2.2202245609484487e-11
+  ],
+  "q50": [
+   -2.2189799778352878e-11
+  ],
+  "q90": [
+   -2.2177353947221268e-11
+  ],
+  "q99": [
+   7.978126443350416e-05
+  ]
+ },
+ "observation.state": {
+  "min": [
+   -93.80220031738281,
+   -103.64835357666016,
+   -96.0,
+   -46.85714340209961,
+   -83.38461303710938,
+   0.47748976945877075
+  ],
+  "max": [
+   60.92307662963867,
+   88.48351287841797,
+   107.29669952392578,
+   101.18681335449219,
+   155.03297424316406,
+   52.046382904052734
+  ],
+  "mean": [
+   -3.8934452442376295,
+   -13.661497750851153,
+   30.56038161230194,
+   60.22008499598083,
+   18.516025685918606,
+   9.751455234938168
+  ],
+  "std": [
+   17.278980311243714,
+   40.50392711341942,
+   38.9349656519272,
+   21.275898730304256,
+   43.4122115379878,
+   9.483913594071556
+  ],
+  "count": [
+   1127881
+  ],
+  "q01": [
+   -18.840017920231226,
+   -99.46833754282125,
+   -0.17612451812106464,
+   38.250165412364396,
+   -16.880824861525998,
+   1.0576266430511039
+  ],
+  "q10": [
+   -14.440610227884344,
+   -56.649905111143276,
+   5.396749828585153,
+   47.140875778231134,
+   -3.4201224955537266,
+   1.5223230115012927
+  ],
+  "q50": [
+   -4.259964473264578,
+   -4.156255588264814,
+   24.992184726371832,
+   60.34187537581826,
+   21.368723451695683,
+   8.611700788008882
+  ],
+  "q90": [
+   7.302981093234253,
+   13.182791787278418,
+   63.97112875915783,
+   73.5896842559151,
+   35.64600301647462,
+   19.99721716494339
+  ],
+  "q99": [
+   13.084873275470656,
+   18.414501968679076,
+   96.48303863367941,
+   80.2492510936545,
+   43.87369436467208,
+   23.894442765214585
+  ]
+ },
+ "timestamp": {
+  "min": [
+   0.0
+  ],
+  "max": [
+   58.25
+  ],
+  "mean": [
+   14.069608388438219
+  ],
+  "std": [
+   10.726131214025031
+  ],
+  "count": [
+   1147055
+  ],
+  "q01": [
+   0.25530947103262774
+  ],
+  "q10": [
+   2.7919715395059668
+  ],
+  "q50": [
+   14.05907095368565
+  ],
+  "q90": [
+   25.343113381792453
+  ],
+  "q99": [
+   27.88356266178576
+  ]
+ },
+ "task_index": {
+  "min": [
+   0.0
+  ],
+  "max": [
+
+[meta/tasks.parquet] 8 rows x 1 columns
+  task_index: int64, 8 unique, first np.int64(0)
+  value counts for task_index (8 distinct):
+      0: 1
+      1: 1
+      2: 1
+      3: 1
+      4: 1
+      5: 1
+      6: 1
+      7: 1
+
+--- data/ files ---
+120 parquet files under data/
+[data/chunk-000/file-000.parquet (first 2000 rows)] 2000 rows x 9 columns
+  action: object, sequence of length 6, first [-4.91621208190918, -99.89688873291016, 100.30956268310547, 69.2652587890625, -0.6841621398925781, 0.9630510807037354]
+  observation.state: object, sequence of length 6, first [-3.164835214614868, -98.5054931640625, 95.03296661376953, 75.42857360839844, -3.5604395866394043, 9.004093170166016]
+  timestamp: float32, 515 unique, first np.float32(0.0)
+  frame_index: int64, 515 unique, first np.int64(0)
+  episode_index: int64, 5 unique, first np.int64(0)
+  index: int64, 2000 unique, first np.int64(0)
+  task_index: int64, 1 unique, first np.int64(0)
+  next.reward: float32, 2 unique, first np.float32(0.0)
+  next.done: bool, 2 unique, first np.False_
+  value counts for episode_index (5 distinct):
+      2: 515
+      0: 510
+      1: 421
+      4: 314
+      3: 240
+  value counts for task_index (1 distinct):
+      0: 2000
+  value counts for next.reward (2 distinct):
+      0.0: 1999
+      1.0: 1
+  value counts for next.done (2 distinct):
+      False: 1996
+      True: 4
+Total frames across data/: 1127881
+Distinct episodes (episode_index): 2499
