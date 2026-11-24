@@ -1,0 +1,8 @@
+# Same line endings on Windows and Mac, so files and checksums match for everyone.
+* text=auto eol=lf
+
+# Binary files: never touch their bytes.
+*.mp4 binary
+*.hdf5 binary
+*.parquet binary
+*.png binary

@@ -1,0 +1,21 @@
+# Files git must never upload.
+
+# Downloaded data: gigabytes, re-created with scripts/download_data.py
+data/
+*.hdf5
+*.parquet
+*.mp4
+*.part
+
+# Each person's private Python environment
+.venv/
+
+# Python and pytest temporary files
+__pycache__/
+.pytest_cache/
+
+# Large run outputs (summary tables go in reports/ instead)
+experiments/results/
+
+# Secrets
+.env
