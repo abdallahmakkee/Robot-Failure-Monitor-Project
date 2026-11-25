@@ -100,7 +100,7 @@ change it after that experiment has produced numbers. Cost weights and the deplo
 - **Outcomes:**
     - Still rising at 10: more policies would help; this is a data limitation.
     - Flat after a few: more policies would not help.
-
+Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints instead of 2, 4, 6, 8 and 10, because only 4 development checkpoints remain after the Nov 25 checkpoint decision (7, 9, 10, 12), so at most 3 can train while 1 is tested. Written before any numbers were produced.
 ### E8. Class balance
 - **Question:** With mostly-failure training data, which is best: no resampling with a validation threshold,
   class weights, or undersampling?
