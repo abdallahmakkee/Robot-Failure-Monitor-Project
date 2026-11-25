@@ -306,6 +306,7 @@ def run(times: list[int], model: str, trials: int, do_learning_curve: bool) -> N
         for tier in ("cheap", "full"):
             X_all, mode = T.features("robomimic", tier, t, arrays, meta.id)
             Xs[tier] = X_all[use]
+            assert np.isfinite(Xs[tier]).all(), "Can attempts are all 150 steps; no feature row should be missing"
             modes.add(mode)
         y, g, ids = meta.y.to_numpy()[use], meta.group.to_numpy()[use], meta.id.to_numpy()[use]
         stub = split_mode == "stub" or "stub" in modes

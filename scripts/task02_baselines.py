@@ -171,15 +171,14 @@ def summarise(X: np.ndarray) -> np.ndarray:
 
 
 def features(dataset: str, tier: str, steps: int, arrays: dict, ids: pd.Series) -> tuple[np.ndarray, str]:
-    """Team feature module if merged, otherwise the stub.
+    """Team feature module (features/build.py) if present, otherwise the stub.
 
-    Expected team interface (adjust only this function if Abdallah's differs):
-        features.build.build_features(dataset, tier, prefix_steps) -> DataFrame indexed by attempt id
+    Interface: features.build.build_features(dataset, tier, prefix_steps) -> DataFrame indexed by attempt id.
+    Attempts the module drops (the real arm ended before T) come back as NaN rows; callers drop them.
     """
-    try:
-        from features.build import build_features  # noqa: WPS433
-    except ImportError:
+    if not (ROOT / "features" / "build.py").exists():     # a real import error must not fall back silently
         return summarise(arrays[tier][:, :steps]), "stub"
+    from features.build import build_features  # noqa: WPS433
     df = build_features(dataset=dataset, tier=tier, prefix_steps=steps)
     return df.reindex(ids.to_numpy()).to_numpy(dtype=float), "team"
 
@@ -438,7 +437,7 @@ def run(dataset: str, trials: int, times: list | None, balances: list[str]) -> N
         for s in steps:
             X_all, feat_mode = features(dataset, tier, to_steps[s], arrays, meta.id)
             info["feature_mode"] = feat_mode
-            use = dev & eligible[s]
+            use = dev & eligible[s] & np.isfinite(X_all).all(1)      # rows the feature module dropped
             X, y, g, ids = X_all[use], meta.y.to_numpy()[use], meta.group.to_numpy()[use], meta.id.to_numpy()[use]
             for model in ["logreg", "rf"]:
                 opts = balances if s == head else [info["chosen_balance"][f"{tier}/{model}"]]

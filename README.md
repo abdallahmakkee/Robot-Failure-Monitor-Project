@@ -127,7 +127,8 @@ behind each alarm; whether warnings come early enough to stop in time (lead time
 1. **Data leakage.** Three leaks were found in the data and closed before training: attempt length gives the outcome away
    on the real arm (fixed early prefixes only), a random split lets the model recognise the policy (unseen-policy splits
    and a policy-fingerprint test), and step 0 of the simulator pose is junk (skipped). `tests/test_splits.py` fails if a
-   lockbox attempt enters development; *TODO:* the feature module's test that fails if a feature reads past time T.
+   lockbox attempt enters development; `tests/test_features.py` fails if any feature reads a step after time T, if a
+   real-arm attempt that ended before T is padded instead of dropped, or if a feature depends on attempt length.
 2. **Robustness and distribution shift.** A deployed monitor always meets a robot policy it has not seen; every number is
    measured that way, and the lockbox adds two never-touched policies. *TODO:* the drop from within-policy to unseen-policy
    detection (E4 vs E1) and the imperfect-sensor results (E13).
@@ -199,7 +200,7 @@ The frozen models are in `models/`, with their checksums in `configs/frozen_mode
 |---|---|
 | `configs/` | Frozen settings: costs and deployment bar, imperfect-sensor settings, frozen-model record |
 | `data/processed/`, `data/splits/` | Cleaned attempt lists and frozen splits (raw data is downloaded, never committed) |
-| `features/` | Shared feature module: summaries of the first T seconds of an attempt |
+| `features/` | Shared feature module (`build.py`: summaries of the first T steps; `predictions.py`: the shared prediction-file format) |
 | `models/` | Frozen final models |
 | `evaluation/` | Cost model and deployment bar, imperfect-sensor wrapper |
 | `experiments/` | `analysis_plan.md`: every experiment, written before it ran |
@@ -228,8 +229,8 @@ closed-loop stop-and-retry test. Cleaning steps with counts: `reports/eda/cleani
 
 | Person | Parts |
 |---|---|
-| Abdallah | Repository and environment, simulator and our robot policy, shared features, gradient-boosted trees, real-arm evaluation, API and Docker, lockbox run, review of the splits |
-| Christia | Data cleaning and EDA, frozen splits and data card, logistic regression and random forest, comparison table, adaptive monitor and cost curves, model selection and freeze, clean-machine reproduction, README |
+| Abdallah | Repository and environment, simulator and our robot policy, gradient-boosted trees, real-arm evaluation, API and Docker, lockbox run, review of the splits |
+| Christia | Data cleaning and EDA, frozen splits and data card, shared feature module and leakage tests, logistic regression and random forest, comparison table, adaptive monitor and cost curves, model selection and freeze, clean-machine reproduction, README |
 | Rasha | Problem evidence, cost model and deployment bar, imperfect-sensor wrapper, non-ML rules, one-class and sequence models, stop-and-retry loop, label checks, dashboard |
 
 Every decision with its reason is logged in the team plan (one "Explainable" tab per member):

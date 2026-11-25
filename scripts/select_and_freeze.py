@@ -169,6 +169,7 @@ def freeze_model(dataset: str, tier: str, model_name: str, trials: int) -> dict:
     X_all, feat_mode = T.features(dataset, tier, steps, arrays, meta.id)
     if feat_mode != "team":
         sys.exit("Refusing to freeze: the team feature module is not in place (features/build.py).")
+    use &= np.isfinite(X_all).all(1)                    # rows the feature module dropped (ended before T)
     X, y, g = X_all[use], meta.y.to_numpy()[use], meta.group.to_numpy()[use]
     info_f = T.OUT / f"run_info_{dataset}.json"
     bal = json.loads(info_f.read_text(encoding="utf-8"))["chosen_balance"][f"{tier}/{model}"] if info_f.exists() else "none"
