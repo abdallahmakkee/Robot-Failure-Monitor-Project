@@ -49,3 +49,11 @@ def test_folds_only_on_dev():
         fold_cols = [c for c in df.columns if c.startswith("fold_")]
         assert df.loc[df.split != "dev", fold_cols].isna().all().all(), f"{f.name}: fold set on a non-dev row"
         assert df.loc[df.split == "dev", "fold_unseen"].notna().all()
+
+
+def test_fold_task_is_the_task_on_dev_rows_only():
+    df = pd.read_csv(REAL)
+    dev = df.split == "dev"
+    assert (df.loc[dev, "fold_task"] == df.loc[dev, "task"]).all()
+    assert df.loc[~dev, "fold_task"].isna().all()
+    assert "fold_task" not in pd.read_csv(CAN).columns, "the simulator has one task, so no task folds"

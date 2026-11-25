@@ -225,3 +225,9 @@ change it after that experiment has produced numbers. Cost weights and the deplo
         - **Fail:** not worth deploying as is; state which of X or Y failed.
     - Fixed now: a fail on Y with a pass on X means the monitor needs a slower cell or a stricter threshold. It
       does not mean it is useless.
+
+### E19. Real arm, unseen task: leave-one-task-out - added Nov 25, before any result, at Abdallah's request
+- **Question:** On the development policies, does the ML monitor (cheap sensors, no task input) still catch failures at 5 s with 10 percent false alarms on a task it never trained on, compared with the best rule?
+- **Folds:** `fold_task` in `data/splits/armnetbench_splits.csv`, development rows only. Thresholds are chosen on the training tasks only. The best rule uses one threshold pooled over its training tasks, because a per-task threshold cannot be tuned for a task it has never seen.
+- **Plot:** Detection at 5 s and 10 percent false alarms per held-out task, ML against best rule, with bootstrap intervals. A task with 0 successes shows detection only; the data card lists which ones.
+- **Outcomes:** Close to the leave-one-policy-out development result: the monitor carries over to new tasks. Much lower: a new task needs some examples first; say so in the limitations. Secondary experiment; the lockbox is not used.
