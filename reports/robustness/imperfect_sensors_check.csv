@@ -1,0 +1,23 @@
+setting,factor,value,description,frames_lost_share,position_error_mm_median,rotation_error_deg_median,no_new_frame_at_step_15,mean_age_steps_at_step_15_hold,no_new_frame_at_step_30,mean_age_steps_at_step_30_hold,no_new_frame_at_step_45,mean_age_steps_at_step_45_hold,no_new_frame_at_step_60,mean_age_steps_at_step_60_hold
+clean,-,-,"noise 0 mm / 0 deg, delay 0 ms (0 steps), 0% frames lost (bursts of 1), joint noise 0 rad",0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+realistic,-,-,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3727,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,pos_noise_mm,0,"noise 0 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,0.0000,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,pos_noise_mm,5,"noise 5 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,7.6864,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,pos_noise_mm,10,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3727,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,pos_noise_mm,20,"noise 20 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,30.7454,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,rot_noise_deg,0,"noise 10 mm / 0 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3727,0.0000,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,rot_noise_deg,2.5,"noise 10 mm / 2.5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3727,3.8456,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,rot_noise_deg,5,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3727,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,rot_noise_deg,10,"noise 10 mm / 10 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3727,15.3824,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,delay_ms,0,"noise 10 mm / 5 deg, delay 0 ms (0 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3703,7.6908,0.1374,0.4142,0.1562,0.4549,0.1467,0.4377,0.1528,0.4618
+sweep,delay_ms,100,"noise 10 mm / 5 deg, delay 100 ms (2 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3702,7.6911,0.1492,2.4267,0.1528,2.4328,0.1436,2.4226,0.1551,2.4618
+sweep,delay_ms,200,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3727,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,delay_ms,300,"noise 10 mm / 5 deg, delay 300 ms (6 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3709,7.6921,0.1495,6.4089,0.1449,6.4405,0.1526,6.4664,0.1508,6.4308
+sweep,drop_rate,0,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 0% frames lost (bursts of 3), joint noise 0.001 rad",0.0000,15.3601,7.6897,0.0000,4.0000,0.0000,4.0000,0.0000,4.0000,0.0000,4.0000
+sweep,drop_rate,0.1,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 10% frames lost (bursts of 3), joint noise 0.001 rad",0.1003,15.3686,7.6918,0.0962,4.2729,0.0959,4.3038,0.0951,4.2805,0.1033,4.2936
+sweep,drop_rate,0.15,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3727,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,drop_rate,0.3,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 30% frames lost (bursts of 3), joint noise 0.001 rad",0.3000,15.3642,7.6895,0.3003,4.8486,0.3023,4.8972,0.2944,4.8910,0.3100,4.8928
+sweep,joint_noise_rad,0,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0 rad",0.1500,15.3727,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,joint_noise_rad,0.001,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.001 rad",0.1500,15.3727,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,joint_noise_rad,0.005,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.005 rad",0.1500,15.3727,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415
+sweep,joint_noise_rad,0.01,"noise 10 mm / 5 deg, delay 200 ms (4 steps), 15% frames lost (bursts of 3), joint noise 0.01 rad",0.1500,15.3727,7.6912,0.1474,4.4208,0.1464,4.4528,0.1428,4.4287,0.1526,4.4415

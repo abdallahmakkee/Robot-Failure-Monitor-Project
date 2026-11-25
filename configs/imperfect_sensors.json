@@ -1,0 +1,36 @@
+{
+  "_about": "Task 02 (Rasha): settings for the imperfect-sensor wrapper (evaluation/imperfect_sensors.py), fixed on 2026-11-24 before any monitor is tested with it. Used by experiment E13 and Task 08. Each sweep changes one factor and keeps the others at 'realistic'. Reasons: evaluation/IMPERFECT_SENSORS.md.",
+  "version": "1.0",
+  "frozen_on": "2026-11-24",
+  "control_hz": 20,
+  "seed": 490,
+
+  "realistic": {
+    "pos_noise_mm": 10.0,
+    "rot_noise_deg": 5.0,
+    "delay_ms": 200,
+    "drop_rate": 0.15,
+    "drop_burst_frames": 3.0,
+    "joint_noise_rad": 0.001
+  },
+
+  "clean": {
+    "pos_noise_mm": 0.0,
+    "rot_noise_deg": 0.0,
+    "delay_ms": 0,
+    "drop_rate": 0.0,
+    "drop_burst_frames": 1.0,
+    "joint_noise_rad": 0.0
+  },
+
+  "sweeps": {
+    "pos_noise_mm": [0, 5, 10, 20],
+    "rot_noise_deg": [0, 2.5, 5, 10],
+    "delay_ms": [0, 100, 200, 300],
+    "drop_rate": [0, 0.1, 0.15, 0.3],
+    "joint_noise_rad": [0, 0.001, 0.005, 0.01]
+  },
+
+  "pass_condition": "adaptive monitor keeps at least 90% of its clean detection rate at the 'realistic' setting (plan, section 6, test 3)",
+  "pass_fraction_of_clean_detection": 0.9
+}
