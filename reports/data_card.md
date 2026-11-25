@@ -73,11 +73,13 @@ Made by `scripts/make_splits.py` from the task 01 cleaned lists. Nothing in this
 ## Fold columns
 
 - `fold_unseen`: the held-out checkpoint or policy (main protocol, development rows only).
+- `fold_task` (real arm only): the held-out task for leave-one-task-out (E19), development rows only. Added Nov 25 at Abdallah's request; it adds a column and changes no row's split. What each task's fold can measure:
+- `Push the Displayport cable into the cable holder on the white block`: 0 successes in development (180 failures), so this fold measures detection only; it has no successes to raise a false alarm on.
 - `fold_within_s0..s2`: 5-fold stratified folds inside each checkpoint or policy with at least 15 of each outcome, three seeds (E4 within-policy upper bound). Empty where a group is too small.
 
 ## Checksums (SHA-256)
 
 - `robomimic_splits.csv`: `e5c548424e8c192f7b89c0b658f2e07d50be937f7da721e685d3273d1450eedc`
-- `armnetbench_splits.csv`: `bbdb54e513b1952760010e27deaedb947756c0df066d5ed83c27efde264e23cf`
+- `armnetbench_splits.csv`: `586aca68f90d39e19b11867adaf8ec64b10372a2d92de5d5ca5291cbc64d5f2d`
 
 Checked by: *Abdallah (pending)*

@@ -20,13 +20,15 @@ Rules (Tab 1, section 7, and Abdallah's Nov 25 decision on PR #1):
 
 Fold columns (only for dev rows; empty otherwise):
     fold_unseen      the held-out checkpoint or policy for leave-one-out (the main protocol)
+    fold_task        real arm only: the held-out task for leave-one-task-out (E19, "does it work on a task it
+                     has never seen?"; added Nov 25 at Abdallah's request; the split itself is unchanged)
     fold_within_s0, fold_within_s1, fold_within_s2
                      5-fold stratified folds inside each checkpoint or policy with >= 15 of each outcome,
                      three seeds (E4, within-policy upper bound); empty where a group is too small
 
 Writes:
     data/splits/robomimic_splits.csv      demo, checkpoint, success, split, fold_unseen, fold_within_s0..s2
-    data/splits/armnetbench_splits.csv    episode_index, policy_type, task, success, split, fold_unseen, fold_within_s0..s2
+    data/splits/armnetbench_splits.csv    episode_index, policy_type, task, success, split, fold_unseen, fold_task, fold_within_s0..s2
     reports/data_card.md                  counts per split, checkpoint, policy and task; the rules above; SHA-256 of both files
     data/splits/SHA256SUMS                checksums used by tests/test_splits.py to detect any later change
 
@@ -115,7 +117,24 @@ def real_splits() -> tuple[pd.DataFrame, list[str], pd.DataFrame]:
     picks, table = real_lockbox_policies(df)
     df["split"] = np.where(df.policy_type.isin(picks), "lockbox", "dev")
     df["fold_unseen"] = df.policy_type.where(df.split == "dev")
+    df["fold_task"] = df.task.where(df.split == "dev")         # leave-one-task-out (E19), dev rows only
     return within_folds(df, "policy_type"), picks, table
+
+
+def task_fold_notes(real: pd.DataFrame) -> list[str]:
+    """Which held-out-task folds can measure what, computed from the data, never typed by hand."""
+    c = counts(real[real.split == "dev"], ["task"])
+    notes = []
+    for r in c.itertuples(index=False):
+        if r.successes == 0:
+            notes.append(f"- `{r.task}`: 0 successes in development ({r.attempts} failures), so this fold measures "
+                         "detection only; it has no successes to raise a false alarm on.")
+        elif r.failures == 0:
+            notes.append(f"- `{r.task}`: 0 failures in development, so this fold measures false alarms only.")
+        elif min(r.successes, r.failures) < MIN_EACH:
+            notes.append(f"- `{r.task}`: only {r.successes} successes and {r.failures} failures in development; "
+                         "its fold result will have a very wide interval.")
+    return notes or ["- Every task has enough successes and failures in development to measure both."]
 
 
 def csv_bytes(df: pd.DataFrame) -> bytes:
@@ -165,6 +184,9 @@ def data_card(can: pd.DataFrame, real: pd.DataFrame, picks: list[str], ptable: p
         md(t), "", md(counts(real, ["split"])), "", md(counts(real, ["task", "split"])), "",
         "## Fold columns\n",
         "- `fold_unseen`: the held-out checkpoint or policy (main protocol, development rows only).",
+        "- `fold_task` (real arm only): the held-out task for leave-one-task-out (E19), development rows only. Added "
+        "Nov 25 at Abdallah's request; it adds a column and changes no row's split. What each task's fold can measure:",
+        *task_fold_notes(real),
         f"- `fold_within_s0..s2`: 5-fold stratified folds inside each checkpoint or policy with at least {MIN_EACH} of each outcome, "
         "three seeds (E4 within-policy upper bound). Empty where a group is too small.\n",
         "## Checksums (SHA-256)\n",
