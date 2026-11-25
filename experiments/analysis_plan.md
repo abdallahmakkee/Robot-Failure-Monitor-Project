@@ -225,11 +225,3 @@ Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints
         - **Fail:** not worth deploying as is; state which of X or Y failed.
     - Fixed now: a fail on Y with a pass on X means the monitor needs a slower cell or a stricter threshold. It
       does not mean it is useless.
-
-### E7 change - Nov 25, 2026 - Christia
-
-- What changed: the E7 learning curve uses only the development checkpoints 7, 9, 10 and 12. Each one is held out in turn, and the model is trained on every combination of 1, 2 or 3 of the other three.
-- Not used: lockbox checkpoints 8 and 11, the 20 percent holdout, and the excluded checkpoints 0 to 6.
-- Why: the project rules allow no newly generated simulator data, and the lockbox stays sealed until the final test, so 4 development checkpoints is all E7 can use.
-- Thresholds are set on the training checkpoints only, at the 5 percent false-alarm operating point, so the held-out checkpoint never tunes anything.
-- Code: scripts/task03_adaptive.py, function learning_curve. Output: reports/task03/learning_curve_robomimic.csv and .png.
