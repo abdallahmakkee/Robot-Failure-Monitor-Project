@@ -1,0 +1,1890 @@
+{
+  "dataset": "robomimic",
+  "split_mode": "team",
+  "trials": 30,
+  "seed": 490,
+  "primary_false_alarm_rate": 0.05,
+  "bar_false_alarm_rate": 0.021052631578947368,
+  "folds": [
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "none",
+      "test_group": "7",
+      "params": {
+        "C": 0.022371969424038095
+      },
+      "calibration": "platt",
+      "validation_detection": 0.481878878608466,
+      "thresholds": {
+        "fa05": 0.8571740958472864,
+        "fa10": 0.7311958432691115,
+        "fa20": 0.5353984656155136,
+        "bar": 0.928553695638157
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "none",
+      "test_group": "9",
+      "params": {
+        "C": 0.3528140382399627
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.40690964483765185,
+      "thresholds": {
+        "fa05": 0.9719590592576541,
+        "fa10": 0.8892518982989411,
+        "fa20": 0.6285775508643057,
+        "bar": 0.9966320215684273
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "none",
+      "test_group": "10",
+      "params": {
+        "C": 0.05700228442300735
+      },
+      "calibration": "platt",
+      "validation_detection": 0.40642282554047265,
+      "thresholds": {
+        "fa05": 0.9318949806338408,
+        "fa10": 0.8926331797927132,
+        "fa20": 0.754501917032423,
+        "bar": 0.969969238679825
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "none",
+      "test_group": "12",
+      "params": {
+        "C": 0.006420235679127367
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4483549447333468,
+      "thresholds": {
+        "fa05": 0.8975228271964776,
+        "fa10": 0.8325838621481373,
+        "fa20": 0.7241920161916938,
+        "bar": 0.9286574517233391
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "7",
+      "params": {
+        "C": 0.015687201886879127
+      },
+      "calibration": "platt",
+      "validation_detection": 0.47293978823829574,
+      "thresholds": {
+        "fa05": 0.8227952962219462,
+        "fa10": 0.7334008152550284,
+        "fa20": 0.5205289719415404,
+        "bar": 0.899586904682927
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "9",
+      "params": {
+        "C": 0.19412074150628714
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.40351035171052724,
+      "thresholds": {
+        "fa05": 0.9524638032753223,
+        "fa10": 0.7313783684868372,
+        "fa20": 0.49380861113357877,
+        "bar": 0.9908422810894492
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "10",
+      "params": {
+        "C": 0.053152931169995005
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4143413775766717,
+      "thresholds": {
+        "fa05": 0.8653405603791299,
+        "fa10": 0.8044565522715315,
+        "fa20": 0.6043535147711777,
+        "bar": 0.9362697054986894
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "12",
+      "params": {
+        "C": 0.005481239774595443
+      },
+      "calibration": "platt",
+      "validation_detection": 0.45416300848697694,
+      "thresholds": {
+        "fa05": 0.7906786475804237,
+        "fa10": 0.6707662338624393,
+        "fa20": 0.5271621362728959,
+        "bar": 0.8221278858800136
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "C": 0.029366736113980614
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4706979806848112,
+      "thresholds": {
+        "fa05": 0.8560597220240159,
+        "fa10": 0.7228881829865899,
+        "fa20": 0.5586510626229008,
+        "bar": 0.9105738528668906
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "C": 0.19412074150628714
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.36725872897953665,
+      "thresholds": {
+        "fa05": 0.94777503089915,
+        "fa10": 0.6724895894372457,
+        "fa20": 0.3540994614807271,
+        "bar": 0.978975510505938
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "C": 0.2559025477037475
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4199346405228758,
+      "thresholds": {
+        "fa05": 0.9261858493461264,
+        "fa10": 0.8122889421689132,
+        "fa20": 0.603962403649269,
+        "bar": 0.9655947363133339
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "C": 0.014478724345269844
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4380276220706423,
+      "thresholds": {
+        "fa05": 0.7922986701800532,
+        "fa10": 0.6386241170792186,
+        "fa20": 0.5114202906109396,
+        "bar": 0.839427296988879
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "none",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 16,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.49245664588070204,
+      "thresholds": {
+        "fa05": 0.77322461367859,
+        "fa10": 0.6872677274930954,
+        "fa20": 0.5600633285531119,
+        "bar": 0.8265787272668856
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "none",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 4,
+        "max_features": 0.3
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.3163068518643584,
+      "thresholds": {
+        "fa05": 0.8872248626373628,
+        "fa10": 0.7960765762015765,
+        "fa20": 0.5934846209346211,
+        "bar": 0.9490751099777417
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "none",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "max_features": 0.6
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.1982780291603821,
+      "thresholds": {
+        "fa05": 0.9127851635828937,
+        "fa10": 0.8539850877224986,
+        "fa20": 0.7634772668911365,
+        "bar": 0.936981972605441
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "none",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 4,
+        "min_samples_leaf": 10,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4077829179892393,
+      "thresholds": {
+        "fa05": 0.8867094089141302,
+        "fa10": 0.8446360025050478,
+        "fa20": 0.7460878950654198,
+        "bar": 0.9135642829735716
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "weights",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "min_samples_leaf": 10,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4674281308390176,
+      "thresholds": {
+        "fa05": 0.7788182507811794,
+        "fa10": 0.7196431127345929,
+        "fa20": 0.5664660273274844,
+        "bar": 0.8061412287859612
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "weights",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 0.3
+      },
+      "calibration": "platt",
+      "validation_detection": 0.33628614093934556,
+      "thresholds": {
+        "fa05": 0.91,
+        "fa10": 0.7940000000000004,
+        "fa20": 0.6580000000000001,
+        "bar": 0.9695789473684214
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "weights",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.21336098541980894,
+      "thresholds": {
+        "fa05": 0.8956698272762841,
+        "fa10": 0.8384148128396531,
+        "fa20": 0.7052848427464223,
+        "bar": 0.9385952437321035
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "weights",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.42854168073658855,
+      "thresholds": {
+        "fa05": 0.8804826671471248,
+        "fa10": 0.7859349172283695,
+        "fa20": 0.676462460131705,
+        "bar": 0.9227436068196448
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 16,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.46206092463774645,
+      "thresholds": {
+        "fa05": 0.7621618596681098,
+        "fa10": 0.6989052849927851,
+        "fa20": 0.5625693306693306,
+        "bar": 0.8246358709273192
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 8,
+        "min_samples_leaf": 3,
+        "max_features": 0.6
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.36924352595994386,
+      "thresholds": {
+        "fa05": 0.8077835050790486,
+        "fa10": 0.6869381166230194,
+        "fa20": 0.5086047619047619,
+        "bar": 0.8939640187891926
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.25370789341377575,
+      "thresholds": {
+        "fa05": 0.7712378859201084,
+        "fa10": 0.7233822761224218,
+        "fa20": 0.6190961068056485,
+        "bar": 0.8043535961965282
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 45,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 8,
+        "min_samples_leaf": 4,
+        "max_features": 0.6
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.4216924427635578,
+      "thresholds": {
+        "fa05": 0.8004459864652362,
+        "fa10": 0.7051346551229754,
+        "fa20": 0.5330376939816455,
+        "bar": 0.860566828185799
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 15,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "7",
+      "params": {
+        "C": 5.419223741266373
+      },
+      "calibration": "platt",
+      "validation_detection": 0.14640785514358823,
+      "thresholds": {
+        "fa05": 0.970977504017212,
+        "fa10": 0.9357594861724273,
+        "fa20": 0.8518147532401625,
+        "bar": 0.9898741957575107
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 15,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "9",
+      "params": {
+        "C": 0.274365446579088
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.19032664730645418,
+      "thresholds": {
+        "fa05": 0.911657449134974,
+        "fa10": 0.8460112520647239,
+        "fa20": 0.6918795955875525,
+        "bar": 0.9438141365553956
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 15,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "10",
+      "params": {
+        "C": 0.0010935433620931525
+      },
+      "calibration": "platt",
+      "validation_detection": 0.15962795374560082,
+      "thresholds": {
+        "fa05": 0.6989703816491661,
+        "fa10": 0.6621731096387312,
+        "fa20": 0.6079027270408973,
+        "bar": 0.7341287925140519
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 15,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "12",
+      "params": {
+        "C": 0.0010355569041498335
+      },
+      "calibration": "platt",
+      "validation_detection": 0.2607015825848135,
+      "thresholds": {
+        "fa05": 0.6957017383760787,
+        "fa10": 0.6545746754394947,
+        "fa20": 0.6091272332230765,
+        "bar": 0.7209983408831033
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 15,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 16,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.17786163451220519,
+      "thresholds": {
+        "fa05": 0.6733649122807018,
+        "fa10": 0.6330196078431374,
+        "fa20": 0.5700529496780974,
+        "bar": 0.7172982456140352
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 15,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "min_samples_leaf": 20,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.17845913719487028,
+      "thresholds": {
+        "fa05": 0.6390653014997149,
+        "fa10": 0.6051372044712906,
+        "fa20": 0.5524518637913123,
+        "bar": 0.6651843752160376
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 15,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 16,
+        "min_samples_leaf": 17,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.15560583207642031,
+      "thresholds": {
+        "fa05": 0.709762489124319,
+        "fa10": 0.6812564448684834,
+        "fa20": 0.6313092201688084,
+        "bar": 0.7513730471565689
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 15,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "min_samples_leaf": 10,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.2404183831971365,
+      "thresholds": {
+        "fa05": 0.7055795703125539,
+        "fa10": 0.679512241517143,
+        "fa20": 0.6241344653396472,
+        "bar": 0.7473765528270819
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 30,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "7",
+      "params": {
+        "C": 0.02330747613479971
+      },
+      "calibration": "platt",
+      "validation_detection": 0.28266660663499993,
+      "thresholds": {
+        "fa05": 0.8094413031254134,
+        "fa10": 0.7531016824939647,
+        "fa20": 0.6536640925510102,
+        "bar": 0.8940039215182812
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 30,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "9",
+      "params": {
+        "C": 11.65359235566964
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.20336102293960065,
+      "thresholds": {
+        "fa05": 0.9892654330749572,
+        "fa10": 0.9575080523158634,
+        "fa20": 0.8294740953927736,
+        "bar": 0.9992607349867781
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 30,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "10",
+      "params": {
+        "C": 0.006420235679127367
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.22228506787330318,
+      "thresholds": {
+        "fa05": 0.7747709341469053,
+        "fa10": 0.7191857384271534,
+        "fa20": 0.6489514648533927,
+        "bar": 0.8556294946388864
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 30,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "12",
+      "params": {
+        "C": 1.0668204951878986
+      },
+      "calibration": "platt",
+      "validation_detection": 0.24923178226514486,
+      "thresholds": {
+        "fa05": 0.9663331145005792,
+        "fa10": 0.9245955104268393,
+        "fa20": 0.8242768800442856,
+        "bar": 0.9893842262702169
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 30,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "min_samples_leaf": 14,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.3553874668887838,
+      "thresholds": {
+        "fa05": 0.7283471510640075,
+        "fa10": 0.6800009273460825,
+        "fa20": 0.6260200187002076,
+        "bar": 0.7802811685436157
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 30,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.26376413558151923,
+      "thresholds": {
+        "fa05": 0.698240242522755,
+        "fa10": 0.6379372736291821,
+        "fa20": 0.5641959012108649,
+        "bar": 0.7555331023586329
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 30,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "min_samples_leaf": 20,
+        "max_features": "sqrt"
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.1863373554550025,
+      "thresholds": {
+        "fa05": 0.7096815629697758,
+        "fa10": 0.6597357170167428,
+        "fa20": 0.5875209832034071,
+        "bar": 0.7754142229705302
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 30,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 9,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.25048963328155605,
+      "thresholds": {
+        "fa05": 0.7453560706034273,
+        "fa10": 0.6980605339108062,
+        "fa20": 0.583123858482149,
+        "bar": 0.7923204339651886
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 60,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "7",
+      "params": {
+        "C": 0.05700228442300735
+      },
+      "calibration": "platt",
+      "validation_detection": 0.6533086828301929,
+      "thresholds": {
+        "fa05": 0.8234378065628163,
+        "fa10": 0.643809632946775,
+        "fa20": 0.43064850116362724,
+        "bar": 0.9506126309530002
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 60,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "9",
+      "params": {
+        "C": 0.03115156938445229
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.41822561401139097,
+      "thresholds": {
+        "fa05": 0.8730781014704915,
+        "fa10": 0.7104626641039312,
+        "fa20": 0.38619888238236805,
+        "bar": 0.9547856984915363
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 60,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "10",
+      "params": {
+        "C": 0.095386399762479
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4077425842131725,
+      "thresholds": {
+        "fa05": 0.9371642886578073,
+        "fa10": 0.8309904794859463,
+        "fa20": 0.5411199882431174,
+        "bar": 0.9674190261754444
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 60,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "12",
+      "params": {
+        "C": 0.07245078168758627
+      },
+      "calibration": "platt",
+      "validation_detection": 0.5855873348191171,
+      "thresholds": {
+        "fa05": 0.9017764162522304,
+        "fa10": 0.7015995580462134,
+        "fa20": 0.4542199871910642,
+        "bar": 0.9386113911933261
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 60,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 16,
+        "min_samples_leaf": 3,
+        "max_features": 0.3
+      },
+      "calibration": "platt",
+      "validation_detection": 0.6881514373832195,
+      "thresholds": {
+        "fa05": 0.772249735449735,
+        "fa10": 0.5980736892736894,
+        "fa20": 0.406823015873016,
+        "bar": 0.839847813979393
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 60,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 16,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.5375573114818066,
+      "thresholds": {
+        "fa05": 0.7643583333333331,
+        "fa10": 0.6235412698412698,
+        "fa20": 0.39147936507936526,
+        "bar": 0.8690385964912282
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 60,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 16,
+        "min_samples_leaf": 4,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4619783810960281,
+      "thresholds": {
+        "fa05": 0.8625806797369298,
+        "fa10": 0.5955428113553117,
+        "fa20": 0.44914657911532935,
+        "bar": 0.9125312191463507
+      }
+    },
+    {
+      "tier": "cheap",
+      "t": 60,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.5227679475923549,
+      "thresholds": {
+        "fa05": 0.7909640151515152,
+        "fa10": 0.6612632575757578,
+        "fa20": 0.40258122370145544,
+        "bar": 0.8519357109674295
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "none",
+      "test_group": "7",
+      "params": {
+        "C": 0.018716811390678652
+      },
+      "calibration": "platt",
+      "validation_detection": 0.5266821998604264,
+      "thresholds": {
+        "fa05": 0.8312535861045689,
+        "fa10": 0.7168272715499977,
+        "fa20": 0.5367823249274611,
+        "bar": 0.9169190551119862
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "none",
+      "test_group": "9",
+      "params": {
+        "C": 0.12254027219259568
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.42658502359994904,
+      "thresholds": {
+        "fa05": 0.9571439376959059,
+        "fa10": 0.8249618140785906,
+        "fa20": 0.5887952122526284,
+        "bar": 0.9823365334012718
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "none",
+      "test_group": "10",
+      "params": {
+        "C": 0.10422361518505387
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4200603318250377,
+      "thresholds": {
+        "fa05": 0.9380280638035082,
+        "fa10": 0.8922733007398472,
+        "fa20": 0.7727197758334113,
+        "bar": 0.9662983441174139
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "none",
+      "test_group": "12",
+      "params": {
+        "C": 0.00545555415312239
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4577030008329393,
+      "thresholds": {
+        "fa05": 0.8835061902512487,
+        "fa10": 0.8318078632311484,
+        "fa20": 0.7244970190554009,
+        "bar": 0.9194184469616193
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "7",
+      "params": {
+        "C": 0.018418978084964288
+      },
+      "calibration": "platt",
+      "validation_detection": 0.5057339621650421,
+      "thresholds": {
+        "fa05": 0.8246516001859209,
+        "fa10": 0.7077311523799462,
+        "fa20": 0.5341599592632086,
+        "bar": 0.9004894163270889
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "9",
+      "params": {
+        "C": 0.09882604788735427
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.4295228232892851,
+      "thresholds": {
+        "fa05": 0.9339792211788053,
+        "fa10": 0.7145071607995316,
+        "fa20": 0.42330712944630966,
+        "bar": 0.9718634205160599
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "10",
+      "params": {
+        "C": 0.02621970834971964
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4249622926093514,
+      "thresholds": {
+        "fa05": 0.8281368703060239,
+        "fa10": 0.7602051904639304,
+        "fa20": 0.6189448200848897,
+        "bar": 0.8939938851789944
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "weights",
+      "test_group": "12",
+      "params": {
+        "C": 0.004269854874359632
+      },
+      "calibration": "platt",
+      "validation_detection": 0.45766641903604155,
+      "thresholds": {
+        "fa05": 0.7726440379218154,
+        "fa10": 0.6757855701893745,
+        "fa20": 0.5344868061406887,
+        "bar": 0.8131348176512471
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "C": 0.02365382515223734
+      },
+      "calibration": "platt",
+      "validation_detection": 0.49606604984129127,
+      "thresholds": {
+        "fa05": 0.8329918344240882,
+        "fa10": 0.7281283000698751,
+        "fa20": 0.5333242999529548,
+        "bar": 0.8940116627527174
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "C": 0.2381128912974765
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.43351868110428243,
+      "thresholds": {
+        "fa05": 0.9456353044508092,
+        "fa10": 0.7007852897195864,
+        "fa20": 0.34146219954624973,
+        "bar": 0.9740572141292237
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "C": 0.012287562178611131
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4648692810457516,
+      "thresholds": {
+        "fa05": 0.7835838115275221,
+        "fa10": 0.6687679944458069,
+        "fa20": 0.5665214902102176,
+        "bar": 0.8544435222061002
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "C": 0.023244147272241285
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4587244771617028,
+      "thresholds": {
+        "fa05": 0.7483721964634277,
+        "fa10": 0.6636868140087003,
+        "fa20": 0.49505961062963266,
+        "bar": 0.8799761378198817
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "none",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 6,
+        "max_features": 0.3
+      },
+      "calibration": "platt",
+      "validation_detection": 0.5092411246932756,
+      "thresholds": {
+        "fa05": 0.7780451982077949,
+        "fa10": 0.6965154336203877,
+        "fa20": 0.5338490248485606,
+        "bar": 0.8520505628525878
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "none",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 16,
+        "min_samples_leaf": 13,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.3902696172230851,
+      "thresholds": {
+        "fa05": 0.923157518714395,
+        "fa10": 0.838525447897582,
+        "fa20": 0.6233491742322047,
+        "bar": 0.949578956871855
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "none",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 0.3
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.26483157365510307,
+      "thresholds": {
+        "fa05": 0.91,
+        "fa10": 0.86,
+        "fa20": 0.71,
+        "bar": 0.95
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "none",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 16,
+        "min_samples_leaf": 13,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4248187794061367,
+      "thresholds": {
+        "fa05": 0.9151955739436457,
+        "fa10": 0.8553930230584244,
+        "fa20": 0.7166260720178221,
+        "bar": 0.9379865743553418
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "weights",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 6,
+        "max_features": 0.3
+      },
+      "calibration": "platt",
+      "validation_detection": 0.4925298094744978,
+      "thresholds": {
+        "fa05": 0.7838137611312945,
+        "fa10": 0.7041946526385755,
+        "fa20": 0.5153483254513761,
+        "bar": 0.8609401364036698
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "weights",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "min_samples_leaf": 9,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.416282088801843,
+      "thresholds": {
+        "fa05": 0.8626029529121334,
+        "fa10": 0.7821601209755086,
+        "fa20": 0.5802026156966348,
+        "bar": 0.9003997284397152
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "weights",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 16,
+        "min_samples_leaf": 12,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.2885243841126194,
+      "thresholds": {
+        "fa05": 0.8169821666389829,
+        "fa10": 0.7652563969001017,
+        "fa20": 0.6775588925044196,
+        "bar": 0.8534713561644589
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "weights",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 16,
+        "min_samples_leaf": 7,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.42169807073231125,
+      "thresholds": {
+        "fa05": 0.8245995299214595,
+        "fa10": 0.7801811952109255,
+        "fa20": 0.6411960579910964,
+        "bar": 0.8801374684848107
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "min_samples_leaf": 13,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.5003386161200033,
+      "thresholds": {
+        "fa05": 0.8052556655355434,
+        "fa10": 0.7076294998507614,
+        "fa20": 0.5533985306312813,
+        "bar": 0.8466940708838411
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 4,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.42902381005980655,
+      "thresholds": {
+        "fa05": 0.7973243871880971,
+        "fa10": 0.7110644355491146,
+        "fa20": 0.48324418043536127,
+        "bar": 0.869200235461929
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 16,
+        "min_samples_leaf": 20,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.32780291603821016,
+      "thresholds": {
+        "fa05": 0.7762481229627073,
+        "fa10": 0.7358135085869841,
+        "fa20": 0.6188624236727652,
+        "bar": 0.8399425075940674
+      }
+    },
+    {
+      "tier": "full",
+      "t": 45,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 8,
+        "min_samples_leaf": 13,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.42527464487517164,
+      "thresholds": {
+        "fa05": 0.7906401806598405,
+        "fa10": 0.7147552396581683,
+        "fa20": 0.5111449295479752,
+        "bar": 0.8506862879101348
+      }
+    },
+    {
+      "tier": "full",
+      "t": 15,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "C": 2.2675640394494327
+      },
+      "calibration": "platt",
+      "validation_detection": 0.17887279289825384,
+      "thresholds": {
+        "fa05": 0.9591758205675276,
+        "fa10": 0.9257397677179483,
+        "fa20": 0.8218676995096669,
+        "bar": 0.9920030183529012
+      }
+    },
+    {
+      "tier": "full",
+      "t": 15,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "C": 0.40139198605327053
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.17859045646578572,
+      "thresholds": {
+        "fa05": 0.8422582937531332,
+        "fa10": 0.7610619759598697,
+        "fa20": 0.621155857022748,
+        "bar": 0.9474006980320269
+      }
+    },
+    {
+      "tier": "full",
+      "t": 15,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "C": 0.0010355569041498335
+      },
+      "calibration": "platt",
+      "validation_detection": 0.18596028154851685,
+      "thresholds": {
+        "fa05": 0.6751164853055991,
+        "fa10": 0.639192541750866,
+        "fa20": 0.5923764850776183,
+        "bar": 0.7018443409317358
+      }
+    },
+    {
+      "tier": "full",
+      "t": 15,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "C": 0.001059236668215321
+      },
+      "calibration": "platt",
+      "validation_detection": 0.24889691812431058,
+      "thresholds": {
+        "fa05": 0.662836476810181,
+        "fa10": 0.6344900137385318,
+        "fa20": 0.5901820416518567,
+        "bar": 0.6851280876953759
+      }
+    },
+    {
+      "tier": "full",
+      "t": 15,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "max_features": 0.6
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.15929121361518203,
+      "thresholds": {
+        "fa05": 0.6702136581277167,
+        "fa10": 0.6298650402751917,
+        "fa20": 0.571385382929684,
+        "bar": 0.7642455392719051
+      }
+    },
+    {
+      "tier": "full",
+      "t": 15,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": null,
+        "min_samples_leaf": 20,
+        "max_features": "sqrt"
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.1776261978193497,
+      "thresholds": {
+        "fa05": 0.644609391147876,
+        "fa10": 0.612698321950066,
+        "fa20": 0.5572347832654776,
+        "bar": 0.669330288818454
+      }
+    },
+    {
+      "tier": "full",
+      "t": 15,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.19683257918552036,
+      "thresholds": {
+        "fa05": 0.727009983314025,
+        "fa10": 0.6927829799768156,
+        "fa20": 0.6400759329079974,
+        "bar": 0.7688094600373153
+      }
+    },
+    {
+      "tier": "full",
+      "t": 15,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 8,
+        "min_samples_leaf": 19,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.27446478017154047,
+      "thresholds": {
+        "fa05": 0.7050177750034275,
+        "fa10": 0.6792718426380793,
+        "fa20": 0.613879815358547,
+        "bar": 0.7312388941395955
+      }
+    },
+    {
+      "tier": "full",
+      "t": 30,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "C": 0.14725146668259811
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.32914518658592407,
+      "thresholds": {
+        "fa05": 0.8810055102787333,
+        "fa10": 0.8215341911731809,
+        "fa20": 0.6818725674430669,
+        "bar": 0.9569466419436751
+      }
+    },
+    {
+      "tier": "full",
+      "t": 30,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "C": 6.012486870511958
+      },
+      "calibration": "platt",
+      "validation_detection": 0.2603723464127327,
+      "thresholds": {
+        "fa05": 0.9905877046056052,
+        "fa10": 0.9581564901860649,
+        "fa20": 0.7163187453450343,
+        "bar": 0.9989347904220518
+      }
+    },
+    {
+      "tier": "full",
+      "t": 30,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "C": 7.948706609118451
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.2494343891402715,
+      "thresholds": {
+        "fa05": 0.9996020923802191,
+        "fa10": 0.9975191939464771,
+        "fa20": 0.9824049418349966,
+        "bar": 0.9999583479466948
+      }
+    },
+    {
+      "tier": "full",
+      "t": 30,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "C": 0.0011286842572243254
+      },
+      "calibration": "platt",
+      "validation_detection": 0.2634198914927624,
+      "thresholds": {
+        "fa05": 0.6486793277906313,
+        "fa10": 0.6160576310452769,
+        "fa20": 0.5342350181059156,
+        "bar": 0.6941585780801975
+      }
+    },
+    {
+      "tier": "full",
+      "t": 30,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 16,
+        "max_features": 0.3
+      },
+      "calibration": "platt",
+      "validation_detection": 0.3433886375062846,
+      "thresholds": {
+        "fa05": 0.7394727351850612,
+        "fa10": 0.6810813756033206,
+        "fa20": 0.5984823012557279,
+        "bar": 0.7921073206724145
+      }
+    },
+    {
+      "tier": "full",
+      "t": 30,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "min_samples_leaf": 12,
+        "max_features": 0.3
+      },
+      "calibration": "platt",
+      "validation_detection": 0.3167008096771047,
+      "thresholds": {
+        "fa05": 0.7010602999676082,
+        "fa10": 0.6615953200739128,
+        "fa20": 0.5971360352277653,
+        "bar": 0.7313638208413238
+      }
+    },
+    {
+      "tier": "full",
+      "t": 30,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 16,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.19419306184012067,
+      "thresholds": {
+        "fa05": 0.771121445356759,
+        "fa10": 0.6716656956777317,
+        "fa20": 0.5944951266999255,
+        "bar": 0.8172032057124159
+      }
+    },
+    {
+      "tier": "full",
+      "t": 30,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "min_samples_leaf": 20,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.2789108754868193,
+      "thresholds": {
+        "fa05": 0.7578909913642905,
+        "fa10": 0.6834062986309076,
+        "fa20": 0.583323608335158,
+        "bar": 0.7959070864632309
+      }
+    },
+    {
+      "tier": "full",
+      "t": 60,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "C": 0.029366736113980614
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.6704758635180057,
+      "thresholds": {
+        "fa05": 0.7598874118528876,
+        "fa10": 0.6041359260982917,
+        "fa20": 0.3883157928239334,
+        "bar": 0.9193363787819958
+      }
+    },
+    {
+      "tier": "full",
+      "t": 60,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "C": 0.002536784682803962
+      },
+      "calibration": "isotonic",
+      "validation_detection": 0.5272881444962217,
+      "thresholds": {
+        "fa05": 0.7435028855140745,
+        "fa10": 0.6406594164837763,
+        "fa20": 0.39980136154840656,
+        "bar": 0.8246485034916979
+      }
+    },
+    {
+      "tier": "full",
+      "t": 60,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "C": 0.027978204593584327
+      },
+      "calibration": "platt",
+      "validation_detection": 0.5067873303167421,
+      "thresholds": {
+        "fa05": 0.8401588135247288,
+        "fa10": 0.683490505251122,
+        "fa20": 0.4480849597248201,
+        "bar": 0.8932590678561694
+      }
+    },
+    {
+      "tier": "full",
+      "t": 60,
+      "model": "logreg",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "C": 0.033578891307127816
+      },
+      "calibration": "platt",
+      "validation_detection": 0.6208803268724252,
+      "thresholds": {
+        "fa05": 0.8460992239487407,
+        "fa10": 0.6588143721549029,
+        "fa20": 0.3632802556525957,
+        "bar": 0.878515599974508
+      }
+    },
+    {
+      "tier": "full",
+      "t": 60,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "7",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 9,
+        "max_features": 0.3
+      },
+      "calibration": "platt",
+      "validation_detection": 0.6709945746381217,
+      "thresholds": {
+        "fa05": 0.7968852018846877,
+        "fa10": 0.5997825613982289,
+        "fa20": 0.3515609056081818,
+        "bar": 0.897422528721812
+      }
+    },
+    {
+      "tier": "full",
+      "t": 60,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "9",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "calibration": "platt",
+      "validation_detection": 0.6310716402902531,
+      "thresholds": {
+        "fa05": 0.7624640422185318,
+        "fa10": 0.6431263942175705,
+        "fa20": 0.34568694285876966,
+        "bar": 0.8812456816243647
+      }
+    },
+    {
+      "tier": "full",
+      "t": 60,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "10",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 20,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.5267094017094017,
+      "thresholds": {
+        "fa05": 0.7804723320488558,
+        "fa10": 0.6481584913459209,
+        "fa20": 0.3533098224068547,
+        "bar": 0.9137489271546001
+      }
+    },
+    {
+      "tier": "full",
+      "t": 60,
+      "model": "rf",
+      "balance": "undersample",
+      "test_group": "12",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 9,
+        "max_features": 0.6
+      },
+      "calibration": "platt",
+      "validation_detection": 0.6175598253078499,
+      "thresholds": {
+        "fa05": 0.8241157621738485,
+        "fa10": 0.705636055268305,
+        "fa20": 0.3131169208807042,
+        "bar": 0.8929759600330248
+      }
+    }
+  ],
+  "chosen_balance": {
+    "cheap/logreg": "weights",
+    "cheap/rf": "undersample",
+    "full/logreg": "undersample",
+    "full/rf": "undersample"
+  },
+  "feature_mode": "team",
+  "minutes": 47.0
+}

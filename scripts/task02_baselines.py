@@ -266,7 +266,11 @@ def fit_calibrator(s, y, method):
         m = LogisticRegression(C=1e6, max_iter=1000).fit(_logit(s)[:, None], y)
         return lambda z: m.predict_proba(_logit(z)[:, None])[:, 1]
     iso = IsotonicRegression(out_of_bounds="clip", y_min=0, y_max=1).fit(s, y)
-    return iso.predict
+    # Isotonic regression is a step function, so many attempts share one calibrated risk. A threshold that falls
+    # on such a step then silences the whole block at once (found Nov 26: cheap-only fell to 1.5% false alarms
+    # instead of 5% in task 03). A tiny strictly increasing term keeps the raw-score order inside each step;
+    # it moves no risk by more than 1e-6, so Brier, ECE and the reliability diagram are unchanged.
+    return lambda z: iso.predict(z) + 1e-6 * np.asarray(z, dtype=float)
 
 
 def choose_calibrator(s, y, g):

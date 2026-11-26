@@ -323,8 +323,13 @@ def run(times: list[int], model: str, trials: int, do_learning_curve: bool) -> N
             pv, pt = {}, {}
             for tier in ("cheap", "full"):
                 oof, _, test_raw, params, bal = r[tier]
-                pv[tier], cal = cross_calibrated(oof[ok], y_v, g_v)
-                pt[tier] = cal(test_raw)
+                # One calibrator (fitted on the training checkpoints' out-of-fold scores) maps BOTH the validation
+                # and the test scores. Fixed Nov 26: validation risks used to be cross-calibrated (each group by a
+                # calibrator fitted on the others) while test risks used the all-groups calibrator, so thresholds
+                # chosen on one scale were applied to another (cheap-only alarmed on 1.5% of successes, not 5%).
+                # With one strictly increasing map, a threshold at 5% on validation equals task 02's raw-score threshold.
+                _, cal = T.choose_calibrator(oof[ok], y_v, g_v)
+                pv[tier], pt[tier] = cal(oof[ok]), cal(test_raw)
             rows, vrows, info = run_fold(pv["cheap"], pv["full"], y_v, pt["cheap"], pt["full"], y[te], str(test_grp), ids[te])
             info.update({"params_cheap": r["cheap"][3], "balance_cheap": r["cheap"][4],
                          "params_full": r["full"][3], "balance_full": r["full"][4]})
@@ -362,6 +367,20 @@ def run(times: list[int], model: str, trials: int, do_learning_curve: bool) -> N
         robust = sens[sens.tracking_weight == 0.2].pivot(index="missed_failure_weight", columns="approach",
                                                          values="cost_saving_5pct_failures")
         ranks = robust.loc[[w for w in GRID["robust_if_holds_for_missed_failure"] if w in robust.index]].idxmax(axis=1)
+
+        # Consistency check against task 02: cheap-only and full-only are task 02's RF with its chosen balance, so
+        # their realized false-alarm rate and detection should be close to task 02's (same folds, same thresholds).
+        t2 = T.OUT / "comparison_robomimic.csv"
+        if t2.exists():
+            c2 = pd.read_csv(t2)
+            c2 = c2[(c2.t == t) & (c2.model == "M2_rf") & (c2.chosen_balance.astype(str) == "True")]
+            for tier, m in (("cheap", "cheap_only"), ("full", "full_only")):
+                a, b = c2[c2.tier == tier], curve[curve.method == m]
+                if len(a) and len(b):
+                    a, b = a.iloc[0], b.iloc[0]
+                    ok_ = abs(a.false_alarm_rate - b.false_alarm_rate) < 0.02 and abs(a.detection_fa05 - b.detection) < 0.05
+                    print(f"  check vs task 02 ({tier}): false alarms {b.false_alarm_rate:.3f} vs {a.false_alarm_rate:.3f}, "
+                          f"detection {b.detection:.3f} vs {a.detection_fa05:.3f} -> {'OK' if ok_ else 'MISMATCH, investigate'}")
 
         curve.to_csv(OUT / f"curve_robomimic_t{t}.csv", index=False)
         paired.to_csv(OUT / f"paired_robomimic_t{t}.csv", index=False)

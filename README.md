@@ -9,7 +9,8 @@ the monitor has never seen.
 
 EECE 490, Fall 2026-27, Path A (application-oriented ML system). Team: Abdallah Makke, Christia Daoud, Rasha Massoud.
 
-> **Status:** sections marked *TODO* are filled in after the lockbox is opened on Dec 1. Everything else is final.
+> **Status:** sections marked *TODO* are filled in after the lockbox is opened on Dec 1. Section 6 also lists the development
+> results so far (Nov 26), which are updated as the remaining models and rules arrive. Everything else is final.
 
 **Contents:** [Problem](#1-the-problem) · [What good enough means](#2-what-good-enough-means) ·
 [Baselines and models](#3-baselines-and-ml-approach) · [Constraints](#4-real-world-constraints) ·
@@ -116,6 +117,21 @@ statistically matches the best one is chosen, and if it does not beat the best r
 | Closed loop: successful picks per hour (E3) | Rasha's stop-and-retry runs |
 | Latency (E14) | API benchmark |
 
+**Development results so far (Nov 26, lockbox not opened).** These come from the development data only, with unseen-policy
+folds, and are not the headline numbers. Each figure is copied from the file named next to it:
+
+| Question | Development result | Source |
+|---|---|---|
+| Simulator, 2.25 s, 5% false-alarm target | Cheap sensors catch 37% of failures (LR and RF); with object state, 44% (LR) and 46% (RF). ROC-AUC about 0.86 | `reports/task02/comparison_robomimic.md` |
+| Real arm, 5 s, 10% false-alarm target | LR catches 37% (8.9% false alarms), RF 35% (11.7%). ROC-AUC about 0.73 | `reports/task02/comparison_armnetbench.md` |
+| Does RF earn its place over LR? (E10) | Not at the headline times on either dataset (no clear difference). RF wins later (simulator 3 s, real arm 6 and 8 s); LR wins on the real arm at 2 and 4 s | `reports/task02/ladder_*.csv` |
+| Is the camera worth it? (E12, E17) | Object state adds +9.7 points of detection (95% CI +5.9 to +13.5). The cost-based gate A5 is no better than random tracking, so the adaptive-monitor hypothesis is not supported. By cost, cheap sensors alone are cheapest in the reference cell (missed-failure weights 5 to 20) | `reports/task03/decision_robomimic_t45.md` |
+| More training policies? (E7) | 27%, 24% and 31% detection with 1, 2 and 3 training checkpoints, with a wide spread: no evidence that more help | `reports/task03/learning_curve_robomimic.csv` |
+| Deployment bar | Not met at these times: 17 to 33 false alarms per hour at the operating points (bar: 6), and 8 to 29% of failures caught at the bar's 2.1% false-alarm rate | `reports/task02/comparison_*.md` |
+
+Still missing before the comparison is complete: Rasha's rules (the best rule decides E1 and E2), Abdallah's
+gradient-boosted trees (M3), and Rasha's one-class and sequence models (M4, M5).
+
 ## 7. Error analysis and failure cases
 
 *TODO (after Dec 1):* detection per failure type (never lifted, lifted then dropped, lifted but not placed), checked
@@ -130,13 +146,22 @@ behind each alarm; whether warnings come early enough to stop in time (lead time
    lockbox attempt enters development; `tests/test_features.py` fails if any feature reads a step after time T, if a
    real-arm attempt that ended before T is padded instead of dropped, or if a feature depends on attempt length.
 2. **Robustness and distribution shift.** A deployed monitor always meets a robot policy it has not seen; every number is
-   measured that way, and the lockbox adds two never-touched policies. *TODO:* the drop from within-policy to unseen-policy
-   detection (E4 vs E1) and the imperfect-sensor results (E13).
+   measured that way, and the lockbox adds two never-touched policies. Development data already shows the cost of this: a
+   threshold set for 5% false alarms on the training policies gives 1% to 18% on a held-out simulator checkpoint, and 2%
+   to 40% on a held-out real-arm policy (`diffusion`), even though the average lands near the target. So a deployed
+   monitor needs its threshold reset on a few successful attempts of each new policy before it is trusted.
+   *TODO:* the drop from within-policy to unseen-policy detection (E4 vs E1) and the imperfect-sensor results (E13).
 3. **Human oversight and the cost of wrong predictions.** The monitor suggests an abort; the operator stays in the loop.
    A false alarm costs about 11 s, a missed failure about 109 s, and too many alarms get ignored, so the operating point
    is set by false alarms per hour, not by accuracy. *TODO:* the deployment-bar verdict and what it means for a real cell.
 4. **Explainability.** Each alarm shows the sensors that drove it (per-feature contributions), so an operator or integrator
    can check whether the reason makes physical sense. *TODO:* case studies from section 7.
+5. **Checking our own results.** Two scripts that should agree are checked against each other on every run. On Nov 26 this
+   caught a bug: the adaptive monitor (task 03) set its alarm threshold on differently calibrated risks than the ones it was
+   applied to, so its cheap-sensor monitor raised false alarms on 1.5% of successes instead of about 7%. That inflated the
+   camera's benefit from about 10 points to 19. After the fix, task 03 reproduces task 02 exactly, it prints this check on
+   every run, and `tests/test_calibration.py` fails if the bug returns. The bug was found on development data, before the
+   lockbox was opened.
 
 ## 9. Recommendation and when not to use it
 
@@ -146,11 +171,15 @@ Known in advance; not to be used:
 - on a robot policy very different from the training ones without checking it first: performance on unseen policies is
   the honest estimate, and it is lower than within-policy performance;
 - in cells much faster than the reference cell without retuning: the same false-alarm rate gives more false alarms per hour;
-- as a safety system: it predicts task failure, not collisions or harm to people.
+- as a safety system: it predicts task failure, not collisions or harm to people;
+- on a new robot policy with the threshold tuned elsewhere: on development data, a held-out policy's false-alarm rate
+  ranged from 2% to 40% at a 10% target, so the threshold has to be reset on that policy's own successful attempts first.
 
 Known limitations: the real-arm policies are partly trained, so they fail far more often (75%) than a factory cell would
 (we reweight to 5-20% failures); the real arm has no object position, so the camera question is answered in simulation
-only; the closed-loop test uses a policy we trained ourselves.
+only; the closed-loop test uses a policy we trained ourselves. At 2.25 s into an attempt many failures have not shown yet
+(the earliest success comes at step 44, and most failures are attempts that never lift the can), so early warnings trade
+detection for time to stop: waiting to 3 s raises detection to 47-66% on development data, but leaves less time to abort.
 
 ## 10. Using the system
 
@@ -183,10 +212,10 @@ From the project folder with the virtual environment active, in this order:
 | 1. Clean the data and EDA | `python scripts/clean_eda.py` | `data/processed/`, `reports/eda/` | minutes |
 | 2. Problem numbers | `python scripts/problem_numbers.py` | `reports/problem/` | minutes |
 | 3. Check the frozen splits | `python scripts/make_splits.py --check` | confirms `data/splits/` | seconds |
-| 4. Logistic regression and random forest | `python scripts/task02_baselines.py --dataset all` | `reports/task02/`, `reports/predictions/` | 2 to 4 h |
+| 4. Logistic regression and random forest | `python scripts/task02_baselines.py --dataset all` | `reports/task02/`, `reports/predictions/` | about 3.5 h (1.6 h simulator, 1.8 h real arm; the two datasets can run in parallel in two windows) |
 | 5. *TODO* gradient-boosted trees, rules, one-class and sequence models | *Abdallah and Rasha add their commands* | `reports/predictions/` | |
 | 6. One table with every model and rule | `python scripts/task02_baselines.py --merge` | `reports/task02/combined_*.md` | seconds |
-| 7. Adaptive monitor and cost curves | `python scripts/task03_adaptive.py --times 15 30 45 60` | `reports/task03/` | about 1 h |
+| 7. Adaptive monitor and cost curves (headline time, 2.25 s) | `python scripts/task03_adaptive.py` | `reports/task03/` | 2 to 6 min |
 | 8. Model selection memo | `python scripts/select_and_freeze.py` | `reports/selection_memo.md` | seconds |
 | 9. *TODO* lockbox run, closed loop, API and dashboard | *Abdallah and Rasha add their commands* | | |
 | 10. Check that a fresh machine reproduces everything | `python scripts/check_reproduction.py` | `reports/reproduction/checklist.md` | 1 to 2 h |
