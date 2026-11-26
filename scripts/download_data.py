@@ -15,10 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
-ROBOMIMIC = "amandlek/robomimic"                       # simulator data
+ROBOMIMIC = "robomimic/robomimic_datasets"              # simulator data (moved from amandlek/robomimic)
 ARMNET = "armnet/armnetbench_v01_lerobot_so101"         # real SO-101 arm data
 SIM_FILES = ["v1.5/can/mg/low_dim_sparse_v15.hdf5",     # main simulated task
-             "v1.5/lift/mg/low_dim_sparse_v15.hdf5"]    # sanity-check task
+             "v1.5/lift/mg/low_dim_sparse_v15.hdf5",    # sanity-check task
+             "v1.5/can/ph/low_dim_v15.hdf5"]            # human demos, to train our own robot policy
 
 
 def list_files(repo):
