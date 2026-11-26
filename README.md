@@ -1,10 +1,274 @@
 # Early failure warnings for robot pick-and-place
 
-A monitor that warns, a few seconds into a robot pick-and-place attempt, that it is going to fail, and tests whether ML beats simple rules on a real robot arm (ArmNetBench) and in simulation (RoboMimic Can).
+A monitor that warns, a few seconds into a robot pick-and-place attempt, that the attempt is going to fail,
+early enough for the robot to stop and retry instead of running on until an operator has to clear the cell.
+It reads the robot's own sensors (joint positions, speeds, gripper, commands) and asks for object tracking (a
+camera) only when it is unsure. We test whether machine learning beats the rules a robot engineer would use
+today, on a real robot arm (ArmNetBench, SO-101) and in simulation (RoboMimic Can), always on robot controllers
+the monitor has never seen.
 
-## Setup
-1. Python 3.11 or newer: `python -m venv .venv`, activate it (`.venv\Scripts\Activate.ps1` on Windows), then `pip install -r requirements.txt`
-2. Data: `python scripts/download_data.py` (add `--videos` for the 25 demo videos, 2.9 GB). Files go to `data/raw/` and are never committed.
+EECE 490, Fall 2026-27, Path A (application-oriented ML system). Team: Abdallah Makke, Christia Daoud, Rasha Massoud.
 
-## Team
-Abdallah, Christia, Rasha. Plan and checklist: https://claude.ai/artifact/FKC1vh93dHNzqLzd8ssw7R
+> **Status:** sections marked *TODO* are filled in after the lockbox is opened on Dec 1. Section 6 also lists the development
+> results so far (Nov 26), which are updated as the remaining models and rules arrive. Everything else is final.
+
+**Contents:** [Problem](#1-the-problem) · [What good enough means](#2-what-good-enough-means) ·
+[Baselines and models](#3-baselines-and-ml-approach) · [Constraints](#4-real-world-constraints) ·
+[How we test](#5-how-we-test-and-what-we-do-against-leakage) · [Results](#6-results) ·
+[Errors](#7-error-analysis-and-failure-cases) · [Responsible ML](#8-responsible-ml) ·
+[Recommendation](#9-recommendation-and-when-not-to-use-it) · [Using the system](#10-using-the-system) ·
+[Setup](#11-setup) · [Reproducing](#12-reproducing-the-results) · [Repository](#13-repository-structure) ·
+[Data](#14-data) · [Who did what](#15-who-did-what) · [Sources](#16-sources)
+
+## 1. The problem
+
+| | |
+|---|---|
+| **Real-world problem** | Robot pick-and-place cells fail some grasps: the part slips, is never lifted, or is dropped. Good research grasping systems still fail 4-5% of picks; harder objects or weaker policies fail about 1 in 5 (Dex-Net 4.0, QT-Opt). |
+| **How it is handled today** | Nobody notices until the attempt has failed. The doomed attempt keeps running (a median 19 s after the 5 s mark on the real arm), then an operator clears and resets the cell (typically a minute or two). |
+| **Decision augmented** | Early in each attempt: keep going, or abort and retry now. Optionally, whether this attempt is worth turning on object tracking. |
+| **User** | The cell operator, who receives the alarm with a suggested action, and the integrator who sets the alarm threshold for the cell. |
+| **Cost** | A missed failure costs about 109 s of cell time (19 s running + 90 s reset); a false alarm costs about 11 s (one success cycle lost). So a missed failure costs about 10 false alarms. |
+| **Why ML might help** | Simple rules (timeouts, "gripper not closed in time", "arm not rising") each read one signal. A failing grasp can show up as a pattern across many joints, speeds and commands at once, which a learned model can combine. Whether that is worth the added complexity is the question this project answers, against the strongest rule we can build. |
+
+Full evidence with sources: `reports/problem/problem_evidence.md`.
+
+## 2. What "good enough" means
+
+- **Headline metric: failures caught at a fixed false-alarm rate.** A monitor that cries wolf gets switched off, so
+  the false-alarm rate is fixed first (10% on the real arm at 5 s, 5% in the simulator at 2.25 s) and we measure how
+  many failures are caught. Accuracy is not used: always predicting "failure" scores 75% on the real arm.
+- **False alarms per hour** in a reference cell (300 attempts per hour, 5% failures), because that is what an operator feels.
+- **Deployment bar** (fixed Nov 24, before any model was scored): the monitor is worth deploying if it prevents at least
+  12 resets per 8-hour shift with at most 6 false alarms per hour (the EEMUA 191 "very likely acceptable" alarm rate).
+  That means catching at least 10% of failures at no more than 2.1% false alarms.
+- **Cost score:** 10 per missed failure, 1 per false alarm, 0.2 per tracking request, reported as the share of the
+  no-monitor cost removed at 5%, 10% and 20% failure rates, with a sensitivity grid (missed-failure weight 3 to 50).
+- All settings live in `configs/costs_and_bar.json`; every result has a 95% bootstrap interval (1,000 resamples by attempt).
+
+## 3. Baselines and ML approach
+
+**Non-ML baselines** (Rasha): R0 timeout, gripper-not-closed-in-time, arm-not-rising, arm-stalled, distance to the
+nearest successful attempt, a 2-3 level decision tree, and R9 rule-based escalation to tracking. Each rule's definition
+was written before tuning, and rules are tuned on training folds only. On the real arm, rules get a threshold per task
+while ML gets no task input, so the comparison favours the rules. We always report the best rule, never the average one.
+
+**ML ladder**, each step compared with the one below under the same 30-trial tuning budget:
+
+| | Model | Owner | Question it answers |
+|---|---|---|---|
+| M1 | Logistic regression | Christia | Is a linear combination of summaries enough? |
+| M2 | Random forest | Christia | Do non-linear interactions help? |
+| M3 | Gradient-boosted trees | Abdallah | Is the strongest tabular model needed? |
+| M4 | One-class model | Rasha | Does learning only "normal" attempts generalise better to new robots? |
+| M5 | GRU / 1D-CNN on the raw prefix | Rasha | Does the order of the steps add anything? |
+
+Every model is trained twice: on cheap sensors only, and on cheap sensors plus object state (simulator only).
+
+**Adaptive monitor** (Christia, simulator): start from the cheap-sensor risk and request object tracking only for some
+attempts. A5 tracks where the expected cost saved is highest; A1 tracks where the risk is closest to the alarm
+threshold; A3 tracks at random (control). All three are compared at the same tracking budget.
+
+**Model choice** follows rules written down before any result (`scripts/select_and_freeze.py`): the simplest model that
+statistically matches the best one is chosen, and if it does not beat the best rule, we recommend the rule.
+
+## 4. Real-world constraints
+
+| Constraint | How it is tested |
+|---|---|
+| **False-negative vs false-positive cost** | Fixed false-alarm operating points, the cost model and the deployment bar (section 2) |
+| **Distribution shift: a robot policy the monitor has never seen** | Every result is on unseen policies or checkpoints; the lockbox holds 2 whole real-arm policies and 2 simulator checkpoints |
+| **Costly or missing inputs: the camera** | The adaptive monitor uses object tracking only when unsure; cost curve of detection against tracking share |
+| **Imperfect sensors** | Object state with noise, 100-300 ms delay and dropped frames (Rasha's wrapper, `evaluation/imperfect_sensors.py`) |
+| **Latency** | Prediction time per step inside the Docker API on a laptop CPU must stay under 10 ms (20 Hz control loop) |
+
+*TODO:* reference to the professor's written approval of the constraints, saved in the repository.
+
+## 5. How we test (and what we do against leakage)
+
+- **Unseen policies only.** Every result comes from a robot policy (real arm) or checkpoint (simulator) the model never
+  trained on. A random split is shown once on purpose: on the Lift task it gave ROC-AUC 0.90-0.95, against 0.31-0.64 on an
+  unseen policy, because the model had learned to recognise the policy.
+- **Lockbox.** Simulator checkpoints 8 and 11 plus 20% of checkpoints 7, 9, 10 and 12, and 2 whole real-arm policies
+  (molmoact2 and grootn1.7, drawn by a rule fixed before any model existed), are opened once on Dec 1, after the model,
+  threshold and code are frozen and signed. Split rules and counts: `reports/data_card.md`.
+- **Fixed early prefixes.** Real-arm failures run much longer than successes, so length alone gives the answer away.
+  Models see only the first T seconds (2, 4, 5, 6 or 8 s on the real arm; 0.75 to 3 s in the simulator), and attempts
+  that already ended before T are dropped at that time.
+- **Nested cross-validation.** Hyperparameters, alarm thresholds and calibration are chosen on validation folds inside
+  the training data, never on the test fold.
+- **No SMOTE.** Class balance is compared three ways: validation threshold only, class weights, undersampling.
+- **Known data quirks.** Step 0 of the simulator's can-to-gripper pose is junk and is skipped; the real-arm "Push the
+  Displayport cable" task has no successes, so it gets no per-task threshold or false-alarm rate.
+- **Everything pre-registered.** Every experiment, its plot and what each outcome would mean are in
+  `experiments/analysis_plan.md`, written before it ran; changes are dated notes, never silent edits.
+
+## 6. Results
+
+*TODO (after Dec 1).* Filled from these files only, never typed by hand:
+
+| Question | Source |
+|---|---|
+| Real arm: does ML beat the best rule on unseen policies? (E1, headline) | lockbox run; `reports/task02/combined_armnetbench.md` for development |
+| Simulator: does the adaptive monitor beat the best rule? (E2) | lockbox run; `reports/task03/decision_robomimic_t45.md` |
+| Is object tracking worth its cost? (E12) | `reports/task03/cost_curve_robomimic_t45.png`, decision table |
+| Does each ML step earn its place? (E10) | `reports/task02/ladder_*.csv` |
+| Deployment bar verdict (E18) | lockbox run, `evaluation/costs.py` |
+| Closed loop: successful picks per hour (E3) | Rasha's stop-and-retry runs |
+| Latency (E14) | API benchmark |
+
+**Development results so far (Nov 26, lockbox not opened).** These come from the development data only, with unseen-policy
+folds, and are not the headline numbers. Each figure is copied from the file named next to it:
+
+| Question | Development result | Source |
+|---|---|---|
+| Simulator, 2.25 s, 5% false-alarm target | Cheap sensors catch 37% of failures (LR and RF); with object state, 44% (LR) and 46% (RF). ROC-AUC about 0.86 | `reports/task02/comparison_robomimic.md` |
+| Real arm, 5 s, 10% false-alarm target | LR catches 37% (8.9% false alarms), RF 35% (11.7%). ROC-AUC about 0.73 | `reports/task02/comparison_armnetbench.md` |
+| Does RF earn its place over LR? (E10) | Not at the headline times on either dataset (no clear difference). RF wins later (simulator 3 s, real arm 6 and 8 s); LR wins on the real arm at 2 and 4 s | `reports/task02/ladder_*.csv` |
+| Is the camera worth it? (E12, E17) | Object state adds +9.7 points of detection (95% CI +5.9 to +13.5). The cost-based gate A5 is no better than random tracking, so the adaptive-monitor hypothesis is not supported. By cost, cheap sensors alone are cheapest in the reference cell (missed-failure weights 5 to 20) | `reports/task03/decision_robomimic_t45.md` |
+| More training policies? (E7) | 27%, 24% and 31% detection with 1, 2 and 3 training checkpoints, with a wide spread: no evidence that more help | `reports/task03/learning_curve_robomimic.csv` |
+| Deployment bar | Not met at these times: 17 to 33 false alarms per hour at the operating points (bar: 6), and 8 to 29% of failures caught at the bar's 2.1% false-alarm rate | `reports/task02/comparison_*.md` |
+
+Still missing before the comparison is complete: Rasha's rules (the best rule decides E1 and E2), Abdallah's
+gradient-boosted trees (M3), and Rasha's one-class and sequence models (M4, M5).
+
+## 7. Error analysis and failure cases
+
+*TODO (after Dec 1):* detection per failure type (never lifted, lifted then dropped, lifted but not placed), checked
+against 30 watched replays; five missed failures and five false alarms as case studies, with risk curves and the sensors
+behind each alarm; whether warnings come early enough to stop in time (lead time against measured abort time).
+
+## 8. Responsible ML
+
+1. **Data leakage.** Three leaks were found in the data and closed before training: attempt length gives the outcome away
+   on the real arm (fixed early prefixes only), a random split lets the model recognise the policy (unseen-policy splits
+   and a policy-fingerprint test), and step 0 of the simulator pose is junk (skipped). `tests/test_splits.py` fails if a
+   lockbox attempt enters development; `tests/test_features.py` fails if any feature reads a step after time T, if a
+   real-arm attempt that ended before T is padded instead of dropped, or if a feature depends on attempt length.
+2. **Robustness and distribution shift.** A deployed monitor always meets a robot policy it has not seen; every number is
+   measured that way, and the lockbox adds two never-touched policies. Development data already shows the cost of this: a
+   threshold set for 5% false alarms on the training policies gives 1% to 18% on a held-out simulator checkpoint, and 2%
+   to 40% on a held-out real-arm policy (`diffusion`), even though the average lands near the target. So a deployed
+   monitor needs its threshold reset on a few successful attempts of each new policy before it is trusted.
+   *TODO:* the drop from within-policy to unseen-policy detection (E4 vs E1) and the imperfect-sensor results (E13).
+3. **Human oversight and the cost of wrong predictions.** The monitor suggests an abort; the operator stays in the loop.
+   A false alarm costs about 11 s, a missed failure about 109 s, and too many alarms get ignored, so the operating point
+   is set by false alarms per hour, not by accuracy. *TODO:* the deployment-bar verdict and what it means for a real cell.
+4. **Explainability.** Each alarm shows the sensors that drove it (per-feature contributions), so an operator or integrator
+   can check whether the reason makes physical sense. *TODO:* case studies from section 7.
+5. **Checking our own results.** Two scripts that should agree are checked against each other on every run. On Nov 26 this
+   caught a bug: the adaptive monitor (task 03) set its alarm threshold on differently calibrated risks than the ones it was
+   applied to, so its cheap-sensor monitor raised false alarms on 1.5% of successes instead of about 7%. That inflated the
+   camera's benefit from about 10 points to 19. After the fix, task 03 reproduces task 02 exactly, it prints this check on
+   every run, and `tests/test_calibration.py` fails if the bug returns. The bug was found on development data, before the
+   lockbox was opened.
+
+## 9. Recommendation and when not to use it
+
+*TODO (after Dec 1):* the recommendation from the decision table (deploy the ML monitor, the best rule, or nothing), with its evidence.
+
+Known in advance; not to be used:
+- on a robot policy very different from the training ones without checking it first: performance on unseen policies is
+  the honest estimate, and it is lower than within-policy performance;
+- in cells much faster than the reference cell without retuning: the same false-alarm rate gives more false alarms per hour;
+- as a safety system: it predicts task failure, not collisions or harm to people;
+- on a new robot policy with the threshold tuned elsewhere: on development data, a held-out policy's false-alarm rate
+  ranged from 2% to 40% at a 10% target, so the threshold has to be reset on that policy's own successful attempts first.
+
+Known limitations: the real-arm policies are partly trained, so they fail far more often (75%) than a factory cell would
+(we reweight to 5-20% failures); the real arm has no object position, so the camera question is answered in simulation
+only; the closed-loop test uses a policy we trained ourselves. At 2.25 s into an attempt many failures have not shown yet
+(the earliest success comes at step 44, and most failures are attempts that never lift the can), so early warnings trade
+detection for time to stop: waiting to 3 s raises detection to 47-66% on development data, but leaves less time to abort.
+
+## 10. Using the system
+
+*TODO (Abdallah and Rasha):* how to start the Docker API and the dashboard, with example requests. Planned endpoints:
+`/health`, `/session` (start an attempt), `/session/{id}/step` (send one step, get the risk back), `/predict` (send a whole
+prefix). The dashboard replays held-out real-arm attempts with the risk curve, the alarm moment and the sensors behind it.
+
+## 11. Setup
+
+Requires Python 3.11 to 3.13 and Git. Docker Desktop is needed for the API.
+
+Windows (Command Prompt):
+```
+git clone https://github.com/abdallahmakkee/Robot-Failure-Monitor-Project
+cd Robot-Failure-Monitor-Project
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+python scripts/download_data.py
+```
+In PowerShell, activate with `.venv\Scripts\Activate.ps1`; on macOS or Linux, `source .venv/bin/activate`. The download
+is about 1.5 GB (add `--videos` for the 25 dashboard videos, 2.9 GB); finished files are skipped and broken ones resume.
+
+## 12. Reproducing the results
+
+From the project folder with the virtual environment active, in this order:
+
+| Step | Command | Output | Time |
+|---|---|---|---|
+| 1. Clean the data and EDA | `python scripts/clean_eda.py` | `data/processed/`, `reports/eda/` | minutes |
+| 2. Problem numbers | `python scripts/problem_numbers.py` | `reports/problem/` | minutes |
+| 3. Check the frozen splits | `python scripts/make_splits.py --check` | confirms `data/splits/` | seconds |
+| 4. Logistic regression and random forest | `python scripts/task02_baselines.py --dataset all` | `reports/task02/`, `reports/predictions/` | about 3.5 h (1.6 h simulator, 1.8 h real arm; the two datasets can run in parallel in two windows) |
+| 5. *TODO* gradient-boosted trees, rules, one-class and sequence models | *Abdallah and Rasha add their commands* | `reports/predictions/` | |
+| 6. One table with every model and rule | `python scripts/task02_baselines.py --merge` | `reports/task02/combined_*.md` | seconds |
+| 7. Adaptive monitor and cost curves (headline time, 2.25 s) | `python scripts/task03_adaptive.py` | `reports/task03/` | 2 to 6 min |
+| 8. Model selection memo | `python scripts/select_and_freeze.py` | `reports/selection_memo.md` | seconds |
+| 9. *TODO* lockbox run, closed loop, API and dashboard | *Abdallah and Rasha add their commands* | | |
+| 10. Check that a fresh machine reproduces everything | `python scripts/check_reproduction.py` | `reports/reproduction/checklist.md` | 1 to 2 h |
+
+Add `--quick` to steps 4 and 7 for a few-minute smoke test. `python -m pytest -q` runs the unit and leakage tests.
+The frozen models are in `models/`, with their checksums in `configs/frozen_model.json`.
+
+## 13. Repository structure
+
+| Folder | Contents |
+|---|---|
+| `configs/` | Frozen settings: costs and deployment bar, imperfect-sensor settings, frozen-model record |
+| `data/processed/`, `data/splits/` | Cleaned attempt lists and frozen splits (raw data is downloaded, never committed) |
+| `features/` | Shared feature module (`build.py`: summaries of the first T steps; `predictions.py`: the shared prediction-file format) |
+| `models/` | Frozen final models |
+| `evaluation/` | Cost model and deployment bar, imperfect-sensor wrapper |
+| `experiments/` | `analysis_plan.md`: every experiment, written before it ran |
+| `scripts/` | Download, cleaning, splits, models, adaptive monitor, selection, reproduction check |
+| `sim/` | Simulator, replay and our own robot policy (runs in WSL) |
+| `serving/` | FastAPI service, Docker image, dashboard |
+| `reports/` | Figures, tables, data card, selection memo (made by scripts, never typed by hand) |
+| `tests/` | Unit, leakage, split and freeze tests |
+
+## 14. Data
+
+| | RoboMimic Can MG (simulator) | ArmNetBench v0.1 (real arm) |
+|---|---|---|
+| Robot | Simulated Franka arm picking up a can | Real low-cost SO-101 arm, 8 tasks |
+| Attempts | 3,900: 13 snapshots of one learning policy, 300 each | 2,499 recorded; 2,047 kept after removing 400 human demonstrations and 52 "suboptimal" attempts |
+| Used | Checkpoints 7 to 12 (0 to 6 almost never succeed) | All 7 robot policies |
+| Sensors | Robot state and the can's position (stands in for a camera) | 6 joint positions and 6 joint commands at 20 Hz; no object position |
+| Role | The only data with object position: is tracking worth its cost? | The headline real-life result |
+| Source | `amandlek/robomimic` on Hugging Face (recorded in a simulator by its authors) | `armnet/armnetbench_v01_lerobot_so101` on Hugging Face |
+
+No new simulator data is used for training or offline testing; the live simulator only runs the frozen monitor in the
+closed-loop stop-and-retry test. Cleaning steps with counts: `reports/eda/cleaning_log.csv`; quality checks:
+`reports/eda/quality_checks.csv`.
+
+## 15. Who did what
+
+| Person | Parts |
+|---|---|
+| Abdallah | Repository and environment, simulator and our robot policy, gradient-boosted trees, real-arm evaluation, API and Docker, lockbox run, review of the splits |
+| Christia | Data cleaning and EDA, frozen splits and data card, shared feature module and leakage tests, logistic regression and random forest, comparison table, adaptive monitor and cost curves, model selection and freeze, clean-machine reproduction, README |
+| Rasha | Problem evidence, cost model and deployment bar, imperfect-sensor wrapper, non-ML rules, one-class and sequence models, stop-and-retry loop, label checks, dashboard |
+
+Every decision with its reason is logged in the team plan (one "Explainable" tab per member):
+https://claude.ai/artifact/FKC1vh93dHNzqLzd8ssw7R. Commits and pull requests show who wrote each file.
+
+## 16. Sources
+
+Problem and cost figures, all checked on Nov 24 2026 (details in `reports/problem/problem_evidence.md`): Mahler et al.,
+Dex-Net 4.0, Science Robotics 2019; Kalashnikov et al., QT-Opt, CoRL 2018; Selvaraj, Uttini & Kuosmanen, arXiv 2611.03168,
+2026 (ArmNetBench); Siemens/Senseye, The True Cost of Downtime 2024; Vorne Industries, Six Big Losses; Reising &
+Montgomery, CCPS 2005 (EEMUA 191 alarm rates); VanCamp, Chemical Engineering 2016; Bond, Modern Materials Handling 2017.
+Data: Mandlekar et al., RoboMimic; ArmNetBench v0.1.
