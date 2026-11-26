@@ -147,8 +147,12 @@ def task03_choice() -> dict:
     if not f.exists():
         return {}
     info = json.loads(f.read_text(encoding="utf-8"))
-    rec = next((ln for ln in md.read_text(encoding="utf-8").splitlines() if ln.startswith("**Recommendation")), "") if md.exists() else ""
-    return {"a5_budget_chosen_on_validation": info.get("a5_budget_chosen_on_validation"), "recommendation": rec}
+    lines = md.read_text(encoding="utf-8").splitlines() if md.exists() else []
+    rec = next((ln for ln in lines if ln.startswith("**Recommendation")), "")
+    # E12 rates detection; E17 rates cost. Both are pre-registered, so the memo shows both, never one alone.
+    cost = next((ln for ln in lines if ln.startswith("Best approach for missed-failure weights")), "")
+    return {"a5_budget_chosen_on_validation": info.get("a5_budget_chosen_on_validation"), "recommendation": rec,
+            "cost": cost}
 
 
 # ===================================================================== freeze
@@ -224,8 +228,16 @@ def write_memo(results: list[dict], t03: dict, frozen: dict | None, stubs: list[
             lines.append("- Rules: no rule prediction files yet (Rasha), so R4 and R5 cannot be applied.")
         lines.append("")
     if t03:
-        lines += ["### Simulator sensors (R6, from task 03)\n", f"- {t03.get('recommendation', '').replace('**', '')}",
-                  f"- Adaptive tracking budget chosen on validation folds: {t03.get('a5_budget_chosen_on_validation')}\n"]
+        rec, cost = t03.get("recommendation", "").replace("**", ""), t03.get("cost", "")
+        lines += ["### Simulator sensors (R6, from task 03)\n", f"- Detection (E12): {rec}",
+                  f"- Cost (E17, 5% failures, tracking weight 0.2): {cost or 'not found in the task 03 report'}",
+                  f"- Adaptive tracking budget chosen on validation folds: {t03.get('a5_budget_chosen_on_validation')}"]
+        cost_says_cheap = any(k in cost for k in ("cheap_only", "A5@0.0"))
+        if "Always-on" in rec and cost_says_cheap:
+            lines += ["- **The two disagree:** full sensors catch more failures, but cheap sensors alone cost less in the "
+                      "reference cell. Both are pre-registered results; the team states both and chooses at signing, "
+                      "and the README reports the trade-off rather than one side of it."]
+        lines += [""]
     lines += ["## Fingerprints (R8)\n", f"- Git commit: `{git_commit()}`"]
     fp = [ROOT / "configs" / "costs_and_bar.json", *sorted(T.SPLITS.glob("*.csv")), *sorted(T.PRED_DIR.glob("*.csv"))]
     lines += [f"- `{p.relative_to(ROOT)}`: `{sha(p)}`" for p in fp if p.exists()]
