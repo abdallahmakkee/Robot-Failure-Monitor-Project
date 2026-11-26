@@ -266,3 +266,25 @@ Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints
   policies? Also reported at 2, 4, 6, 8 s.
 - **Outcomes:** Paired interval above 0 at 5 s: keep it as a candidate for the selection memo (the lockbox tests it
   once). Includes 0 or below: keep M3_gbt and report the null result. Secondary experiment.
+
+### E22. Majority vote of LR, RF and GBT+gripper (real arm) - added Nov 26, before running it (Abdallah)
+- **Change (one fixed version):** alarm when at least 2 of the 3 models alarm, each at its own threshold chosen
+  on validation folds (M1_logreg and M2_rf with their chosen balance, M3_gbt_grip from E21). No new fitting, so no
+  new validation is needed. Real arm, all prediction times, 10 percent false-alarm thresholds.
+- **Question:** At 5 s, does the vote catch more failures than M3_gbt_grip alone? Its false-alarm rate is not
+  fixed by construction, so detection and false alarms are both reported; a gain only counts if the false-alarm
+  rate stays at or below M3_gbt_grip's.
+- **Outcomes:** Paired detection interval above 0 with no more false alarms: candidate for the selection memo.
+  Otherwise keep M3_gbt_grip. Secondary experiment.
+
+### E23. Ten-attempt setup on each new robot (real arm) - added Nov 26, before running it (Abdallah)
+- **Scenario (labelled separately from the main result):** a factory records a few successful attempts of a new
+  robot before relying on the monitor. M3_gbt_grip's scores are unchanged; only the alarm threshold of each
+  held-out policy is reset from 10 of its own successful attempts (alarm if score > the 90th percentile of those
+  10), instead of the threshold from the training policies.
+- **Evaluation:** the 10 setup attempts are drawn at random from that policy's successes (50 draws, seed 490) and
+  removed from its test attempts; detection and false-alarm rate are averaged over the draws and compared with
+  the training-policy threshold on the same remaining attempts. Real arm, 5 s (other times secondary).
+- **Question:** Does the false-alarm rate per policy move closer to the 10 percent target (Diffusion was 32
+  percent with M3_gbt_grip), and what happens to detection?
+- **Outcomes:** reported as "with a 10-attempt setup per new robot", never as the main result. Secondary.
