@@ -231,3 +231,21 @@ Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints
 - **Folds:** `fold_task` in `data/splits/armnetbench_splits.csv`, development rows only. Thresholds are chosen on the training tasks only. The best rule uses one threshold pooled over its training tasks, because a per-task threshold cannot be tuned for a task it has never seen.
 - **Plot:** Detection at 5 s and 10 percent false alarms per held-out task, ML against best rule, with bootstrap intervals. A task with 0 successes shows detection only; the data card lists which ones.
 - **Outcomes:** Close to the leave-one-policy-out development result: the monitor carries over to new tasks. Much lower: a new task needs some examples first; say so in the limitations. Secondary experiment; the lockbox is not used.
+
+### E20. Per-policy normalisation of the features - added Nov 26, before running it (Abdallah)
+- **Why:** Task 07 (GBT, development data) found that one threshold does not carry over between policies: at 5 s
+  and 10 percent false alarms, detection per held-out policy ranged from 19 to 67 percent and Diffusion had 38
+  percent false alarms. Each policy moves in its own style, so "unusual" for one policy is normal for another.
+- **Change (one variant only):** before the model, each feature is rescaled within its own policy (Can: checkpoint)
+  as (value - median) / interquartile range, using that policy's development attempts still running at the
+  prediction time. No labels are used, so a new policy needs only a batch of its own unlabelled attempts. This is
+  transductive (the held-out policy's own unlabelled attempts set its scale); the report says so. Everything else
+  is unchanged: same GBT, same 30 Optuna trials, same folds, thresholds and calibration from validation folds.
+  Model name `M3_gbt_pnorm`.
+- **Question:** At 5 s and 10 percent false alarms (Can: 2.25 s, 5 percent), does `M3_gbt_pnorm` catch more failures
+  than `M3_gbt` on unseen policies, and does the spread of false alarms across policies shrink?
+- **Plot:** Detection and false-alarm rate per held-out policy, M3_gbt against M3_gbt_pnorm; paired bootstrap of the
+  detection difference.
+- **Outcomes:** Interval above 0: the gain is real on development data; the selection memo may choose it, and the
+  lockbox (opened once, Dec 1) tests it. Includes 0 or below: keep M3_gbt and report the null result. No other
+  normalisation variants are tried, so the lockbox is not overfitted by repeated attempts. Secondary experiment.

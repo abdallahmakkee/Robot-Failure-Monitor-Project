@@ -49,6 +49,7 @@ from features import predictions  # noqa: E402
 
 OUT = ROOT / "reports" / "task07"
 NAME = "M3_gbt"
+PNORM = False          # E20 (analysis plan): --policy-norm sets this, NAME = M3_gbt_pnorm, OUT = reports/task07/pnorm
 
 # ------------------------------------------------------------------ plug GBT into the shared pipeline
 _make_model, _suggest = tb.make_model, tb.suggest
@@ -98,6 +99,20 @@ def load(dataset: str):
     return meta, arrays, split, tiers, times, eligible, to_steps
 
 
+def policy_norm(X: np.ndarray, g: np.ndarray) -> np.ndarray:
+    """E20: rescale every feature within its own policy (Can: checkpoint) as (x - median) / IQR.
+
+    Uses only that policy's unlabelled attempts, so a new robot needs a batch of its own attempts but no labels.
+    """
+    Xn = np.empty_like(X)
+    for grp in np.unique(g):
+        m = g == grp
+        q25, med, q75 = np.percentile(X[m], [25, 50, 75], axis=0)
+        iqr = np.where(q75 - q25 > 1e-9, q75 - q25, 1.0)          # constant feature: leave the scale alone
+        Xn[m] = (X[m] - med) / iqr
+    return Xn
+
+
 def shap_top(dataset, tier, steps, X, y, params, balance, n=15) -> pd.DataFrame:
     """Mean |SHAP| per feature for one model fitted on all development data at the headline time."""
     from features.build import build_features
@@ -129,6 +144,8 @@ def run(dataset: str, trials: int, times_wanted: list | None) -> None:
             assert feat_mode == "team", "shared feature module not found"
             use = dev & eligible[s] & np.isfinite(X_all).all(1)
             X, y, g, ids = X_all[use], meta.y.to_numpy()[use], meta.group.to_numpy()[use], meta.id.to_numpy()[use]
+            if PNORM:
+                X = policy_norm(X, g)
             opts = tb.BALANCES if s == head else [info["chosen_balance"][tier]]
             for bal in opts:
                 for test_grp in np.unique(g):
@@ -172,12 +189,14 @@ def run(dataset: str, trials: int, times_wanted: list | None) -> None:
     lines, rng = [], np.random.default_rng(tb.SEED)
     her_info = tb.OUT / f"run_info_{dataset}.json"
     her_bal = json.loads(her_info.read_text())["chosen_balance"] if her_info.exists() else {}
-    for other, short in (("M1_logreg", "logreg"), ("M2_rf", "rf")):
+    others = (("M1_logreg", "logreg"), ("M2_rf", "rf")) + ((("M3_gbt", None),) if PNORM else ())
+    for other, short in others:
         f = tb.PRED_DIR / f"{dataset}_{other}.csv"
         if not f.exists():
             continue
         o = pd.read_csv(f)
-        o = o[[her_bal.get(f"{t}/{short}") == b for t, b in zip(o.tier, o.balance)]] if "balance" in o else o
+        if short and "balance" in o:                                 # M3_gbt's file holds its chosen balance only
+            o = o[[her_bal.get(f"{t}/{short}") == b for t, b in zip(o.tier, o.balance)]]
         diffs = []
         for (tier, t), d in pd.concat([chosen, o], ignore_index=True).groupby(["tier", "t"]):
             r = tb.paired(d, NAME, other, key, rng)
@@ -207,6 +226,10 @@ if __name__ == "__main__":
     ap.add_argument("--dataset", choices=["robomimic", "armnetbench", "all"], default="robomimic")
     ap.add_argument("--trials", type=int, default=30, help="Optuna trials per fold (same budget as LR and RF)")
     ap.add_argument("--quick", action="store_true", help="smoke test: 3 trials, headline time only")
+    ap.add_argument("--policy-norm", action="store_true",
+                    help="E20: rescale features within each policy (model M3_gbt_pnorm, outputs in reports/task07/pnorm)")
     a = ap.parse_args()
+    if a.policy_norm:
+        PNORM, NAME, OUT = True, "M3_gbt_pnorm", OUT / "pnorm"
     for ds in (["robomimic", "armnetbench"] if a.dataset == "all" else [a.dataset]):
         run(ds, 3 if a.quick else a.trials, [] if a.quick else None)

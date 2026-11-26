@@ -1,0 +1,6 @@
+tier,t,comparison,detection_difference,diff_ci_low,diff_ci_high,verdict
+cheap,2,M3_gbt_pnorm - M3_gbt,0.056852791878172576,0.025745990726966813,0.08829866154154355,M3_gbt_pnorm clearly beats M3_gbt
+cheap,4,M3_gbt_pnorm - M3_gbt,-0.033502538071065985,-0.06451861042183622,-0.004076545269205827,M3_gbt beats M3_gbt_pnorm
+cheap,5,M3_gbt_pnorm - M3_gbt,-0.02335025380710659,-0.05876944364401482,0.013621398528693623,no clear difference
+cheap,6,M3_gbt_pnorm - M3_gbt,-0.052791878172588846,-0.08230544532627868,-0.022580935251798568,M3_gbt beats M3_gbt_pnorm
+cheap,8,M3_gbt_pnorm - M3_gbt,-0.08375893769152198,-0.11043806713553571,-0.05405125042054503,M3_gbt beats M3_gbt_pnorm
