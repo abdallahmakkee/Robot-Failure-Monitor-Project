@@ -249,3 +249,20 @@ Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints
 - **Outcomes:** Interval above 0: the gain is real on development data; the selection memo may choose it, and the
   lockbox (opened once, Dec 1) tests it. Includes 0 or below: keep M3_gbt and report the null result. No other
   normalisation variants are tried, so the lockbox is not overfitted by repeated attempts. Secondary experiment.
+
+### E21. Gripper features (real arm) - added Nov 26, before running it (Abdallah)
+- **Why:** In task 07 (GBT, development data) the strongest SHAP signal on the real arm was the gripper's tracking
+  error (`track_err5`, command minus position), but the shared features only summarise the whole prefix (last,
+  mean, std, min, max, change), so *when* the gripper acted and what it is doing *now* are lost.
+- **Change (one fixed set, real arm only, cheap sensors):** add 8 features of the gripper (joint 5: command c,
+  position p, error e = c - p) from the first T steps only, on top of the shared ones. With w = the last 20 steps
+  (1 s) and k = the step where the command changed most (the grasp):
+  G1-G3 mean, max |.| and std of e over the last 1 s; G4 mean |change in p| over the last 1 s (is it moving);
+  G5 mean |change in c| over the last 1 s; G6 k / T (when it grasped); G7 mean |e| from k to T (error kept after the
+  grasp: holding or stuck); G8 p at T minus p at k (how far it closed after the grasp).
+  Everything else as M3_gbt: 30 Optuna trials, folds, thresholds and calibration from validation folds. Model name
+  `M3_gbt_grip`. No other feature sets are tried.
+- **Question:** At 5 s and 10 percent false alarms, does `M3_gbt_grip` catch more failures than `M3_gbt` on unseen
+  policies? Also reported at 2, 4, 6, 8 s.
+- **Outcomes:** Paired interval above 0 at 5 s: keep it as a candidate for the selection memo (the lockbox tests it
+  once). Includes 0 or below: keep M3_gbt and report the null result. Secondary experiment.

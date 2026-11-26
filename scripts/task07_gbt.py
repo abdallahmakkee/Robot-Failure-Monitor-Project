@@ -50,6 +50,7 @@ from features import predictions  # noqa: E402
 OUT = ROOT / "reports" / "task07"
 NAME = "M3_gbt"
 PNORM = False          # E20 (analysis plan): --policy-norm sets this, NAME = M3_gbt_pnorm, OUT = reports/task07/pnorm
+GRIP = False           # E21 (analysis plan): --gripper sets this, NAME = M3_gbt_grip, OUT = reports/task07/grip
 
 # ------------------------------------------------------------------ plug GBT into the shared pipeline
 _make_model, _suggest = tb.make_model, tb.suggest
@@ -113,11 +114,40 @@ def policy_norm(X: np.ndarray, g: np.ndarray) -> np.ndarray:
     return Xn
 
 
+GRIP_NAMES = ["grip_err_last1s_mean", "grip_err_last1s_absmax", "grip_err_last1s_std", "grip_pos_speed_last1s",
+              "grip_cmd_speed_last1s", "grip_grasp_time", "grip_err_after_grasp", "grip_closed_after_grasp"]
+
+
+def gripper_features(steps: int, ids: pd.Series) -> np.ndarray:
+    """E21: 8 gripper features (real arm, joint 5) from the first `steps` steps only, rows in the order of ids.
+
+    Attempts that ended before T are absent from load_prefix and come back as NaN rows (dropped by the caller).
+    """
+    from features.build import load_prefix
+
+    kept, X, ch = load_prefix("armnetbench", "cheap", steps)
+    p, c, e = X[:, :, ch.index("joint_pos5")], X[:, :, ch.index("joint_cmd5")], X[:, :, ch.index("track_err5")]
+    w = min(20, steps)                                                 # last 1 s at 20 Hz
+    dp, dc = np.abs(np.diff(p, axis=1)), np.abs(np.diff(c, axis=1))
+    if steps > 1:
+        k = dc.argmax(1) + 1                                          # step where the command changed most
+        after = np.arange(steps)[None, :] >= k[:, None]
+        rows = np.arange(len(p))
+        f = np.column_stack([
+            e[:, -w:].mean(1), np.abs(e[:, -w:]).max(1), e[:, -w:].std(1),
+            dp[:, -(w - 1):].mean(1) if w > 1 else np.zeros(len(p)),
+            dc[:, -(w - 1):].mean(1) if w > 1 else np.zeros(len(p)),
+            k / steps, (np.abs(e) * after).sum(1) / after.sum(1), p[:, -1] - p[rows, k]])
+    else:
+        f = np.zeros((len(p), len(GRIP_NAMES)))
+    return pd.DataFrame(f, index=kept).reindex(ids.to_numpy()).to_numpy(dtype=float)
+
+
 def shap_top(dataset, tier, steps, X, y, params, balance, n=15) -> pd.DataFrame:
     """Mean |SHAP| per feature for one model fitted on all development data at the headline time."""
     from features.build import build_features
 
-    names = list(build_features(dataset, tier, steps).columns)
+    names = list(build_features(dataset, tier, steps).columns) + (GRIP_NAMES if GRIP else [])
     model = tb.fit("gbt", params, X, y, balance)
     contrib = model.predict(X, pred_contrib=True)[:, :-1]           # last column is the bias term
     imp = pd.DataFrame({"feature": names, "mean_abs_shap": np.abs(contrib).mean(0),
@@ -142,7 +172,9 @@ def run(dataset: str, trials: int, times_wanted: list | None) -> None:
         for s in times:
             X_all, feat_mode = tb.features(dataset, tier, to_steps[s], arrays, meta.id)
             assert feat_mode == "team", "shared feature module not found"
-            use = dev & eligible[s] & np.isfinite(X_all).all(1)
+            if GRIP:
+                X_all = np.hstack([X_all, gripper_features(to_steps[s], meta.id)])
+            use =dev & eligible[s] & np.isfinite(X_all).all(1)
             X, y, g, ids = X_all[use], meta.y.to_numpy()[use], meta.group.to_numpy()[use], meta.id.to_numpy()[use]
             if PNORM:
                 X = policy_norm(X, g)
@@ -179,7 +211,8 @@ def run(dataset: str, trials: int, times_wanted: list | None) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     pred.to_csv(OUT / f"all_balances_{dataset}.csv", index=False)
     chosen = pred[[info["chosen_balance"][t] == b for t, b in zip(pred.tier, pred.balance)]]
-    path = predictions.write(chosen, dataset, NAME)
+    # experiments (E20, E21) stay in their own folder until the selection memo picks them
+    path = predictions.write(chosen, dataset, NAME, out_dir=OUT if (PNORM or GRIP) else predictions.PRED_DIR)
 
     table = tb.summarise_preds(pred, dataset)
     table["chosen_balance"] = [info["chosen_balance"][r.tier] == r.balance for r in table.itertuples()]
@@ -189,7 +222,7 @@ def run(dataset: str, trials: int, times_wanted: list | None) -> None:
     lines, rng = [], np.random.default_rng(tb.SEED)
     her_info = tb.OUT / f"run_info_{dataset}.json"
     her_bal = json.loads(her_info.read_text())["chosen_balance"] if her_info.exists() else {}
-    others = (("M1_logreg", "logreg"), ("M2_rf", "rf")) + ((("M3_gbt", None),) if PNORM else ())
+    others = (("M1_logreg", "logreg"), ("M2_rf", "rf")) + ((("M3_gbt", None),) if PNORM or GRIP else ())
     for other, short in others:
         f = tb.PRED_DIR / f"{dataset}_{other}.csv"
         if not f.exists():
@@ -228,8 +261,16 @@ if __name__ == "__main__":
     ap.add_argument("--quick", action="store_true", help="smoke test: 3 trials, headline time only")
     ap.add_argument("--policy-norm", action="store_true",
                     help="E20: rescale features within each policy (model M3_gbt_pnorm, outputs in reports/task07/pnorm)")
+    ap.add_argument("--gripper", action="store_true",
+                    help="E21: add 8 gripper features, real arm only (model M3_gbt_grip, outputs in reports/task07/grip)")
     a = ap.parse_args()
+    if a.policy_norm and a.gripper:
+        sys.exit("Run --policy-norm and --gripper separately (one pre-registered change at a time).")
     if a.policy_norm:
         PNORM, NAME, OUT = True, "M3_gbt_pnorm", OUT / "pnorm"
+    if a.gripper:
+        if a.dataset != "armnetbench":
+            sys.exit("E21 is pre-registered for the real arm only: use --dataset armnetbench.")
+        GRIP, NAME, OUT = True, "M3_gbt_grip", OUT / "grip"
     for ds in (["robomimic", "armnetbench"] if a.dataset == "all" else [a.dataset]):
         run(ds, 3 if a.quick else a.trials, [] if a.quick else None)
