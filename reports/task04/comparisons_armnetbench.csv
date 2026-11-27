@@ -1,0 +1,16 @@
+tier,t,comparison,difference,ci_low,ci_high,verdict
+cheap,2,M4_oneclass - R11,0.0426,0.0138,0.0719,M4_oneclass beats R11
+cheap,2,M5_sequence - R11,0.1157,0.0832,0.1508,M5_sequence clearly beats R11
+cheap,2,M5_sequence - M4_oneclass,0.0731,0.0457,0.1039,M5_sequence clearly beats M4_oneclass
+cheap,4,M4_oneclass - S1,0.0000,-0.0275,0.0271,no clear difference
+cheap,4,M5_sequence - S1,-0.0711,-0.0995,-0.0414,S1 beats M5_sequence
+cheap,4,M5_sequence - M4_oneclass,-0.0711,-0.1013,-0.0372,M4_oneclass beats M5_sequence
+cheap,5,M4_oneclass - R1,-0.1096,-0.1505,-0.0698,R1 beats M4_oneclass
+cheap,5,M5_sequence - R1,-0.0376,-0.0793,0.0031,no clear difference
+cheap,5,M5_sequence - M4_oneclass,0.0721,0.0388,0.1080,M5_sequence clearly beats M4_oneclass
+cheap,6,M4_oneclass - R10,-0.0863,-0.1251,-0.0496,R10 beats M4_oneclass
+cheap,6,M5_sequence - R10,0.1675,0.1280,0.2061,M5_sequence clearly beats R10
+cheap,6,M5_sequence - M4_oneclass,0.2538,0.2152,0.2899,M5_sequence clearly beats M4_oneclass
+cheap,8,M4_oneclass - R10,-0.0235,-0.0626,0.0179,no clear difference
+cheap,8,M5_sequence - R10,0.1011,0.0616,0.1411,M5_sequence clearly beats R10
+cheap,8,M5_sequence - M4_oneclass,0.1246,0.0849,0.1670,M5_sequence clearly beats M4_oneclass
