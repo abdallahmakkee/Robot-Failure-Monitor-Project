@@ -270,7 +270,10 @@ def fit_calibrator(s, y, method):
     # on such a step then silences the whole block at once (found Nov 26: cheap-only fell to 1.5% false alarms
     # instead of 5% in task 03). A tiny strictly increasing term keeps the raw-score order inside each step;
     # it moves no risk by more than 1e-6, so Brier, ECE and the reliability diagram are unchanged.
-    return lambda z: iso.predict(z) + 1e-6 * np.asarray(z, dtype=float)
+    # Fixed Nov 27 (found by Abdallah): adding the term on top let risks reach 1.000001, which the shared checker
+    # rejects. Shrinking the isotonic part by the same amount keeps every risk inside [0, 1] for raw scores in [0, 1],
+    # without clipping (clipping would put all top attempts at exactly 1.0 and bring the ties back).
+    return lambda z: (1 - 1e-6) * iso.predict(z) + 1e-6 * np.asarray(z, dtype=float)
 
 
 def choose_calibrator(s, y, g):

@@ -29,6 +29,17 @@ def test_threshold_hits_the_target_false_alarm_rate_after_isotonic():
     assert abs((p[y == 0] > thr).mean() - 0.05) < 0.01
 
 
+@pytest.mark.parametrize("method", ["platt", "isotonic"])
+def test_calibrated_risk_stays_between_0_and_1(method):
+    """Found by Abdallah, Nov 27: risks of 1.000001 made the shared checker (features.predictions) reject the file."""
+    rng = np.random.default_rng(3)
+    s = np.concatenate([rng.uniform(0, 1, 500), [0.0, 1.0]])
+    y = (rng.uniform(size=502) < s).astype(int)
+    y[-1] = 1
+    p = T.fit_calibrator(s, y, method)(s)
+    assert p.min() >= 0 and p.max() <= 1
+
+
 def test_isotonic_moves_risk_by_at_most_one_millionth():
     rng = np.random.default_rng(2)
     s = rng.uniform(0.01, 0.99, 300)
