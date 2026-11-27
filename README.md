@@ -87,8 +87,13 @@ statistically matches the best one is chosen, and if it does not beat the best r
 ## 5. How we test (and what we do against leakage)
 
 - **Unseen policies only.** Every result comes from a robot policy (real arm) or checkpoint (simulator) the model never
-  trained on. A random split is shown once on purpose: on the Lift task it gave ROC-AUC 0.90-0.95, against 0.31-0.64 on an
-  unseen policy, because the model had learned to recognise the policy.
+  trained on. A random split is shown once on purpose (E5, `reports/e5/`): the same logistic regression, nothing tuned,
+  scored with a random split and with one policy held out. The random split always looks better. At the headline times
+  the ROC-AUC is 0.88 against 0.83 on Can with cheap sensors (+0.05), 0.88 against 0.85 with full sensors (+0.03), and
+  0.81 against 0.73 on the real arm (+0.08); every gap is above zero (paired DeLong). The gap is largest at the earliest
+  times (about +0.15 at 0.75 s on Can and 2 s on the real arm), when the model can tell which policy is running but
+  cannot yet see the failure. In an earlier exploration on the Lift task the gap was much larger (0.90-0.95 against
+  0.31-0.64).
 - **Lockbox.** Simulator checkpoints 8 and 11 plus 20% of checkpoints 7, 9, 10 and 12, and 2 whole real-arm policies
   (molmoact2 and grootn1.7, drawn by a rule fixed before any model existed), are opened once on Dec 1, after the model,
   threshold and code are frozen and signed. Split rules and counts: `reports/data_card.md`.
@@ -162,9 +167,9 @@ time (lead time against measured abort time, E16); the same analysis on the lock
 ## 8. Responsible ML
 
 1. **Data leakage.** Three leaks were found in the data and closed before training: attempt length gives the outcome away
-   on the real arm (fixed early prefixes only), a random split lets the model recognise the policy (unseen-policy splits
-   and a policy-fingerprint test), and step 0 of the simulator pose is junk (skipped). `tests/test_splits.py` fails if a
-   lockbox attempt enters development; `tests/test_features.py` fails if any feature reads a step after time T, if a
+   on the real arm (fixed early prefixes only), a random split lets the model recognise the policy (unseen-policy
+   splits; E5 shows a random split overstates ROC-AUC by up to +0.15 at the earliest times), and step 0 of the simulator
+   pose is junk (skipped). `tests/test_splits.py` fails if a lockbox attempt enters development; `tests/test_features.py` fails if any feature reads a step after time T, if a
    real-arm attempt that ended before T is padded instead of dropped, or if a feature depends on attempt length.
 2. **Robustness and distribution shift.** A deployed monitor always meets a robot policy it has not seen; every number is
    measured that way, and the lockbox adds two never-touched policies. Development data already shows the cost of this: a
