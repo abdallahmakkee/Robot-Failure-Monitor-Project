@@ -7,26 +7,32 @@ Fingerprint: multinomial logistic regression predicts the policy, 5-fold stratif
 
 | Dataset | Sensors | Time | Features | Fingerprint (95% CI) | Chance | Fingerprint verdict | Detection (95% CI) | False alarms |
 |---|---|---|---|---|---|---|---|---|
-| Simulator (Can) | cheap | 2.25 s | all | 0.64 (0.62-0.68) | 0.25 | well above chance | 21.3% (17.9-24.6) | 3.8% |
-| Simulator (Can) | cheap | 2.25 s | no actions | 0.54 (0.51-0.58) | 0.25 | well above chance | 27.9% (24.4-31.6) | 4.1% |
-| Simulator (Can) | cheap | 2.25 s | progress only | 0.36 (0.34-0.40) | 0.25 | in between | 24.3% (21.1-27.9) | 5.1% |
-| Simulator (Can) | full | 2.25 s | all | 0.66 (0.62-0.68) | 0.25 | well above chance | 28.8% (25.1-32.3) | 3.1% |
-| Simulator (Can) | full | 2.25 s | no actions | 0.58 (0.55-0.62) | 0.25 | well above chance | 39.0% (35.0-43.1) | 4.6% |
-| Simulator (Can) | full | 2.25 s | progress only | 0.40 (0.38-0.44) | 0.25 | in between | 48.9% (44.8-53.1) | 4.1% |
-| Real arm | cheap | 5 s | all | 0.80 (0.78-0.82) | 0.20 | well above chance | 37.1% (33.9-39.9) | 9.7% |
-| Real arm | cheap | 5 s | no actions | 0.56 (0.53-0.58) | 0.20 | well above chance | 23.7% (21.1-26.3) | 7.2% |
-| Real arm | cheap | 5 s | progress only | 0.30 (0.27-0.32) | 0.20 | in between | 4.6% (3.2-5.8) | 9.4% |
+| Simulator (Can) | cheap | 2.25 s | all | 0.64 (0.62-0.68) | 0.25 | well above chance | 21.3% (17.9-24.8) | 3.8% |
+| Simulator (Can) | cheap | 2.25 s | no actions | 0.54 (0.51-0.58) | 0.25 | well above chance | 27.9% (24.1-31.5) | 4.1% |
+| Simulator (Can) | cheap | 2.25 s | progress only | 0.36 (0.34-0.40) | 0.25 | in between | 24.3% (20.9-27.8) | 5.1% |
+| Simulator (Can) | full | 2.25 s | all | 0.66 (0.63-0.68) | 0.25 | well above chance | 28.8% (25.1-32.7) | 3.1% |
+| Simulator (Can) | full | 2.25 s | no actions | 0.58 (0.55-0.61) | 0.25 | well above chance | 39.0% (35.0-43.2) | 4.6% |
+| Simulator (Can) | full | 2.25 s | progress only | 0.40 (0.38-0.44) | 0.25 | in between | 48.9% (45.0-53.1) | 4.1% |
+| Real arm | cheap | 5 s | all | 0.80 (0.78-0.82) | 0.20 | well above chance | 37.1% (33.9-40.1) | 9.7% |
+| Real arm | cheap | 5 s | no actions | 0.56 (0.53-0.58) | 0.20 | well above chance | 23.7% (21.2-26.1) | 7.2% |
+| Real arm | cheap | 5 s | progress only | 0.30 (0.27-0.32) | 0.20 | in between | 4.6% (3.4-5.9) | 9.4% |
 
 ## Differences in detection (paired bootstrap, percentage points)
 
 | Dataset | Sensors | Model | Comparison | Difference (95% CI) | Reading |
 |---|---|---|---|---|---|
-| Simulator (Can) | cheap | logreg | all - no actions | -6.7 (-10.2 to -3.0) | small drop without actions (detection rises without them) |
-| Simulator (Can) | cheap | logreg | all - progress only | -3.0 (-7.4 to +1.2) | progress only matches all |
-| Simulator (Can) | full | logreg | all - no actions | -10.2 (-13.9 to -6.7) | small drop without actions (detection rises without them) |
-| Simulator (Can) | full | logreg | all - progress only | -20.0 (-24.4 to -16.2) | progress only matches all (and beats it) |
-| Real arm | cheap | logreg | all - no actions | +13.4 (+9.9 to +16.8) | large drop without actions |
-| Real arm | cheap | logreg | all - progress only | +32.5 (+29.3 to +35.4) | progress only falls short |
+| Simulator (Can) | cheap | logreg | all - no actions | -6.7 (-10.2 to -3.2) | small drop without actions (detection rises without them) |
+| Simulator (Can) | cheap | logreg | all - progress only | -3.0 (-7.6 to +1.4) | progress only matches all |
+| Simulator (Can) | cheap | rf | all - no actions | +6.2 (+2.8 to +9.5) | large drop without actions |
+| Simulator (Can) | cheap | rf | all - progress only | -0.7 (-5.1 to +4.0) | progress only matches all |
+| Simulator (Can) | full | logreg | all - no actions | -10.2 (-13.7 to -6.7) | small drop without actions (detection rises without them) |
+| Simulator (Can) | full | logreg | all - progress only | -20.0 (-24.3 to -16.0) | progress only matches all (and beats it) |
+| Simulator (Can) | full | rf | all - no actions | +3.2 (+0.4 to +6.0) | small drop without actions |
+| Simulator (Can) | full | rf | all - progress only | -6.0 (-9.8 to -2.6) | progress only matches all (and beats it) |
+| Real arm | cheap | logreg | all - no actions | +13.4 (+10.1 to +16.5) | large drop without actions |
+| Real arm | cheap | logreg | all - progress only | +32.5 (+29.3 to +35.6) | progress only falls short |
+| Real arm | cheap | rf | all - no actions | +0.2 (-2.0 to +2.5) | small drop without actions |
+| Real arm | cheap | rf | all - progress only | -1.6 (-4.8 to +1.6) | progress only matches all |
 
 ## Against the plan's outcomes (logistic regression, headline times)
 
@@ -80,4 +86,4 @@ Fingerprinting is measured inside the development policies (a random split by de
 | armnetbench | cheap | 8 | no actions | 36 | 0.539 | 0.2 | 0.207 | 0.107 |
 | armnetbench | cheap | 8 | progress only | 12 | 0.298 | 0.2 | 0.129 | 0.097 |
 
-Plot: `e6_shortcut_controls.png`. Lockbox not read. Random forest not run (use --with-rf).
+Plot: `e6_shortcut_controls.png`. Lockbox not read.

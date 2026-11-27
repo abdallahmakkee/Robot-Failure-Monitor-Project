@@ -168,8 +168,10 @@ time (lead time against measured abort time, E16); the same analysis on the lock
 
 1. **Data leakage.** Three leaks were found in the data and closed before training: attempt length gives the outcome away
    on the real arm (fixed early prefixes only), a random split lets the model recognise the policy (unseen-policy
-   splits; E5 shows a random split overstates ROC-AUC by up to +0.15 at the earliest times), and step 0 of the simulator
-   pose is junk (skipped). `tests/test_splits.py` fails if a lockbox attempt enters development;
+   splits; E5 shows a random split overstates ROC-AUC by up to +0.15 at the earliest times; in E6 a classifier names the
+   policy from its first seconds with balanced accuracy 0.64 on Can and 0.80 on the real arm, against 0.25 and 0.20 by
+   chance), and step 0 of the simulator pose is junk (skipped). `tests/test_splits.py` fails if a lockbox attempt
+   enters development;
    `tests/test_features.py` fails if any feature reads a step after time T, if a
    real-arm attempt that ended before T is padded instead of dropped, or if a feature depends on attempt length.
 2. **Robustness and distribution shift.** A deployed monitor always meets a robot policy it has not seen; every number is
@@ -216,7 +218,14 @@ Known in advance; not to be used:
 Known limitations: the lockbox holds 34% of the real-arm attempts (2 whole policies of 7) and 47% of simulator checkpoints
 7 to 12, so development has only 5 real-arm policies and its intervals are wide (kept as built: it was frozen before any
 result, `reports/data_card.md`). The real-arm winner's gain comes from 8 gripper features designed after looking at
-development results (E20 failed, E21 worked), so its development lead may be optimistic. The real-arm policies are partly trained, so they fail far more often (75%) than a factory cell would
+development results (E20 failed, E21 worked), so its development lead may be optimistic. How much the monitor leans on
+recognising the policy depends on the model (E6, unseen policies): on the real arm at 5 s, logistic regression loses 13
+points of detection without the commanded positions and tracking error (37% to 24%), the plan's "partly recognises
+policies" outcome, while a random forest loses none (29% either way); tracking error is also a genuine sign of trouble,
+so not all of the drop is identity. On Can with full sensors, the position and can-state features alone beat all
+features (49% against 29% for logistic regression, 44% against 38% for the random forest). That was found on
+development data after the fact, so on its own it is not a reason to change the frozen features. The real-arm policies
+are partly trained, so they fail far more often (75%) than a factory cell would
 (we reweight to 5-20% failures); the real arm has no object position, so the camera question is answered in simulation
 only; the closed-loop test uses a policy we trained ourselves. At 2.25 s into an attempt many failures have not shown yet
 (the earliest success comes at step 44, and most failures are attempts that never lift the can), so early warnings trade
