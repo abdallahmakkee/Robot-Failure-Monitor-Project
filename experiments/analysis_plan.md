@@ -288,3 +288,35 @@ Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints
 - **Question:** Does the false-alarm rate per policy move closer to the 10 percent target (Diffusion was 32
   percent with M3_gbt_grip), and what happens to detection?
 - **Outcomes:** reported as "with a 10-attempt setup per new robot", never as the main result. Secondary.
+
+### E24. Gripper features for every model: a fair ML ladder (real arm) - added Nov 27, before running it (Christia; agreed with Abdallah)
+- **Why:** E21 added the 8 gripper features to GBT only, so `M3_gbt_grip`'s lead over `M1_logreg` (+9.0 points) and
+  `M2_rf` (+11.2) mixes two changes, the model and the features. E10's rule (keep the simplest model that matches the
+  best) only works if every model gets the same inputs. No logistic regression or random forest with these features
+  has been fitted or scored before this entry.
+- **Change (one fixed set, real arm only, cheap sensors):** the same 8 features as E21 (`gripper_features()` in
+  `scripts/task07_gbt.py`, unchanged), added to the shared features for logistic regression and random forest.
+  Everything else as in task 02: frozen splits and unseen-policy folds, 30 Optuna trials, the three class-balance
+  options compared at 5 s on validation folds (that choice used at the other times), thresholds and calibration from
+  validation folds only. Model names `M1_logreg_grip` and `M2_rf_grip`. No other feature set or model is tried.
+- **Questions (5 s, 10 percent false alarms; 2, 4, 6 and 8 s also reported):**
+    1. Does each model gain from the gripper features (`M1_logreg_grip` vs `M1_logreg`, `M2_rf_grip` vs `M2_rf`)?
+    2. Gripper ladder: does `M3_gbt_grip` still beat `M1_logreg_grip` and `M2_rf_grip`, or does a simpler model match it?
+- **Selection (dated note to the selection rules R1-R3 in `scripts/select_and_freeze.py`, written before E24 runs):**
+  on the real arm the candidates are `M1_logreg`, `M2_rf`, `M3_gbt` and, from E21 and E24, `M1_logreg_grip`,
+  `M2_rf_grip`, `M3_gbt_grip`. Ladder order for R3, simplest first:
+  `M1_logreg < M2_rf < M3_gbt < M1_logreg_grip < M2_rf_grip < M3_gbt_grip`. Why the gripper models come after every
+  plain model: the 8 features were designed after looking at development results (E21 came from task 07's SHAP), so
+  adding them is the larger and less tested step. The chosen model is then compared with the best rule under R5, as
+  before. The simulator is unchanged (the gripper features are defined for the real arm only).
+- **False alarms:** the test-fold false-alarm rate and its interval are reported next to detection for every model
+  and for the best rule. If the chosen model's interval lies above the 10 percent target, the memo states that next
+  to the R5 verdict (Abdallah reports `M3_gbt_grip` at 13 percent vs R1's 10 percent at 5 s).
+- **Outcomes:**
+    - `M1_logreg_grip` or `M2_rf_grip` matches `M3_gbt_grip`: the simpler model is chosen, and the gain is credited to
+      the features, not to GBT.
+    - Neither matches: `M3_gbt_grip` earns its place, and E10 reports that GBT helps only with the gripper features.
+    - No model with gripper features beats the best rule: the real-arm recommendation stays "deploy the rule".
+    - Stated with every result: the gripper features were chosen on development data (E20 failed, E21 worked), so the
+      development gains may be optimistic; the lockbox (2 unseen policies, opened once) is the honest test.
+  Secondary experiment.
