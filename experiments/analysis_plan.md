@@ -167,6 +167,22 @@ Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints
     - At or above 90% at the realistic setting (middle of each range): pass.
     - Below: report the setting where it fails, and recommend the cheap-only fallback.
 
+Note, Nov 27 (Christia), written before E13 runs: how E13 is run, since the entry leaves these choices open.
+- **Monitors.** The camera is used by full-only (always-on tracking, E12's detection recommendation) and by the
+  adaptive A1 band and A5 gate at tracking budgets of 10, 30 and 50 percent; cheap-only is reported as the fallback
+  (only joint noise reaches it). A5 at its validation-chosen budget (0 percent, task 03) never uses the camera, so it
+  keeps its detection trivially; it is reported but is not the test. Headline: full-only and A1 at 10 percent.
+- **Models.** Task 03's random forests with task 02's parameters, trained on clean training checkpoints, with
+  calibration and thresholds from clean validation folds. Only the held-out checkpoint's inputs are corrupted (the
+  wrapper's rule). 2.25 s, 5 percent false alarms.
+- **Clean reference.** The same attempts passed through the wrapper with every fault at zero, so a drop comes from the
+  faults alone.
+- **Missing frames.** Both wrapper modes. Headline "hold": the last frame is repeated, and the steps before the first
+  frame are filled with the first frame received (it is known by T). "nan": summaries over the available frames only.
+  An attempt with no camera frame before T falls back to the cheap risk (plan, section 11); the share is reported.
+- **Pass.** Detection with faults divided by clean detection, same attempts, is at least 0.90 at the "realistic"
+  setting, with a paired bootstrap interval. False-alarm rates with faults are reported too.
+
 ### E14. Latency (plan test 4)
 - **Question:** Is the prediction time per step inside the Docker API on a laptop CPU under 10 ms?
 - **Plot:** Histogram of per-step latency with median, 95th and 99th percentile marked, and the 10 ms and
