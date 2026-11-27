@@ -231,3 +231,60 @@ Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints
 - **Folds:** `fold_task` in `data/splits/armnetbench_splits.csv`, development rows only. Thresholds are chosen on the training tasks only. The best rule uses one threshold pooled over its training tasks, because a per-task threshold cannot be tuned for a task it has never seen.
 - **Plot:** Detection at 5 s and 10 percent false alarms per held-out task, ML against best rule, with bootstrap intervals. A task with 0 successes shows detection only; the data card lists which ones.
 - **Outcomes:** Close to the leave-one-policy-out development result: the monitor carries over to new tasks. Much lower: a new task needs some examples first; say so in the limitations. Secondary experiment; the lockbox is not used.
+
+### E20. Per-policy normalisation of the features - added Nov 26, before running it (Abdallah)
+- **Why:** Task 07 (GBT, development data) found that one threshold does not carry over between policies: at 5 s
+  and 10 percent false alarms, detection per held-out policy ranged from 19 to 67 percent and Diffusion had 38
+  percent false alarms. Each policy moves in its own style, so "unusual" for one policy is normal for another.
+- **Change (one variant only):** before the model, each feature is rescaled within its own policy (Can: checkpoint)
+  as (value - median) / interquartile range, using that policy's development attempts still running at the
+  prediction time. No labels are used, so a new policy needs only a batch of its own unlabelled attempts. This is
+  transductive (the held-out policy's own unlabelled attempts set its scale); the report says so. Everything else
+  is unchanged: same GBT, same 30 Optuna trials, same folds, thresholds and calibration from validation folds.
+  Model name `M3_gbt_pnorm`.
+- **Question:** At 5 s and 10 percent false alarms (Can: 2.25 s, 5 percent), does `M3_gbt_pnorm` catch more failures
+  than `M3_gbt` on unseen policies, and does the spread of false alarms across policies shrink?
+- **Plot:** Detection and false-alarm rate per held-out policy, M3_gbt against M3_gbt_pnorm; paired bootstrap of the
+  detection difference.
+- **Outcomes:** Interval above 0: the gain is real on development data; the selection memo may choose it, and the
+  lockbox (opened once, Dec 1) tests it. Includes 0 or below: keep M3_gbt and report the null result. No other
+  normalisation variants are tried, so the lockbox is not overfitted by repeated attempts. Secondary experiment.
+
+### E21. Gripper features (real arm) - added Nov 26, before running it (Abdallah)
+- **Why:** In task 07 (GBT, development data) the strongest SHAP signal on the real arm was the gripper's tracking
+  error (`track_err5`, command minus position), but the shared features only summarise the whole prefix (last,
+  mean, std, min, max, change), so *when* the gripper acted and what it is doing *now* are lost.
+- **Change (one fixed set, real arm only, cheap sensors):** add 8 features of the gripper (joint 5: command c,
+  position p, error e = c - p) from the first T steps only, on top of the shared ones. With w = the last 20 steps
+  (1 s) and k = the step where the command changed most (the grasp):
+  G1-G3 mean, max |.| and std of e over the last 1 s; G4 mean |change in p| over the last 1 s (is it moving);
+  G5 mean |change in c| over the last 1 s; G6 k / T (when it grasped); G7 mean |e| from k to T (error kept after the
+  grasp: holding or stuck); G8 p at T minus p at k (how far it closed after the grasp).
+  Everything else as M3_gbt: 30 Optuna trials, folds, thresholds and calibration from validation folds. Model name
+  `M3_gbt_grip`. No other feature sets are tried.
+- **Question:** At 5 s and 10 percent false alarms, does `M3_gbt_grip` catch more failures than `M3_gbt` on unseen
+  policies? Also reported at 2, 4, 6, 8 s.
+- **Outcomes:** Paired interval above 0 at 5 s: keep it as a candidate for the selection memo (the lockbox tests it
+  once). Includes 0 or below: keep M3_gbt and report the null result. Secondary experiment.
+
+### E22. Majority vote of LR, RF and GBT+gripper (real arm) - added Nov 26, before running it (Abdallah)
+- **Change (one fixed version):** alarm when at least 2 of the 3 models alarm, each at its own threshold chosen
+  on validation folds (M1_logreg and M2_rf with their chosen balance, M3_gbt_grip from E21). No new fitting, so no
+  new validation is needed. Real arm, all prediction times, 10 percent false-alarm thresholds.
+- **Question:** At 5 s, does the vote catch more failures than M3_gbt_grip alone? Its false-alarm rate is not
+  fixed by construction, so detection and false alarms are both reported; a gain only counts if the false-alarm
+  rate stays at or below M3_gbt_grip's.
+- **Outcomes:** Paired detection interval above 0 with no more false alarms: candidate for the selection memo.
+  Otherwise keep M3_gbt_grip. Secondary experiment.
+
+### E23. Ten-attempt setup on each new robot (real arm) - added Nov 26, before running it (Abdallah)
+- **Scenario (labelled separately from the main result):** a factory records a few successful attempts of a new
+  robot before relying on the monitor. M3_gbt_grip's scores are unchanged; only the alarm threshold of each
+  held-out policy is reset from 10 of its own successful attempts (alarm if score > the 90th percentile of those
+  10), instead of the threshold from the training policies.
+- **Evaluation:** the 10 setup attempts are drawn at random from that policy's successes (50 draws, seed 490) and
+  removed from its test attempts; detection and false-alarm rate are averaged over the draws and compared with
+  the training-policy threshold on the same remaining attempts. Real arm, 5 s (other times secondary).
+- **Question:** Does the false-alarm rate per policy move closer to the 10 percent target (Diffusion was 32
+  percent with M3_gbt_grip), and what happens to detection?
+- **Outcomes:** reported as "with a 10-attempt setup per new robot", never as the main result. Secondary.

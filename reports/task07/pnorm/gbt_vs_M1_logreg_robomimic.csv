@@ -1,0 +1,9 @@
+tier,t,comparison,detection_difference,diff_ci_low,diff_ci_high,verdict
+cheap,15,M3_gbt_pnorm - M1_logreg,-0.05448154657293497,-0.08013937282229965,-0.0280577592879257,M1_logreg beats M3_gbt_pnorm
+cheap,30,M3_gbt_pnorm - M1_logreg,-0.10720562390158173,-0.14007634318077453,-0.07427512765637906,M1_logreg beats M3_gbt_pnorm
+cheap,45,M3_gbt_pnorm - M1_logreg,-0.0966608084358524,-0.14361875882228026,-0.050450058754406564,M1_logreg beats M3_gbt_pnorm
+cheap,60,M3_gbt_pnorm - M1_logreg,-0.09490333919156418,-0.13913318657127136,-0.04686177027629235,M1_logreg beats M3_gbt_pnorm
+full,15,M3_gbt_pnorm - M1_logreg,-0.11423550087873463,-0.14236127441273302,-0.08498556161109269,M1_logreg beats M3_gbt_pnorm
+full,30,M3_gbt_pnorm - M1_logreg,-0.07029876977152899,-0.10996187623073979,-0.031164183977347635,M1_logreg beats M3_gbt_pnorm
+full,45,M3_gbt_pnorm - M1_logreg,-0.29525483304042177,-0.3367007639850279,-0.2567764263944549,M1_logreg beats M3_gbt_pnorm
+full,60,M3_gbt_pnorm - M1_logreg,-0.23198594024604563,-0.28143070398383196,-0.18014427361853835,M1_logreg beats M3_gbt_pnorm

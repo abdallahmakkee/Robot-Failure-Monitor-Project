@@ -1,0 +1,6 @@
+tier,t,comparison,detection_difference,diff_ci_low,diff_ci_high,verdict
+cheap,2,M3_gbt_grip - M3_gbt,0.021319796954314713,0.0,0.042639593908629425,no clear difference
+cheap,4,M3_gbt_grip - M3_gbt,0.045685279187817285,0.018179079956188397,0.07274963602854546,M3_gbt_grip beats M3_gbt
+cheap,5,M3_gbt_grip - M3_gbt,0.07106598984771573,0.04421701231567675,0.09623181663099777,M3_gbt_grip clearly beats M3_gbt
+cheap,6,M3_gbt_grip - M3_gbt,0.01624365482233503,-0.010973820112695631,0.04273426529275971,no clear difference
+cheap,8,M3_gbt_grip - M3_gbt,0.01736465781409602,-0.005166489500578124,0.041711259648082206,no clear difference
