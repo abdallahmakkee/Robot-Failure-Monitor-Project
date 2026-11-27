@@ -296,11 +296,16 @@ From the project folder with the virtual environment active, in this order:
 | 2. Problem numbers | `python scripts/problem_numbers.py` | `reports/problem/` | minutes |
 | 3. Check the frozen splits | `python scripts/make_splits.py --check` | confirms `data/splits/` | seconds |
 | 4. Logistic regression and random forest | `python scripts/task02_baselines.py --dataset all` | `reports/task02/`, `reports/predictions/` | about 3.5 h (1.6 h simulator, 1.8 h real arm; the two datasets can run in parallel in two windows) |
-| 5. *TODO* gradient-boosted trees, rules, one-class and sequence models | *Abdallah and Rasha add their commands* | `reports/predictions/` | |
+| 5a. Gradient-boosted trees (M3) | `python scripts/task07_gbt.py --dataset all` | `reports/task07/`, `reports/predictions/*_M3_gbt.csv` | about 1.2 h |
+| 5b. GBT + gripper features (E21), then E20, E22, E23 | `python scripts/task07_gbt.py --dataset armnetbench --gripper`, `python scripts/task07_gbt.py --dataset all --policy-norm`, `python scripts/task07_extras.py` | `reports/task07/grip/`, `pnorm/`, `extras/` (each with `RESULT.md`) | 25 min, 40 min, seconds |
+| 5c. Rules | `python scripts/task03_rules.py`, then `python scripts/task03_rules_summary.py` | `reports/rules/`, `reports/predictions/*_R*.csv` | about 15 min |
+| 5d. *TODO (Rasha)* one-class and sequence models | | `reports/predictions/` | |
 | 6. One table with every model and rule | `python scripts/task02_baselines.py --merge` | `reports/task02/combined_*.md` | seconds |
 | 7. Adaptive monitor and cost curves (headline time, 2.25 s) | `python scripts/task03_adaptive.py` | `reports/task03/` | 2 to 6 min |
 | 8. Model selection memo | `python scripts/select_and_freeze.py` | `reports/selection_memo.md` | seconds |
-| 9. *TODO* lockbox run, closed loop, API and dashboard | *Abdallah and Rasha add their commands* | | |
+| 9a. Simulator (WSL or Linux, see `sim/requirements-sim.txt`): train our robot policy, replay attempts as video | `python sim/make_bc_rnn_config.py`, then `python -m robomimic.scripts.train --config configs/bc_rnn_can_ph.json`; `python sim/show_arm.py` | `experiments/results/bc_rnn_can_ph/`, `sim/videos/` | about 10 h (CPU); minutes |
+| 9b. API | `python serving/monitor.py`, then `uvicorn serving.api:app --port 8000` (section 10) | `serving/artifacts/` | 1 min |
+| 9c. *TODO* lockbox run, closed loop and dashboard | *Abdallah and Rasha add their commands* | | |
 | 10. Check that a fresh machine reproduces everything | `python scripts/check_reproduction.py` | `reports/reproduction/checklist.md` | 1 to 2 h |
 
 Add `--quick` to steps 4 and 7 for a few-minute smoke test. `python -m pytest -q` runs the unit and leakage tests.
