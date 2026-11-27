@@ -14,6 +14,12 @@ SELECTION RULES (pre-registered)
         and choose the first model that "matches" the best one (paired bootstrap, lower 95% bound of its
         detection minus the best's >= -5 points). Why: the course rewards justified complexity; a more complex
         model must earn its place (analysis plan E10).
+        Dated note (Nov 27, E24, written before E24 ran): on the real arm the candidates also include the gripper
+        models from E21 and E24 (reports/task07/grip/), and the ladder becomes
+            M1_logreg < M2_rf < M3_gbt < M4_oneclass < M5_seq < M1_logreg_grip < M2_rf_grip < M3_gbt_grip
+        Why last: the 8 gripper features were designed after looking at development results, so adding them is
+        the larger and less tested step. Each decision also reports the chosen model's and the best rule's
+        false-alarm rate with its interval; if the chosen model's interval lies above the target, the memo says so.
     R4  Best rule = rule with the highest validation-fold detection (val_detection column), never test results.
     R5  ML vs rules: if the chosen model does not beat the best rule (paired bootstrap, lower bound > 0), the
         recommendation is to deploy the best rule (decision table, analysis plan E12), and the memo says so first.
@@ -52,8 +58,10 @@ ROOT = T.ROOT
 MEMO = ROOT / "reports" / "selection_memo.md"
 FROZEN = ROOT / "configs" / "frozen_model.json"
 MODELS = ROOT / "models"
-LADDER = ["M1_logreg", "M2_rf", "M3_gbt", "M4_oneclass", "M5_seq"]
-OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_seq": "Rasha"}
+GRIP_DIR = ROOT / "reports" / "task07" / "grip"        # E21 and E24: gripper models, real arm only
+LADDER = ["M1_logreg", "M2_rf", "M3_gbt", "M4_oneclass", "M5_seq", "M1_logreg_grip", "M2_rf_grip", "M3_gbt_grip"]
+OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_seq": "Rasha",
+         "M1_logreg_grip": "Christia (E24)", "M2_rf_grip": "Christia (E24)", "M3_gbt_grip": "Abdallah (E21)"}
 MARGIN = 0.05
 
 
@@ -71,8 +79,14 @@ def git_commit() -> str:
         return "git not found"
 
 
+def candidate_files() -> list[Path]:
+    """reports/predictions/ plus the real-arm gripper models of E21 and E24 (dated note under R3)."""
+    grip = [f for f in sorted(GRIP_DIR.glob("armnetbench_M*_grip.csv")) if f.stem.split("_", 1)[1] in LADDER]
+    return sorted(T.PRED_DIR.glob("*.csv")) + grip
+
+
 def load_predictions() -> pd.DataFrame:
-    files = sorted(T.PRED_DIR.glob("*.csv"))
+    files = candidate_files()
     if not files:
         sys.exit("No prediction files in reports/predictions/. Run task 02 first.")
     p = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
@@ -119,6 +133,8 @@ def select(pred: pd.DataFrame, dataset: str, tier: str) -> dict:
             chosen = m
             break
     out.update({"best_ml": best, "chosen": chosen, "ladder_checks": checks})
+    fa_rng = np.random.default_rng(T.SEED + 1)        # own stream, so the paired intervals stay as before
+    out["false_alarms"] = {"target": T.PRIMARY_FA[dataset], chosen: fa_rate(d, chosen, key, fa_rng)}
     if rules:                                      # R4: best rule by validation detection only
         if "val_detection" in d and d[d.model.isin(rules)].val_detection.notna().any():
             best_rule = d[d.model.isin(rules)].groupby("model").val_detection.mean().idxmax()
@@ -129,7 +145,18 @@ def select(pred: pd.DataFrame, dataset: str, tier: str) -> dict:
         if best_rule:
             r = T.paired(d, chosen, best_rule, key, rng)
             out.update({"best_rule": best_rule, "vs_best_rule": r, "ml_beats_rule": bool(r and r["diff_ci_low"] > 0)})
+            out["false_alarms"][best_rule] = fa_rate(d, best_rule, key, fa_rng)
     return out
+
+
+def fa_rate(d: pd.DataFrame, model: str, key: str, rng) -> tuple[float, float, float]:
+    """Realized false-alarm rate on the development test folds at the operating point, with a bootstrap interval."""
+    g = d[(d.model == model) & (d.y == 0)]
+    alarm = (g.score > g[f"thr_{key}"]).to_numpy(dtype=float)
+    if not len(alarm):
+        return (float("nan"),) * 3
+    lo, hi = T.boot_ci(lambda i: alarm[i].mean(), len(alarm), rng)
+    return float(alarm.mean()), float(lo), float(hi)
 
 
 def stub_status() -> list[str]:
@@ -222,6 +249,15 @@ def write_memo(results: list[dict], t03: dict, frozen: dict | None, stubs: list[
             lines.append(f"- Best rule (R4, {r['best_rule_chosen_by']}): {r['best_rule']}. Chosen model vs best rule: {fmt_check(r['vs_best_rule'])}.")
             if not r["ml_beats_rule"]:
                 lines.append("- **R5: the chosen model does not beat the best rule on development data. Recommendation: deploy the best rule.**")
+        fas = r.get("false_alarms", {})
+        if fas:
+            target = fas["target"]
+            parts = [f"{m} {v[0]:.1%} ({v[1]:.1%} to {v[2]:.1%})" for m, v in fas.items() if m != "target"]
+            lines.append(f"- False alarms on the development test folds (target {target:.0%}): " + "; ".join(parts) + ".")
+            c = fas.get(r["chosen"])
+            if c and c[1] > target:
+                lines.append(f"- **Note (E24): {r['chosen']}'s false-alarm interval lies above the {target:.0%} target, "
+                             "so part of its detection gain is bought with extra false alarms.**")
         elif "best_rule_chosen_by" in r:
             lines.append(f"- Rules: {r['best_rule_chosen_by']}.")
         else:
@@ -239,7 +275,7 @@ def write_memo(results: list[dict], t03: dict, frozen: dict | None, stubs: list[
                       "and the README reports the trade-off rather than one side of it."]
         lines += [""]
     lines += ["## Fingerprints (R8)\n", f"- Git commit: `{git_commit()}`"]
-    fp = [ROOT / "configs" / "costs_and_bar.json", *sorted(T.SPLITS.glob("*.csv")), *sorted(T.PRED_DIR.glob("*.csv"))]
+    fp = [ROOT / "configs" / "costs_and_bar.json", *sorted(T.SPLITS.glob("*.csv")), *candidate_files()]
     lines += [f"- `{p.relative_to(ROOT)}`: `{sha(p)}`" for p in fp if p.exists()]
     if frozen:
         lines += ["", "## Frozen models\n"]

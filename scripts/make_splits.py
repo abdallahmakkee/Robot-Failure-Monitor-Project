@@ -156,6 +156,24 @@ def md(df: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def split_limitations(can: pd.DataFrame, real: pd.DataFrame, ptable: pd.DataFrame) -> list[str]:
+    """How much data the lockbox takes, computed from the split files (added Nov 27; the split itself is unchanged)."""
+    r_lb, r_all = int((real.split == "lockbox").sum()), len(real)
+    c_used = can[can.split != "excluded"]
+    c_lb = int((c_used.split == "lockbox").sum())
+    big = ptable.attempts.idxmax()
+    return [
+        f"- Real arm: the lockbox holds {r_lb:,} of {r_all:,} attempts ({r_lb / r_all:.0%}). It takes 2 whole policies of 7, "
+        f"and one of them, {big}, is the largest policy ({int(ptable.attempts.max())} attempts). Development keeps 5 policies, "
+        "so leave-one-policy-out has only 5 folds and the development intervals are wide.",
+        f"- Simulator: the lockbox holds {c_lb:,} of the {len(c_used):,} attempts of checkpoints 7 to 12 "
+        f"({c_lb / len(c_used):.0%}): 2 whole checkpoints plus {CAN_HOLDOUT_SHARE:.0%} of the other four.",
+        "- Kept as built (team decision, Nov 27): the split was frozen and fingerprinted before any result, and resizing it "
+        "after seeing development results would break that freeze. A smaller lockbox would leave more development data "
+        "but give a weaker final test.\n",
+    ]
+
+
 def data_card(can: pd.DataFrame, real: pd.DataFrame, picks: list[str], ptable: pd.DataFrame, sums: dict) -> str:
     t = ptable.reset_index()[["policy_type", "attempts", "successes", "failures", "success_rate", "half", "eligible", "lockbox"]]
     t["success_rate"] = t.success_rate.round(3)
@@ -189,10 +207,12 @@ def data_card(can: pd.DataFrame, real: pd.DataFrame, picks: list[str], ptable: p
         *task_fold_notes(real),
         f"- `fold_within_s0..s2`: 5-fold stratified folds inside each checkpoint or policy with at least {MIN_EACH} of each outcome, "
         "three seeds (E4 within-policy upper bound). Empty where a group is too small.\n",
+        "## Limitations of the split\n",
+        *split_limitations(can, real, ptable),
         "## Checksums (SHA-256)\n",
         *[f"- `{k}`: `{v}`" for k, v in sums.items()],
         "",
-        "Checked by: *Abdallah (pending)*",
+        "Checked by: Abdallah (Nov 25: rebuilt identical files, tests pass; PR #4 merged Nov 26).",
     ])
 
 
@@ -208,12 +228,21 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="confirm the committed split files are what this script makes")
     ap.add_argument("--force", action="store_true", help="overwrite existing split files (only before the sign-off)")
+    ap.add_argument("--card", action="store_true",
+                    help="rewrite only reports/data_card.md; refuses unless the split files are identical to a fresh rebuild")
     a = ap.parse_args()
     can, real, picks, ptable, files, sums = build()
     if a.check:
         bad = [k for k, v in files.items() if not (SPLITS / k).exists() or (SPLITS / k).read_bytes() != v]
         print("Split files identical to a fresh rebuild." if not bad else f"DIFFERENT from a fresh rebuild: {bad}")
         sys.exit(1 if bad else 0)
+    if a.card:
+        bad = [k for k, v in files.items() if not (SPLITS / k).exists() or (SPLITS / k).read_bytes() != v]
+        if bad:
+            sys.exit(f"Refusing: split files differ from a fresh rebuild: {bad}")
+        CARD.write_text(data_card(can, real, picks, ptable, sums), encoding="utf-8")
+        print(f"Split files unchanged (identical to a fresh rebuild). Rewrote {CARD} only.")
+        return
     if any((SPLITS / k).exists() for k in files) and not a.force:
         sys.exit("Split files already exist. They are frozen; use --check to verify them, or --force before the sign-off.")
     SPLITS.mkdir(parents=True, exist_ok=True)

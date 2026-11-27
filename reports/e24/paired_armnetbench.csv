@@ -1,0 +1,41 @@
+t,question,comparison,detection_difference,diff_ci_low,diff_ci_high,verdict,matches
+2,Q1: gain from the features,M1_logreg_grip - M1_logreg,0.0,-0.005989077122137626,0.005912800529372842,no clear difference,True
+2,Q1: gain from the features,M2_rf_grip - M2_rf,0.04365482233502538,0.026444305976576574,0.061516891239254315,M2_rf_grip beats M2_rf,True
+2,Q2: gripper ladder,M3_gbt_grip - M1_logreg_grip,0.03654822335025382,0.016053275602409645,0.05677858565737052,M3_gbt_grip beats M1_logreg_grip,True
+2,Q2: gripper ladder,M3_gbt_grip - M2_rf_grip,0.05380710659898477,0.03153531271452083,0.07567681375019977,M3_gbt_grip clearly beats M2_rf_grip,True
+2,Q2: gripper ladder,M2_rf_grip - M1_logreg_grip,-0.017258883248730955,-0.0398447731927638,0.0030613809941154456,no clear difference,True
+2,vs best rule,M1_logreg_grip - R11,-0.014213197969543151,-0.03941945424566497,0.011270780790248002,no clear difference,True
+2,vs best rule,M2_rf_grip - R11,-0.031472081218274106,-0.05757091330865533,-0.0020384261453947217,R11 beats M2_rf_grip,False
+2,vs best rule,M3_gbt_grip - R11,0.022335025380710666,-0.004090929235756311,0.0498550590332479,no clear difference,True
+4,Q1: gain from the features,M1_logreg_grip - M1_logreg,-0.002030456852791851,-0.018148385049942675,0.014373716632443523,no clear difference,True
+4,Q1: gain from the features,M2_rf_grip - M2_rf,-0.024365482233502544,-0.042818938938186175,-0.007150153217568954,M2_rf beats M2_rf_grip,True
+4,Q2: gripper ladder,M3_gbt_grip - M1_logreg_grip,0.0010152284263959532,-0.02848430689101761,0.032363939582505954,no clear difference,True
+4,Q2: gripper ladder,M3_gbt_grip - M2_rf_grip,0.10659898477157362,0.07962655051246094,0.135169483632209,M3_gbt_grip clearly beats M2_rf_grip,True
+4,Q2: gripper ladder,M2_rf_grip - M1_logreg_grip,-0.10558375634517767,-0.13622527235448442,-0.07777408920667347,M1_logreg_grip beats M2_rf_grip,False
+4,vs best rule,M1_logreg_grip - S1,0.005076142131979711,-0.025204804596855906,0.03331335868974617,no clear difference,True
+4,vs best rule,M2_rf_grip - S1,-0.10050761421319795,-0.13156119040891587,-0.06882222465633388,S1 beats M2_rf_grip,False
+4,vs best rule,M3_gbt_grip - S1,0.006091370558375664,-0.027819448259347675,0.04029110652900902,no clear difference,True
+5,Q1: gain from the features,M1_logreg_grip - M1_logreg,-0.03756345177664977,-0.055612770339855844,-0.019549764461576986,M1_logreg beats M1_logreg_grip,False
+5,Q1: gain from the features,M2_rf_grip - M2_rf,-0.013197969543147225,-0.03715059306512505,0.01113673705758764,no clear difference,True
+5,Q2: gripper ladder,M3_gbt_grip - M1_logreg_grip,0.12791878172588833,0.09656684944377003,0.15784521596639722,M3_gbt_grip clearly beats M1_logreg_grip,True
+5,Q2: gripper ladder,M3_gbt_grip - M2_rf_grip,0.12487309644670053,0.09897063756573676,0.1518038038038038,M3_gbt_grip clearly beats M2_rf_grip,True
+5,Q2: gripper ladder,M2_rf_grip - M1_logreg_grip,0.003045685279187804,-0.02705921566077005,0.032738554486740734,no clear difference,True
+5,vs best rule,M1_logreg_grip - R1,-0.07208121827411168,-0.10749318066789931,-0.03215999677100363,R1 beats M1_logreg_grip,False
+5,vs best rule,M2_rf_grip - R1,-0.06903553299492388,-0.10917222554381004,-0.030118972885530084,R1 beats M2_rf_grip,False
+5,vs best rule,M3_gbt_grip - R1,0.05583756345177665,0.01331614785992221,0.09475914348426553,M3_gbt_grip clearly beats R1,True
+6,Q1: gain from the features,M1_logreg_grip - M1_logreg,0.042639593908629425,0.02492514667834502,0.06057388487497465,M1_logreg_grip beats M1_logreg,True
+6,Q1: gain from the features,M2_rf_grip - M2_rf,0.12182741116751272,0.10020425031629705,0.1454809795266972,M2_rf_grip clearly beats M2_rf,True
+6,Q2: gripper ladder,M3_gbt_grip - M1_logreg_grip,0.07715736040609139,0.04430794455661994,0.11286065777967841,M3_gbt_grip clearly beats M1_logreg_grip,True
+6,Q2: gripper ladder,M3_gbt_grip - M2_rf_grip,-0.06294416243654827,-0.08638627317581835,-0.03849662156981223,M2_rf_grip beats M3_gbt_grip,False
+6,Q2: gripper ladder,M2_rf_grip - M1_logreg_grip,0.14010152284263966,0.10556579803236037,0.17566176201568348,M2_rf_grip clearly beats M1_logreg_grip,True
+6,vs best rule,M1_logreg_grip - R10,0.0578680203045685,0.020364533200034694,0.09649535175879395,M1_logreg_grip clearly beats R10,True
+6,vs best rule,M2_rf_grip - R10,0.19796954314720816,0.16528590075634847,0.23272878097756886,M2_rf_grip clearly beats R10,True
+6,vs best rule,M3_gbt_grip - R10,0.1350253807106599,0.09817613666297872,0.16943266426559925,M3_gbt_grip clearly beats R10,True
+8,Q1: gain from the features,M1_logreg_grip - M1_logreg,-0.0030643513789581633,-0.018971981330092785,0.013960931276522226,no clear difference,True
+8,Q1: gain from the features,M2_rf_grip - M2_rf,-0.03472931562819204,-0.05510362720815507,-0.015227270391911046,M2_rf beats M2_rf_grip,False
+8,Q2: gripper ladder,M3_gbt_grip - M1_logreg_grip,0.038815117466802884,-0.0010506072874493773,0.07909462771955639,no clear difference,True
+8,Q2: gripper ladder,M3_gbt_grip - M2_rf_grip,0.02757916241062308,0.006120445156914747,0.050322099641353535,M3_gbt_grip beats M2_rf_grip,True
+8,Q2: gripper ladder,M2_rf_grip - M1_logreg_grip,0.011235955056179803,-0.02377807292924416,0.04841376020909595,no clear difference,True
+8,vs best rule,M1_logreg_grip - R10,-0.02349336057201229,-0.06032355861554511,0.0152944566747607,no clear difference,False
+8,vs best rule,M2_rf_grip - R10,-0.012257405515832487,-0.046905523121119494,0.021497134715746113,no clear difference,True
+8,vs best rule,M3_gbt_grip - R10,0.015321756894790595,-0.015434093607568283,0.04766976492026585,no clear difference,True

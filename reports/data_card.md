@@ -77,9 +77,15 @@ Made by `scripts/make_splits.py` from the task 01 cleaned lists. Nothing in this
 - `Push the Displayport cable into the cable holder on the white block`: 0 successes in development (180 failures), so this fold measures detection only; it has no successes to raise a false alarm on.
 - `fold_within_s0..s2`: 5-fold stratified folds inside each checkpoint or policy with at least 15 of each outcome, three seeds (E4 within-policy upper bound). Empty where a group is too small.
 
+## Limitations of the split
+
+- Real arm: the lockbox holds 701 of 2,047 attempts (34%). It takes 2 whole policies of 7, and one of them, molmoact2, is the largest policy (473 attempts). Development keeps 5 policies, so leave-one-policy-out has only 5 folds and the development intervals are wide.
+- Simulator: the lockbox holds 840 of the 1,800 attempts of checkpoints 7 to 12 (47%): 2 whole checkpoints plus 20% of the other four.
+- Kept as built (team decision, Nov 27): the split was frozen and fingerprinted before any result, and resizing it after seeing development results would break that freeze. A smaller lockbox would leave more development data but give a weaker final test.
+
 ## Checksums (SHA-256)
 
 - `robomimic_splits.csv`: `e5c548424e8c192f7b89c0b658f2e07d50be937f7da721e685d3273d1450eedc`
 - `armnetbench_splits.csv`: `586aca68f90d39e19b11867adaf8ec64b10372a2d92de5d5ca5291cbc64d5f2d`
 
-Checked by: *Abdallah (pending)*
+Checked by: Abdallah (Nov 25: rebuilt identical files, tests pass; PR #4 merged Nov 26).
