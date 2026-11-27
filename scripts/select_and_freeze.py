@@ -231,7 +231,7 @@ def freeze_model(dataset: str, tier: str, model_name: str, trials: int) -> dict:
     joblib.dump({"model": final, "calibration_method": method, "calibrator": cal, "thresholds": thr,
                  "operating_point": T.primary_key(dataset), "dataset": dataset, "tier": tier, "prefix_steps": steps,
                  "model_name": model_name, "params": params, "balance": bal}, path)
-    return {"file": str(path.relative_to(ROOT)), "sha256": sha(path), "params": params, "balance": bal,
+    return {"file": path.relative_to(ROOT).as_posix(), "sha256": sha(path), "params": params, "balance": bal,
             "calibration": method, "thresholds": thr, "n_training_attempts": int(use.sum())}
 
 
@@ -335,6 +335,9 @@ def main() -> None:
             k = f"{r['dataset']}/{r['tier']}"
             if r["chosen"] in ("M1_logreg", "M2_rf"):
                 frozen[k] = freeze_model(r["dataset"], r["tier"], r["chosen"], a.trials)
+            elif r["chosen"] == "M3_gbt_grip" and (ROOT / "scripts" / "freeze_gbt_grip.py").exists():
+                import freeze_gbt_grip                 # Abdallah's freeze (PR #14): same recipe and bundle format
+                frozen[k] = freeze_gbt_grip.freeze(a.trials)
             else:
                 frozen[k] = {"model_name": r["chosen"], "owner": OWNER.get(r["chosen"]),
                              "todo": f"TODO {OWNER.get(r['chosen'])}: add the frozen {r['chosen']} file under models/ and rerun --freeze --force"}
