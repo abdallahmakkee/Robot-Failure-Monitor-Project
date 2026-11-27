@@ -83,6 +83,19 @@ change it after that experiment has produced numbers. Cost weights and the deplo
     - A large gap (as on Lift, 0.90–0.95 against 0.31–0.64): confirms why only unseen-policy splits are used.
     - A small gap on Can: the policy shortcut is weaker there; report it, but no change to the protocol.
 
+Note, Nov 27 (Christia), written before E5 runs: how E5 is run, since the entry leaves these choices open.
+- **Data.** Lift is not in our data (its numbers above come from the earlier exploration), so E5 runs on Can, cheap
+  and full sensors, development checkpoints 7, 9, 10, 12 only. The real arm (cheap, 5 development policies) is a
+  secondary panel. The lockbox is not read.
+- **Model.** Logistic regression only, C = 1, balanced class weights, scaling inside the training fold, nothing tuned,
+  so the split is the only thing that changes. Features from `features/build.py`.
+- **Splits.** Random: 5-fold stratified by outcome, 3 seeds. Leave-one-policy-out: as in every other entry.
+- **Test.** Gap = pooled ROC-AUC (random) minus pooled ROC-AUC (leave-one-policy-out) on the same attempts, paired
+  DeLong (shared definitions), once per seed. Headline: Can at 2.25 s, real arm at 5 s; other times are plotted.
+- **"Large gap"** = at least 0.05 AUC with the 95% interval above 0 for all 3 seeds; otherwise "small gap". ROC-AUC
+  inside each held-out policy is reported (the range quoted for Lift) but not tested.
+- Script: `scripts/e5_random_split.py`, output `reports/e5/`.
+
 ### E6. Shortcut controls: policy fingerprint, action ablation, progress-only model
 - **Question:** Can a classifier tell which policy made an attempt from its first seconds? Does the monitor's
   score fall without action features, or with progress features only?
