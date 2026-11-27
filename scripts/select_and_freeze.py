@@ -66,6 +66,17 @@ LADDERS = {"robomimic": LADDER, "armnetbench": LADDER + GRIP_LADDER}    # dated 
 OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_seq": "Rasha",
          "M1_logreg_grip": "Christia", "M2_rf_grip": "Christia", "M3_gbt_grip": "Abdallah"}
 MARGIN = 0.05
+# Choices the rules leave to the team (R6 says the sensor choice is made at signing when E12 and E17 disagree).
+# Written Nov 27, before the lockbox; every signature confirms them.
+TEAM_CHOICES = [
+    "Simulator sensors (Nov 27, proposed by Abdallah, agreed by Christia): cheap sensors with rule R11 is the main "
+    "recommendation, because it needs no object tracking and the chosen ML model does not beat R11 (R5). Full "
+    "sensors with M2_rf is the option for a cell that can afford object tracking: it catches more failures (E12) "
+    "but costs more to run (E17).",
+    "Features (Nov 27, E5/E6): unchanged. E6's finding that position-only features beat all features on Can with "
+    "full sensors came from development data after the fact; it is reported in the README limitations.",
+    "Real arm: M3_gbt_grip, with its higher false-alarm rate stated in words above (Abdallah's review of PR #13).",
+]
 
 
 def sha(path: Path) -> str:
@@ -75,8 +86,12 @@ def sha(path: Path) -> str:
 def git_commit() -> str:
     try:
         out = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
-                               capture_output=True, text=True).stdout.strip()
+        # The memo is the file being written, so its own pending change is not counted (otherwise every regenerated
+        # memo would report itself as an uncommitted change).
+        memo = MEMO.relative_to(ROOT).as_posix()
+        dirty = [ln for ln in subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
+                                             capture_output=True, text=True).stdout.splitlines()
+                 if ln[3:].strip().strip('"') != memo]
         return out.stdout.strip() + (" (uncommitted changes present)" if dirty else "")
     except FileNotFoundError:
         return "git not found"
@@ -257,6 +272,13 @@ def write_memo(results: list[dict], t03: dict, frozen: dict | None, stubs: list[
             flag = " **Above the target: its interval lies above it, so its detection is not at the same false-alarm rate.**" if f["above_target"] else ""
             lines.append(f"- False alarms (dev, unseen folds) of {m}: {f['rate']:.1%} ({f['ci_low']:.1%} to {f['ci_high']:.1%}); "
                          f"target {f['target']:.0%}.{flag}")
+        fas, rule = r.get("false_alarms", {}), r.get("best_rule")
+        c = fas.get(r["chosen"])
+        if (c and rule in fas and c["rate"] > c["target"] and c["rate"] > fas[rule]["rate"]
+                and r["detection"][r["chosen"]] > r["detection"][rule]):
+            lines.append(f"- **In words:** {r['chosen']} alarms more often than {rule} ({c['rate']:.1%} against "
+                         f"{fas[rule]['rate']:.1%}, target {c['target']:.0%}), so part of its extra detection comes from "
+                         "alarming more, not only from seeing failures better. The lockbox reports both rates.")
         lines.append("")
     if t03:
         rec, cost = t03.get("recommendation", "").replace("**", ""), t03.get("cost", "")
@@ -269,6 +291,7 @@ def write_memo(results: list[dict], t03: dict, frozen: dict | None, stubs: list[
                       "reference cell. Both are pre-registered results; the team states both and chooses at signing, "
                       "and the README reports the trade-off rather than one side of it."]
         lines += [""]
+    lines += ["## Team choices at signing (not made by a rule)\n"] + [f"- {c}" for c in TEAM_CHOICES] + [""]
     lines += ["## Fingerprints (R8)\n", f"- Git commit: `{git_commit()}`"]
     fp = [ROOT / "configs" / "costs_and_bar.json", *sorted(T.SPLITS.glob("*.csv")), *candidate_files()]
     lines += [f"- `{p.relative_to(ROOT)}`: `{sha(p)}`" for p in fp if p.exists()]
