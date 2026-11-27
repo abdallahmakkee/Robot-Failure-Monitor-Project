@@ -7,6 +7,9 @@ Then open http://127.0.0.1:8000/docs to try every endpoint in the browser.
 Endpoints
     GET  /health                   status, and for each dataset: the inputs to send per step, check times, model
     POST /session                  start an attempt: {"dataset": "armnetbench" | "robomimic"} -> {"session_id": ...}
+                                   optional "monitor": "default" (the model below), or for the simulator's
+                                   stop-and-retry loop (task 05) "frozen_model" or "rule_R11"
+                                   (serving/loop_monitors.py), checked at step 45 only
     POST /session/{id}/step        send ONE step (20 Hz): {"readings": [...]} in the order given by /health.
                                    When a check time is reached the risk is computed; the reply always carries the
                                    latest check and whether an alarm has fired so far in this attempt.
@@ -37,10 +40,22 @@ app = FastAPI(title="Robot failure monitor", version="0.1.0",
               description="Early failure warnings for robot pick-and-place from cheap joint sensors.")
 
 MONITORS: dict[str, Monitor] = {}      # loaded on first use; tests put small stand-in monitors here
+LOOP_MONITORS: dict[str, object] = {}  # task 05: frozen model and rule R11 for the simulator (serving/loop_monitors.py)
+MonitorName = Literal["default", "frozen_model", "rule_R11"]
 SESSIONS: dict[str, dict] = {}
 
 
-def get_monitor(dataset: str) -> Monitor:
+def get_monitor(dataset: str, name: str = "default") -> Monitor:
+    if name != "default":
+        if dataset != "robomimic":
+            raise HTTPException(422, f"monitor {name!r} exists for the simulator (robomimic) only")
+        if name not in LOOP_MONITORS:
+            from serving.loop_monitors import load
+            try:
+                LOOP_MONITORS[name] = load(name)
+            except FileNotFoundError as e:
+                raise HTTPException(503, str(e)) from e
+        return LOOP_MONITORS[name]
     if dataset not in MONITORS:
         try:
             MONITORS[dataset] = load_monitor(dataset)
@@ -52,6 +67,7 @@ def get_monitor(dataset: str) -> Monitor:
 class NewSession(BaseModel):
     dataset: Dataset = "armnetbench"
     note: str | None = Field(None, description="free text, e.g. robot or task name")
+    monitor: MonitorName = "default"
 
 
 class Step(BaseModel):
@@ -82,11 +98,17 @@ def health() -> dict:
 
 @app.post("/session")
 def new_session(body: NewSession) -> dict:
-    get_monitor(body.dataset)                       # fail now, not at the first check, if no model is built
+    m = get_monitor(body.dataset, body.monitor)      # fail now, not at the first check, if no model is built
     sid = uuid.uuid4().hex[:12]
-    SESSIONS[sid] = {"dataset": body.dataset, "note": body.note, "rows": [], "checks": [], "alarm": False}
-    return {"session_id": sid, "dataset": body.dataset, "inputs": INPUTS[body.dataset],
-            "check_steps": list(CHECKS[body.dataset].values())}
+    SESSIONS[sid] = {"dataset": body.dataset, "note": body.note, "monitor": body.monitor, "rows": [], "checks": [],
+                     "alarm": False}
+    return {"session_id": sid, "dataset": body.dataset, "monitor": body.monitor, "inputs": INPUTS[body.dataset],
+            "check_steps": list(_checks(m, body.dataset).values())}
+
+
+def _checks(m, dataset: str) -> dict:
+    """Check label -> steps for this monitor (the loop monitors check at step 45 only)."""
+    return getattr(m, "checks", None) or CHECKS[dataset]
 
 
 def _session(sid: str) -> dict:
@@ -102,9 +124,10 @@ def step(sid: str, body: Step) -> dict:
     s["rows"].append(body.readings)
     n = len(s["rows"])
     checked = None
-    for label, steps in CHECKS[s["dataset"]].items():
+    m = get_monitor(s["dataset"], s.get("monitor", "default"))
+    for label, steps in _checks(m, s["dataset"]).items():
         if steps == n:
-            checked = get_monitor(s["dataset"]).check(np.array(s["rows"]), label)
+            checked = m.check(np.array(s["rows"]), label)
             s["checks"].append(checked)
             s["alarm"] = s["alarm"] or checked["alarm"]
     return {"step": n, "time_s": n / HZ, "checked_now": checked is not None,
