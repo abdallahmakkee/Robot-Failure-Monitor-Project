@@ -1,0 +1,46 @@
+{
+  "frozen_on": "2026-11-27 17:41",
+  "git_commit": "465bfa6ddb15e3dccb10c057758a0c77b079850b",
+  "models": {
+    "armnetbench/cheap": {
+      "model_name": "M3_gbt_grip",
+      "owner": "Abdallah",
+      "todo": "TODO Abdallah: add the frozen M3_gbt_grip file under models/ and rerun --freeze --force"
+    },
+    "robomimic/cheap": {
+      "file": "models\\final_robomimic_cheap.joblib",
+      "sha256": "91a89de29275fbb48f5dd6e33484a82477a07f0d91c0a9f219954425cd00c32d",
+      "params": {
+        "C": 0.05728329196865068
+      },
+      "balance": "weights",
+      "calibration": "platt",
+      "thresholds": {
+        "fa05": 0.8875583512530401,
+        "fa10": 0.7522656964648824,
+        "fa20": 0.512362926785998,
+        "bar": 0.9426072003578139
+      },
+      "n_training_attempts": 960
+    },
+    "robomimic/full": {
+      "file": "models\\final_robomimic_full.joblib",
+      "sha256": "df8c729d1fa7d9dbb9628d64cd9462d3a68fee766f7e5fba3031b3437acddea5",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "min_samples_leaf": 20,
+        "max_features": 0.6
+      },
+      "balance": "undersample",
+      "calibration": "platt",
+      "thresholds": {
+        "fa05": 0.8141583881315333,
+        "fa10": 0.725706767433821,
+        "fa20": 0.5610871583015347,
+        "bar": 0.8809301177458913
+      },
+      "n_training_attempts": 960
+    }
+  }
+}
