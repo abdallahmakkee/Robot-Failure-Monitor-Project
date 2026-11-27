@@ -126,6 +126,12 @@ def gripper_features(steps: int, ids: pd.Series) -> np.ndarray:
     from features.build import load_prefix
 
     kept, X, ch = load_prefix("armnetbench", "cheap", steps)
+    return pd.DataFrame(gripper_from_prefix(X, ch), index=kept).reindex(ids.to_numpy()).to_numpy(dtype=float)
+
+
+def gripper_from_prefix(X: np.ndarray, ch: list[str]) -> np.ndarray:
+    """The 8 E21 gripper features of prefixes X (n x T x C, real-arm cheap channels). Also used by serving/."""
+    steps = X.shape[1]
     p, c, e = X[:, :, ch.index("joint_pos5")], X[:, :, ch.index("joint_cmd5")], X[:, :, ch.index("track_err5")]
     w = min(20, steps)                                                 # last 1 s at 20 Hz
     dp, dc = np.abs(np.diff(p, axis=1)), np.abs(np.diff(c, axis=1))
@@ -140,7 +146,7 @@ def gripper_features(steps: int, ids: pd.Series) -> np.ndarray:
             k / steps, (np.abs(e) * after).sum(1) / after.sum(1), p[:, -1] - p[rows, k]])
     else:
         f = np.zeros((len(p), len(GRIP_NAMES)))
-    return pd.DataFrame(f, index=kept).reindex(ids.to_numpy()).to_numpy(dtype=float)
+    return f
 
 
 def shap_top(dataset, tier, steps, X, y, params, balance, n=15) -> pd.DataFrame:
