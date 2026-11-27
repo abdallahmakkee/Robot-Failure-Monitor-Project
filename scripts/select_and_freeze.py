@@ -24,6 +24,13 @@ SELECTION RULES (pre-registered)
     R8  Freeze: the final model is refitted on all development data, saved with its threshold and calibrator,
         and every input is fingerprinted (SHA-256): split files, config, prediction files, model bundle, and
         the git commit. After all three sign the memo, nothing changes before the lockbox (Dec 1).
+    Dated note (Nov 27, analysis plan E24, written before E24 ran): on the real arm the candidates also include
+        the gripper-feature models from E21 and E24 (M1_logreg_grip, M2_rf_grip, M3_gbt_grip, kept in
+        reports/task07/grip/), and the R3 ladder there is
+            M1_logreg < M2_rf < M3_gbt < M4_oneclass < M5_seq < M1_logreg_grip < M2_rf_grip < M3_gbt_grip
+        (gripper models after every plain model: those features were designed after looking at development
+        results). The memo also reports the development false-alarm rate of the chosen model and the best rule,
+        and flags it when its 95% interval lies above the target.
 
 Usage (project folder, virtual environment active):
     python scripts/select_and_freeze.py                 writes reports/selection_memo.md (no files frozen)
@@ -52,9 +59,24 @@ ROOT = T.ROOT
 MEMO = ROOT / "reports" / "selection_memo.md"
 FROZEN = ROOT / "configs" / "frozen_model.json"
 MODELS = ROOT / "models"
+GRIP_DIR = ROOT / "reports" / "task07" / "grip"        # E21/E24 gripper-feature models (real arm only)
 LADDER = ["M1_logreg", "M2_rf", "M3_gbt", "M4_oneclass", "M5_seq"]
-OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_seq": "Rasha"}
+GRIP_LADDER = ["M1_logreg_grip", "M2_rf_grip", "M3_gbt_grip"]
+LADDERS = {"robomimic": LADDER, "armnetbench": LADDER + GRIP_LADDER}    # dated note R1/R3 (E24)
+OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_seq": "Rasha",
+         "M1_logreg_grip": "Christia", "M2_rf_grip": "Christia", "M3_gbt_grip": "Abdallah"}
 MARGIN = 0.05
+# Choices the rules leave to the team (R6 says the sensor choice is made at signing when E12 and E17 disagree).
+# Written Nov 27, before the lockbox; every signature confirms them.
+TEAM_CHOICES = [
+    "Simulator sensors (Nov 27, proposed by Abdallah, agreed by Christia): cheap sensors with rule R11 is the main "
+    "recommendation, because it needs no object tracking and the chosen ML model does not beat R11 (R5). Full "
+    "sensors with M2_rf is the option for a cell that can afford object tracking: it catches more failures (E12) "
+    "but costs more to run (E17).",
+    "Features (Nov 27, E5/E6): unchanged. E6's finding that position-only features beat all features on Can with "
+    "full sensors came from development data after the fact; it is reported in the README limitations.",
+    "Real arm: M3_gbt_grip, with its higher false-alarm rate stated in words above (Abdallah's review of PR #13).",
+]
 
 
 def sha(path: Path) -> str:
@@ -64,15 +86,25 @@ def sha(path: Path) -> str:
 def git_commit() -> str:
     try:
         out = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
-                               capture_output=True, text=True).stdout.strip()
+        # The memo is the file being written, so its own pending change is not counted (otherwise every regenerated
+        # memo would report itself as an uncommitted change).
+        memo = MEMO.relative_to(ROOT).as_posix()
+        dirty = [ln for ln in subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
+                                             capture_output=True, text=True).stdout.splitlines()
+                 if ln[3:].strip().strip('"') != memo]
         return out.stdout.strip() + (" (uncommitted changes present)" if dirty else "")
     except FileNotFoundError:
         return "git not found"
 
 
+def candidate_files() -> list[Path]:
+    """reports/predictions/ plus the E21/E24 gripper-feature models (dated note to R1)."""
+    grip = [GRIP_DIR / f"armnetbench_{m}.csv" for m in GRIP_LADDER]
+    return sorted(T.PRED_DIR.glob("*.csv")) + [f for f in grip if f.exists()]
+
+
 def load_predictions() -> pd.DataFrame:
-    files = sorted(T.PRED_DIR.glob("*.csv"))
+    files = candidate_files()
     if not files:
         sys.exit("No prediction files in reports/predictions/. Run task 02 first.")
     p = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
@@ -102,7 +134,7 @@ def select(pred: pd.DataFrame, dataset: str, tier: str) -> dict:
     if d.empty:
         return {**out, "error": "no predictions at the headline time"}
     det = {m: float((g.score > g[f"thr_{key}"])[g.y == 1].mean()) for m, g in d.groupby("model")}
-    ml = [m for m in LADDER if m in det]
+    ml = [m for m in LADDERS.get(dataset, LADDER) if m in det]
     rules = [m for m in det if is_rule(m)]
     out["detection"] = det
     if not ml:
@@ -129,6 +161,16 @@ def select(pred: pd.DataFrame, dataset: str, tier: str) -> dict:
         if best_rule:
             r = T.paired(d, chosen, best_rule, key, rng)
             out.update({"best_rule": best_rule, "vs_best_rule": r, "ml_beats_rule": bool(r and r["diff_ci_low"] > 0)})
+    # dated note (E24): development false-alarm rate of the chosen model and the best rule, with a 95% interval
+    target = T.PRIMARY_FA[dataset]
+    out["false_alarms"] = {}
+    for m in [chosen] + ([out["best_rule"]] if out.get("best_rule") else []):
+        g = d[(d.model == m) & (d.y == 0)]
+        alarms = (g.score > g[f"thr_{key}"]).to_numpy(dtype=float)
+        if len(alarms):
+            lo, hi = T.boot_ci(lambda i: alarms[i].mean(), len(alarms), rng)
+            out["false_alarms"][m] = {"rate": float(alarms.mean()), "ci_low": lo, "ci_high": hi,
+                                      "above_target": bool(lo > target), "target": target}
     return out
 
 
@@ -226,6 +268,17 @@ def write_memo(results: list[dict], t03: dict, frozen: dict | None, stubs: list[
             lines.append(f"- Rules: {r['best_rule_chosen_by']}.")
         else:
             lines.append("- Rules: no rule prediction files yet (Rasha), so R4 and R5 cannot be applied.")
+        for m, f in r.get("false_alarms", {}).items():
+            flag = " **Above the target: its interval lies above it, so its detection is not at the same false-alarm rate.**" if f["above_target"] else ""
+            lines.append(f"- False alarms (dev, unseen folds) of {m}: {f['rate']:.1%} ({f['ci_low']:.1%} to {f['ci_high']:.1%}); "
+                         f"target {f['target']:.0%}.{flag}")
+        fas, rule = r.get("false_alarms", {}), r.get("best_rule")
+        c = fas.get(r["chosen"])
+        if (c and rule in fas and c["rate"] > c["target"] and c["rate"] > fas[rule]["rate"]
+                and r["detection"][r["chosen"]] > r["detection"][rule]):
+            lines.append(f"- **In words:** {r['chosen']} alarms more often than {rule} ({c['rate']:.1%} against "
+                         f"{fas[rule]['rate']:.1%}, target {c['target']:.0%}), so part of its extra detection comes from "
+                         "alarming more, not only from seeing failures better. The lockbox reports both rates.")
         lines.append("")
     if t03:
         rec, cost = t03.get("recommendation", "").replace("**", ""), t03.get("cost", "")
@@ -238,8 +291,9 @@ def write_memo(results: list[dict], t03: dict, frozen: dict | None, stubs: list[
                       "reference cell. Both are pre-registered results; the team states both and chooses at signing, "
                       "and the README reports the trade-off rather than one side of it."]
         lines += [""]
+    lines += ["## Team choices at signing (not made by a rule)\n"] + [f"- {c}" for c in TEAM_CHOICES] + [""]
     lines += ["## Fingerprints (R8)\n", f"- Git commit: `{git_commit()}`"]
-    fp = [ROOT / "configs" / "costs_and_bar.json", *sorted(T.SPLITS.glob("*.csv")), *sorted(T.PRED_DIR.glob("*.csv"))]
+    fp = [ROOT / "configs" / "costs_and_bar.json", *sorted(T.SPLITS.glob("*.csv")), *candidate_files()]
     lines += [f"- `{p.relative_to(ROOT)}`: `{sha(p)}`" for p in fp if p.exists()]
     if frozen:
         lines += ["", "## Frozen models\n"]

@@ -83,6 +83,23 @@ change it after that experiment has produced numbers. Cost weights and the deplo
     - A large gap (as on Lift, 0.90–0.95 against 0.31–0.64): confirms why only unseen-policy splits are used.
     - A small gap on Can: the policy shortcut is weaker there; report it, but no change to the protocol.
 
+Note, Nov 27 (Christia), written before E5 runs: how E5 is run, since the entry leaves these choices open.
+- **Data.** Lift is not in our data (its numbers above come from the earlier exploration), so E5 runs on Can, cheap
+  and full sensors, development checkpoints 7, 9, 10, 12 only. The real arm (cheap, 5 development policies) is a
+  secondary panel. The lockbox is not read.
+- **Model.** Logistic regression only, C = 1, balanced class weights, scaling inside the training fold, nothing tuned,
+  so the split is the only thing that changes. Features from `features/build.py`.
+- **Splits.** Random: 5-fold stratified by outcome, 3 seeds. Leave-one-policy-out: as in every other entry.
+- **Test.** Gap = pooled ROC-AUC (random) minus pooled ROC-AUC (leave-one-policy-out) on the same attempts, paired
+  DeLong (shared definitions), once per seed. Headline: Can at 2.25 s, real arm at 5 s; other times are plotted.
+- **"Large gap"** = at least 0.05 AUC with the 95% interval above 0 for all 3 seeds; otherwise "small gap". ROC-AUC
+  inside each held-out policy is reported (the range quoted for Lift) but not tested.
+- Script: `scripts/e5_random_split.py`, output `reports/e5/`.
+- **Timing, stated openly.** This note was written at 15:07 on Nov 27, before E5 first ran (15:09), but that copy
+  of the file was overwritten on the laptop before it was committed, so it was committed just after the run (2fa3e64),
+  word for word as first written. Nothing in it was changed after seeing results. (This line was meant to be in
+  2fa3e64 too but was lost the same way; added in the next commit.)
+
 ### E6. Shortcut controls: policy fingerprint, action ablation, progress-only model
 - **Question:** Can a classifier tell which policy made an attempt from its first seconds? Does the monitor's
   score fall without action features, or with progress features only?
@@ -92,6 +109,24 @@ change it after that experiment has produced numbers. Cost weights and the deplo
     - Fingerprint well above chance and a large drop without actions: the monitor partly recognises policies.
       Leave-one-policy-out results are the honest ones, and a large drop goes in the limitations.
     - Fingerprint near chance and a small drop: the monitor reads behaviour, not identity.
+
+Note, Nov 27 (Christia), written before E6 runs: how E6 is run, since the entry leaves these choices open.
+- **Data.** Development policies only (Can checkpoints 7, 9, 10, 12; 5 real-arm policies), so chance is 1/4 on Can and
+  1/5 on the real arm, not 1/13 and 1/7 (those count lockbox and unused policies, which are not read). Can cheap and
+  full sensors, real arm cheap. Headline: Can 2.25 s, real arm 5 s; every prediction time is plotted.
+- **Feature sets** (from `features/build.py`). All; no actions (Can `action*`; real arm `joint_cmd*` and `track_err*`,
+  since tracking error carries the command); progress only (the `last` and `change` summaries of position channels:
+  Can `eef_pos`, `gripper_qpos`, plus `can_pos`, `can_to_eef*` with full sensors; real arm `joint_pos`). "Before and
+  after fixes" is read as these three sets.
+- **Fingerprint.** Multinomial logistic regression (C = 1, balanced weights) predicts the policy; 5-fold stratified
+  by policy, 3 seeds; balanced accuracy with a bootstrap interval. "Well above chance" = lower bound at least 2 x
+  chance; "near chance" = upper bound at most 1.5 x chance; otherwise "in between".
+- **Ablation.** Logistic regression with fixed settings (C = 1, balanced weights, nothing tuned) as a fast stand-in
+  for the monitor; leave-one-policy-out with the threshold from inner folds at 5% (Can) / 10% (real arm) false alarms.
+  "Large drop without actions" = all clearly beats no-actions (shared definition). Progress-only is compared with
+  "matches". A random forest with fixed settings can be added (`--with-rf`) as a check; the verdict uses LR.
+- **Verdict.** Both pre-written outcomes need both halves; anything else is reported as mixed, as it is.
+- Script: `scripts/e6_shortcut_controls.py`, output `reports/e6/`.
 
 ### E7. Learning curve over number of training policies
 - **Question:** Does unseen-policy detection keep rising with more training checkpoints (2, 4, 6, 8, 10)?
@@ -166,6 +201,22 @@ Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints
 - **Outcomes:**
     - At or above 90% at the realistic setting (middle of each range): pass.
     - Below: report the setting where it fails, and recommend the cheap-only fallback.
+
+Note, Nov 27 (Christia), written before E13 runs: how E13 is run, since the entry leaves these choices open.
+- **Monitors.** The camera is used by full-only (always-on tracking, E12's detection recommendation) and by the
+  adaptive A1 band and A5 gate at tracking budgets of 10, 30 and 50 percent; cheap-only is reported as the fallback
+  (only joint noise reaches it). A5 at its validation-chosen budget (0 percent, task 03) never uses the camera, so it
+  keeps its detection trivially; it is reported but is not the test. Headline: full-only and A1 at 10 percent.
+- **Models.** Task 03's random forests with task 02's parameters, trained on clean training checkpoints, with
+  calibration and thresholds from clean validation folds. Only the held-out checkpoint's inputs are corrupted (the
+  wrapper's rule). 2.25 s, 5 percent false alarms.
+- **Clean reference.** The same attempts passed through the wrapper with every fault at zero, so a drop comes from the
+  faults alone.
+- **Missing frames.** Both wrapper modes. Headline "hold": the last frame is repeated, and the steps before the first
+  frame are filled with the first frame received (it is known by T). "nan": summaries over the available frames only.
+  An attempt with no camera frame before T falls back to the cheap risk (plan, section 11); the share is reported.
+- **Pass.** Detection with faults divided by clean detection, same attempts, is at least 0.90 at the "realistic"
+  setting, with a paired bootstrap interval. False-alarm rates with faults are reported too.
 
 ### E14. Latency (plan test 4)
 - **Question:** Is the prediction time per step inside the Docker API on a laptop CPU under 10 ms?
@@ -288,3 +339,35 @@ Note, Nov 25 (Christia): the learning curve uses 1, 2 and 3 training checkpoints
 - **Question:** Does the false-alarm rate per policy move closer to the 10 percent target (Diffusion was 32
   percent with M3_gbt_grip), and what happens to detection?
 - **Outcomes:** reported as "with a 10-attempt setup per new robot", never as the main result. Secondary.
+
+### E24. Gripper features for every model: a fair ML ladder (real arm) - added Nov 27, before running it (Christia; agreed with Abdallah)
+- **Why:** E21 added the 8 gripper features to GBT only, so `M3_gbt_grip`'s lead over `M1_logreg` (+9.0 points) and
+  `M2_rf` (+11.2) mixes two changes, the model and the features. E10's rule (keep the simplest model that matches the
+  best) only works if every model gets the same inputs. No logistic regression or random forest with these features
+  has been fitted or scored before this entry.
+- **Change (one fixed set, real arm only, cheap sensors):** the same 8 features as E21 (`gripper_features()` in
+  `scripts/task07_gbt.py`, unchanged), added to the shared features for logistic regression and random forest.
+  Everything else as in task 02: frozen splits and unseen-policy folds, 30 Optuna trials, the three class-balance
+  options compared at 5 s on validation folds (that choice used at the other times), thresholds and calibration from
+  validation folds only. Model names `M1_logreg_grip` and `M2_rf_grip`. No other feature set or model is tried.
+- **Questions (5 s, 10 percent false alarms; 2, 4, 6 and 8 s also reported):**
+    1. Does each model gain from the gripper features (`M1_logreg_grip` vs `M1_logreg`, `M2_rf_grip` vs `M2_rf`)?
+    2. Gripper ladder: does `M3_gbt_grip` still beat `M1_logreg_grip` and `M2_rf_grip`, or does a simpler model match it?
+- **Selection (dated note to the selection rules R1-R3 in `scripts/select_and_freeze.py`, written before E24 runs):**
+  on the real arm the candidates are `M1_logreg`, `M2_rf`, `M3_gbt` and, from E21 and E24, `M1_logreg_grip`,
+  `M2_rf_grip`, `M3_gbt_grip`. Ladder order for R3, simplest first:
+  `M1_logreg < M2_rf < M3_gbt < M1_logreg_grip < M2_rf_grip < M3_gbt_grip`. Why the gripper models come after every
+  plain model: the 8 features were designed after looking at development results (E21 came from task 07's SHAP), so
+  adding them is the larger and less tested step. The chosen model is then compared with the best rule under R5, as
+  before. The simulator is unchanged (the gripper features are defined for the real arm only).
+- **False alarms:** the test-fold false-alarm rate and its interval are reported next to detection for every model
+  and for the best rule. If the chosen model's interval lies above the 10 percent target, the memo states that next
+  to the R5 verdict (Abdallah reports `M3_gbt_grip` at 13 percent vs R1's 10 percent at 5 s).
+- **Outcomes:**
+    - `M1_logreg_grip` or `M2_rf_grip` matches `M3_gbt_grip`: the simpler model is chosen, and the gain is credited to
+      the features, not to GBT.
+    - Neither matches: `M3_gbt_grip` earns its place, and E10 reports that GBT helps only with the gripper features.
+    - No model with gripper features beats the best rule: the real-arm recommendation stays "deploy the rule".
+    - Stated with every result: the gripper features were chosen on development data (E20 failed, E21 worked), so the
+      development gains may be optimistic; the lockbox (2 unseen policies, opened once) is the honest test.
+  Secondary experiment.
