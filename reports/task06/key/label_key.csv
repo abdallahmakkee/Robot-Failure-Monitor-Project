@@ -1,0 +1,31 @@
+clip,demo,checkpoint,failure_type_estimate,can_max_lift_m,recomputed_type,recomputed_matches
+clip_01,demo_2395,7,lifted then dropped,0.4321,lifted then dropped,True
+clip_02,demo_2235,7,never lifted,0.0063,never lifted,True
+clip_03,demo_2834,9,lifted then dropped,0.2528,lifted then dropped,True
+clip_04,demo_3264,10,"lifted, not placed",0.0921,"lifted, not placed",True
+clip_05,demo_2303,7,never lifted,0.0108,never lifted,True
+clip_06,demo_3206,10,"lifted, not placed",0.3731,"lifted, not placed",True
+clip_07,demo_2233,7,never lifted,0.0192,never lifted,True
+clip_08,demo_2915,9,"lifted, not placed",0.1518,"lifted, not placed",True
+clip_09,demo_2314,7,never lifted,0.0001,never lifted,True
+clip_10,demo_2328,7,never lifted,0.0059,never lifted,True
+clip_11,demo_3689,12,"lifted, not placed",0.3348,"lifted, not placed",True
+clip_12,demo_2720,9,never lifted,0.0045,never lifted,True
+clip_13,demo_2385,7,lifted then dropped,0.2987,lifted then dropped,True
+clip_14,demo_2912,9,"lifted, not placed",0.4248,"lifted, not placed",True
+clip_15,demo_2128,7,"lifted, not placed",0.5453,"lifted, not placed",True
+clip_16,demo_3288,10,lifted then dropped,0.4584,lifted then dropped,True
+clip_17,demo_3606,12,never lifted,0.0216,never lifted,True
+clip_18,demo_2336,7,lifted then dropped,0.0598,lifted then dropped,True
+clip_19,demo_2891,9,"lifted, not placed",0.4412,"lifted, not placed",True
+clip_20,demo_2788,9,never lifted,0.0058,never lifted,True
+clip_21,demo_3209,10,never lifted,0.0095,never lifted,True
+clip_22,demo_3250,10,lifted then dropped,0.0596,lifted then dropped,True
+clip_23,demo_3143,10,"lifted, not placed",0.3479,"lifted, not placed",True
+clip_24,demo_3197,10,never lifted,0.0059,never lifted,True
+clip_25,demo_3617,12,lifted then dropped,0.2952,lifted then dropped,True
+clip_26,demo_2964,9,lifted then dropped,0.0748,lifted then dropped,True
+clip_27,demo_2348,7,lifted then dropped,0.307,lifted then dropped,True
+clip_28,demo_2205,7,"lifted, not placed",0.2785,"lifted, not placed",True
+clip_29,demo_2102,7,lifted then dropped,0.0918,lifted then dropped,True
+clip_30,demo_2285,7,"lifted, not placed",0.3191,"lifted, not placed",True

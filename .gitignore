@@ -9,6 +9,7 @@ data/
 
 # Each person's private Python environment
 .venv/
+.venv-sim/
 
 # Python and pytest temporary files
 __pycache__/

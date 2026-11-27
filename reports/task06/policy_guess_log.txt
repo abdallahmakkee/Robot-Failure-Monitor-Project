@@ -1,0 +1,47 @@
+robomimic   cheap t=15  logreg 0.709 (0.683-0.741), chance 0.25: well above chance
+robomimic   cheap t=15  rf     0.778 (0.746-0.798), chance 0.25: well above chance
+robomimic   cheap t=30  logreg 0.686 (0.664-0.722), chance 0.25: well above chance
+robomimic   cheap t=30  rf     0.718 (0.681-0.736), chance 0.25: well above chance
+robomimic   cheap t=45  logreg 0.641 (0.619-0.679), chance 0.25: well above chance
+robomimic   cheap t=45  rf     0.663 (0.627-0.687), chance 0.25: well above chance
+robomimic   cheap t=60  logreg 0.631 (0.588-0.651), chance 0.25: well above chance
+robomimic   cheap t=60  rf     0.631 (0.593-0.653), chance 0.25: well above chance
+robomimic   full  t=15  logreg 0.735 (0.705-0.760), chance 0.25: well above chance
+robomimic   full  t=15  rf     0.803 (0.770-0.821), chance 0.25: well above chance
+robomimic   full  t=30  logreg 0.703 (0.683-0.738), chance 0.25: well above chance
+robomimic   full  t=30  rf     0.741 (0.710-0.765), chance 0.25: well above chance
+robomimic   full  t=45  logreg 0.656 (0.621-0.681), chance 0.25: well above chance
+robomimic   full  t=45  rf     0.665 (0.637-0.694), chance 0.25: well above chance
+robomimic   full  t=60  logreg 0.631 (0.600-0.659), chance 0.25: well above chance
+robomimic   full  t=60  rf     0.631 (0.590-0.653), chance 0.25: well above chance
+armnetbench cheap t=2   logreg 0.853 (0.834-0.870), chance 0.20: well above chance
+armnetbench cheap t=2   rf     0.895 (0.864-0.897), chance 0.20: well above chance
+armnetbench cheap t=4   logreg 0.808 (0.794-0.836), chance 0.20: well above chance
+armnetbench cheap t=4   rf     0.886 (0.866-0.901), chance 0.20: well above chance
+armnetbench cheap t=5   logreg 0.802 (0.779-0.819), chance 0.20: well above chance
+armnetbench cheap t=5   rf     0.859 (0.833-0.870), chance 0.20: well above chance
+armnetbench cheap t=6   logreg 0.792 (0.765-0.808), chance 0.20: well above chance
+armnetbench cheap t=6   rf     0.853 (0.828-0.866), chance 0.20: well above chance
+armnetbench cheap t=8   logreg 0.779 (0.750-0.797), chance 0.20: well above chance
+armnetbench cheap t=8   rf     0.841 (0.822-0.862), chance 0.20: well above chance
+# Task 06: can a classifier guess the policy from the first seconds? (development data)
+
+Balanced accuracy of guessing which policy made an attempt (Can: 4 development checkpoints, chance 0.25; real arm: 5 policies, chance 0.20), 5-fold stratified, mean of 3 seeds, 95% bootstrap interval. Same rows and features as the monitors.
+
+Independent check of E6 (logistic regression): same attempts at every time: **True**; largest difference from E6's saved number: **0.000**.
+
+| dataset | sensors | time | attempts | logistic regression (95% CI) | random forest (95% CI) | verdict (forest) |
+|---|---|---|---|---|---|---|
+| robomimic | cheap | 0.75 s | 960 | 0.71 (0.68-0.74) | 0.78 (0.75-0.80) | well above chance |
+| robomimic | cheap | 1.5 s | 960 | 0.69 (0.66-0.72) | 0.72 (0.68-0.74) | well above chance |
+| robomimic | cheap | 2.25 s | 960 | 0.64 (0.62-0.68) | 0.66 (0.63-0.69) | well above chance |
+| robomimic | cheap | 3 s | 922 | 0.63 (0.59-0.65) | 0.63 (0.59-0.65) | well above chance |
+| robomimic | full | 0.75 s | 960 | 0.73 (0.71-0.76) | 0.80 (0.77-0.82) | well above chance |
+| robomimic | full | 1.5 s | 960 | 0.70 (0.68-0.74) | 0.74 (0.71-0.77) | well above chance |
+| robomimic | full | 2.25 s | 960 | 0.66 (0.62-0.68) | 0.67 (0.64-0.69) | well above chance |
+| robomimic | full | 3 s | 922 | 0.63 (0.60-0.66) | 0.63 (0.59-0.65) | well above chance |
+| armnetbench | cheap | 2 s | 1346 | 0.85 (0.83-0.87) | 0.89 (0.86-0.90) | well above chance |
+| armnetbench | cheap | 4 s | 1346 | 0.81 (0.79-0.84) | 0.89 (0.87-0.90) | well above chance |
+| armnetbench | cheap | 5 s | 1345 | 0.80 (0.78-0.82) | 0.86 (0.83-0.87) | well above chance |
+| armnetbench | cheap | 6 s | 1336 | 0.79 (0.77-0.81) | 0.85 (0.83-0.87) | well above chance |
+| armnetbench | cheap | 8 s | 1278 | 0.78 (0.75-0.80) | 0.84 (0.82-0.86) | well above chance |
