@@ -64,6 +64,25 @@ change it after that experiment has produced numbers. Cost weights and the deplo
       no better.
     - Not running by Nov 28: replace it with the offline replay estimate, labelled "estimate" everywhere.
 
+- **Dated note, Nov 27 (Abdallah), written before any closed-loop run.** What changed and why:
+  - *Finding that forces it:* our BC-RNN policy (epoch 350) succeeds in 89 of 100 attempts (seed 490), but the
+    simulator monitor trained on the RoboMimic checkpoints does not transfer to it: at 2.25 s it catches 0 of 11
+    failures; at 3 s it catches 7 of 11 with 53% false alarms. Our policy is slower (first success at step 87,
+    median 114, vs 44 and 75 in the dataset), so the dataset's thresholds do not fit. Rules tuned on the dataset
+    face the same shift.
+  - *Change:* every monitor in E3 (ML and rule) is re-fitted on our own policy's attempts before the loop.
+    Data: 1,000 recorded attempts of the same policy, seeds 1000-1999 (4 runs of 250, seeds 1000, 1250, 1500,
+    1750), never used for anything else. The 100 seed-490 attempts above are used only for this note.
+  - *ML monitor:* GBT (M3, cheap sensors, task 07 settings) trained on those 1,000 attempts; threshold at 5%
+    false alarms from 5-fold out-of-fold scores of the successes. *Rule:* R11 (best simulator cheap rule at
+    2.25 s on development data), threshold re-set the same way on the same attempts.
+  - *Check times:* 2.25 s stays primary (as fixed for the simulator); 3 s and 4 s are secondary, because our
+    policy is slower. No other time is used.
+  - *Loop:* fresh attempts with new seeds (2000 onward), the same seeds for all four setups (no monitor, timeout
+    R0, R11, ML). On an alarm the attempt is aborted and the next attempt starts (new seed); a failure without an
+    alarm runs to the 400-step horizon and costs a manual reset (reset_seconds in configs/costs_and_bar.json).
+    Outcome = successful picks per hour with bootstrap 95% intervals, as in E3.
+
 ## Secondary experiments
 
 ### E4. Within-policy upper bound
