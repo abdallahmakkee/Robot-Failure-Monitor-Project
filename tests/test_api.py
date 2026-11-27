@@ -98,6 +98,60 @@ def test_bad_requests_are_refused(client):
     assert client.get(f"/session/{sid}").status_code == 404
 
 
+def test_session_uses_the_monitors_own_check_times(client):
+    """A frozen model has one check time (5 s = 100 steps); the session must check only there."""
+    m = api.MONITORS["armnetbench"]
+    api.MONITORS["armnetbench"] = Monitor("armnetbench", {5: MeanModel()}, {5: 0.5}, {"model": "frozen stand-in"},
+                                          checks={5: 100})
+    sid = client.post("/session", json={"dataset": "armnetbench"}).json()["session_id"]
+    seen = [client.post(f"/session/{sid}/step", json={"readings": r}).json()["checked_now"]
+            for r in readings("armnetbench", 160)]
+    assert [i + 1 for i, c in enumerate(seen) if c] == [100]
+    api.MONITORS["armnetbench"] = m
+
+
+FROZEN_ENTRY = None
+if (ROOT / "configs/frozen_model.json").exists():
+    import json
+    FROZEN_ENTRY = json.loads((ROOT / "configs/frozen_model.json").read_text()).get("models", {}).get("armnetbench/cheap")
+
+
+@pytest.mark.skipif(not FROZEN_ENTRY or "file" not in FROZEN_ENTRY, reason="real-arm model not frozen yet")
+def test_frozen_model_is_served_and_checked(tmp_path, monkeypatch):
+    from serving import monitor as sm
+
+    m = sm.load_monitor("armnetbench")
+    assert m.info["frozen"] and m.info["model"] == "M3_gbt_grip" and m.check_steps == {5: 100}
+    r = m.check(np.zeros((100, 12)), 5)
+    assert 0 <= r["probability"] <= 1 and r["threshold"] == FROZEN_ENTRY["thresholds"]["fa10"]
+    # a file that does not match the recorded SHA-256 is refused
+    bad = tmp_path / "frozen_model.json"
+    bad.write_text(json.dumps({"models": {"armnetbench/cheap": {**FROZEN_ENTRY, "sha256": "0" * 64}}}))
+    monkeypatch.setattr(sm, "FROZEN", bad)
+    with pytest.raises(RuntimeError, match="SHA-256"):
+        sm.load_monitor("armnetbench")
+
+
+@pytest.mark.skipif(not FROZEN_ENTRY or "file" not in FROZEN_ENTRY
+                    or not (ROOT / "data/raw/armnetbench/data").exists(), reason="frozen model or real-arm data missing")
+def test_frozen_model_scores_like_the_experiment_pipeline():
+    """API score of an attempt (raw readings in) == the frozen model on the experiment's feature rows."""
+    import sys
+    import joblib
+    sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+    from features.build import build_features, load_prefix
+    from task07_gbt import gripper_features
+    from serving.monitor import load_monitor
+
+    ids, X, _ = load_prefix("armnetbench", "cheap", 100)
+    m = load_monitor("armnetbench")
+    api_scores = [m.score(X[i, :, :12], 5) for i in range(20)]
+    F = np.hstack([build_features("armnetbench", "cheap", 100).loc[ids[:20]].to_numpy(),
+                   gripper_features(100, pd.Series(ids[:20]))])
+    exp_scores = joblib.load(ROOT / FROZEN_ENTRY["file"])["model"].predict_proba(F)[:, 1]
+    np.testing.assert_allclose(api_scores, exp_scores, rtol=1e-9, atol=1e-12)
+
+
 @pytest.mark.skipif(not (ROOT / "data/raw/armnetbench/data").exists(), reason="real-arm data not downloaded")
 def test_api_features_equal_experiment_features():
     """The API must score an attempt with exactly the features the evaluation used (shared summaries + E21)."""
