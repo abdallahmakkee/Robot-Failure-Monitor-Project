@@ -1,0 +1,95 @@
+{
+  "split_mode": "team",
+  "features": [
+    "team"
+  ],
+  "model": "rf",
+  "a5_budget_chosen_on_validation": 0.0,
+  "folds": [
+    {
+      "fold": "7",
+      "a5_natural_share_test": 0.475,
+      "a5_natural_share_val": 0.3,
+      "thr_cheap": 0.8034635442757206,
+      "thr_full": 0.8275098292180065,
+      "params_cheap": {
+        "n_estimators": 400,
+        "max_depth": 16,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt"
+      },
+      "balance_cheap": "undersample",
+      "params_full": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "min_samples_leaf": 13,
+        "max_features": 0.6
+      },
+      "balance_full": "undersample"
+    },
+    {
+      "fold": "9",
+      "a5_natural_share_test": 0.30416666666666664,
+      "a5_natural_share_val": 0.4,
+      "thr_cheap": 0.9132652006406479,
+      "thr_full": 0.884433727045156,
+      "params_cheap": {
+        "n_estimators": 100,
+        "max_depth": 8,
+        "min_samples_leaf": 3,
+        "max_features": 0.6
+      },
+      "balance_cheap": "undersample",
+      "params_full": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 4,
+        "max_features": 0.6
+      },
+      "balance_full": "undersample"
+    },
+    {
+      "fold": "10",
+      "a5_natural_share_test": 0.325,
+      "a5_natural_share_val": 0.4,
+      "thr_cheap": 0.8824784130368808,
+      "thr_full": 0.8672226350821166,
+      "params_cheap": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt"
+      },
+      "balance_cheap": "undersample",
+      "params_full": {
+        "n_estimators": 100,
+        "max_depth": 16,
+        "min_samples_leaf": 20,
+        "max_features": 0.6
+      },
+      "balance_full": "undersample"
+    },
+    {
+      "fold": "12",
+      "a5_natural_share_test": 0.22083333333333333,
+      "a5_natural_share_val": 0.4,
+      "thr_cheap": 0.935251663755339,
+      "thr_full": 0.9271942567736358,
+      "params_cheap": {
+        "n_estimators": 400,
+        "max_depth": 8,
+        "min_samples_leaf": 4,
+        "max_features": 0.6
+      },
+      "balance_cheap": "undersample",
+      "params_full": {
+        "n_estimators": 100,
+        "max_depth": 8,
+        "min_samples_leaf": 13,
+        "max_features": 0.6
+      },
+      "balance_full": "undersample"
+    }
+  ],
+  "minutes": 0.4
+}

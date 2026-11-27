@@ -1,0 +1,10 @@
+t=45: 960 development attempts, splits = team, features = {'team'}, model = rf
+  test checkpoint 7: done (18 s)
+  test checkpoint 9: done (24 s)
+  test checkpoint 10: done (26 s)
+  test checkpoint 12: done (29 s)
+  check vs task 02 (cheap): false alarms 0.074 vs 0.074, detection 0.366 vs 0.366 -> OK
+  check vs task 02 (full): false alarms 0.072 vs 0.072, detection 0.462 vs 0.462 -> OK
+  -> C:\Users\Admin\Desktop\Robot-Failure-Monitor-Project\reports\task03\decision_robomimic_t45.md
+  learning curve -> C:\Users\Admin\Desktop\Robot-Failure-Monitor-Project\reports\task03\learning_curve_robomimic.png
+Done in 1.7 min.
