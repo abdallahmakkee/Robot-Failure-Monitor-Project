@@ -117,26 +117,47 @@ statistically matches the best one is chosen, and if it does not beat the best r
 | Closed loop: successful picks per hour (E3) | Rasha's stop-and-retry runs |
 | Latency (E14) | API benchmark |
 
-**Development results so far (Nov 26, lockbox not opened).** These come from the development data only, with unseen-policy
-folds, and are not the headline numbers. Each figure is copied from the file named next to it:
+**Development results (Nov 27, lockbox not opened).** These come from the development data only, with unseen-policy
+folds, and are not the headline numbers. Each figure is copied from the file named next to it. "Beats" means the paired
+95% interval of the detection difference (same attempts) lies above 0; "clearly beats" adds at least 5 points.
 
 | Question | Development result | Source |
 |---|---|---|
-| Simulator, 2.25 s, 5% false-alarm target | Cheap sensors catch 37% of failures (LR and RF); with object state, 44% (LR) and 46% (RF). ROC-AUC about 0.86 | `reports/task02/comparison_robomimic.md` |
-| Real arm, 5 s, 10% false-alarm target | LR catches 37% (8.9% false alarms), RF 35% (11.7%). ROC-AUC about 0.73 | `reports/task02/comparison_armnetbench.md` |
-| Does RF earn its place over LR? (E10) | Not at the headline times on either dataset (no clear difference). RF wins later (simulator 3 s, real arm 6 and 8 s); LR wins on the real arm at 2 and 4 s | `reports/task02/ladder_*.csv` |
+| Real arm, 5 s, 10% false-alarm target: ML vs the best rule (E1) | The best rule, R1 (gripper fully shut), catches 40.2%. LR (36.8%) and RF (34.6%) do not beat it, and R1 beats RF. Only gradient-boosted trees with 8 gripper features (M3_gbt_grip, E21) beat it: 45.8%, +5.6 points (CI +1.8 to +9.4) | `reports/selection_memo.md`, `reports/task02/combined_armnetbench.md` |
+| ...but at what false-alarm rate? | M3_gbt_grip alarms on 13.3% of successes (CI 10.0 to 16.9%), R1 on 10.0%: part of its lead is extra alarms (38 against 28.5 false alarms per hour) | `reports/e24/RESULT.md` |
+| Do the gripper features or the model make the gain? (E24) | Given the same 8 gripper features, LR (-3.8 points) and RF (-1.3) gain nothing, and GBT + gripper clearly beats both (+12.8, +12.5). The gain needs GBT and the features together. It is specific to 5 s: at 6 s RF + gripper beats it, at 4 and 8 s it ties | `reports/e24/RESULT.md` |
+| Simulator, 2.25 s, 5% target, cheap sensors (E2) | LR 36.6% against the best rule R11 (command jitter) 34.8%: +1.8 (CI -3.6 to +6.9), no clear difference, so the rule is recommended | `reports/selection_memo.md` |
+| Simulator, full sensors (object state) | RF 46.2% clearly beats the best rule R5 (gripper-to-can distance) 39.2%: +7.0 (CI +3.3 to +10.7) | `reports/selection_memo.md` |
+| Does each ML step earn its place? (E10) | Simulator: RF over LR only with full sensors (LR does not match RF there); GBT is below both (27% cheap, 38% full). Real arm: GBT alone ties LR at 5 s; GBT earns its place only with the gripper features | `reports/selection_memo.md`, `reports/task07/` |
 | Is the camera worth it? (E12, E17) | Object state adds +9.7 points of detection (95% CI +5.9 to +13.5). The cost-based gate A5 is no better than random tracking, so the adaptive-monitor hypothesis is not supported. By cost, cheap sensors alone are cheapest in the reference cell (missed-failure weights 5 to 20) | `reports/task03/decision_robomimic_t45.md` |
+| Does the camera survive real-world faults? (E13) | Yes. At the realistic setting (10 mm and 5 deg noise, 200 ms delay, 15% lost frames) and everywhere in the sweep, no detection is lost (always-on tracking keeps 1.09 of its clean detection, the 10% uncertainty band 1.00). False alarms rise from 7.2% to 9.7% for always-on tracking | `reports/e13/RESULT.md` |
 | More training policies? (E7) | 27%, 24% and 31% detection with 1, 2 and 3 training checkpoints, with a wide spread: no evidence that more help | `reports/task03/learning_curve_robomimic.csv` |
-| Deployment bar | Not met at these times: 17 to 33 false alarms per hour at the operating points (bar: 6), and 8 to 29% of failures caught at the bar's 2.1% false-alarm rate | `reports/task02/comparison_*.md` |
+| Deployment bar (E18) | Not decided yet. At the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
 
-Still missing before the comparison is complete: Rasha's rules (the best rule decides E1 and E2), Abdallah's
-gradient-boosted trees (M3), and Rasha's one-class and sequence models (M4, M5).
+**What the development results say so far.** Machine learning earns its place in two cases only: when it can see where
+the can is (simulator, full sensors), and on the real arm when gradient-boosted trees get gripper features. With the
+robot's own sensors alone, a well-built rule does as well. Both are pre-registered outcomes; the lockbox (Dec 1) decides.
+
+Still missing: Rasha's one-class and sequence models (M4, M5), the closed-loop test (E3) and the lockbox run.
 
 ## 7. Error analysis and failure cases
 
-*TODO (after Dec 1):* detection per failure type (never lifted, lifted then dropped, lifted but not placed), checked
-against 30 watched replays; five missed failures and five false alarms as case studies, with risk curves and the sensors
-behind each alarm; whether warnings come early enough to stop in time (lead time against measured abort time).
+**Development data, provisional (E15).** The failure types are task 01's automatic estimates from the can's height. The
+plan trusts them only if Rasha's check of 30 watched replays agrees on at least 27; until then these numbers are
+provisional. Source: `reports/e15/RESULT.md`.
+
+- **Which failures are missed.** At 2.25 s, RF with full sensors catches 63% of "never lifted" failures (362 attempts) but
+  only 16% of "lifted then dropped" (178) and 21% of "lifted, not placed" (29). Every model and rule shows the same order.
+- **The prediction written in advance was wrong.** We expected object state to help most for dropped cans. The opposite
+  holds: the camera adds 16 points for "never lifted" and none for "dropped" (difference -16 points, CI -24 to -8; LR and
+  GBT agree at 2.25 and 3 s). Most drops happen after the prediction time, so an early monitor cannot see them; the
+  camera's real value is seeing early that the gripper never reached the can.
+- **Case studies** (RF, full sensors, 2.25 s; `reports/e15/cases.csv`). The 5 most confident missed failures are all drops:
+  their risk falls from about 0.6 at 0.75 s to about 0.03 at 2.25 s, as the can is lifted and the attempt looks fine. The
+  5 most confident false alarms are successes that looked like failures from early on (risk 0.9 or more by 2.25 s).
+
+*TODO:* the sensors behind each case-study alarm; Rasha's watched labels; whether warnings come early enough to stop in
+time (lead time against measured abort time, E16); the same analysis on the lockbox.
 
 ## 8. Responsible ML
 
@@ -150,7 +171,9 @@ behind each alarm; whether warnings come early enough to stop in time (lead time
    threshold set for 5% false alarms on the training policies gives 1% to 18% on a held-out simulator checkpoint, and 2%
    to 40% on a held-out real-arm policy (`diffusion`), even though the average lands near the target. So a deployed
    monitor needs its threshold reset on a few successful attempts of each new policy before it is trusted.
-   *TODO:* the drop from within-policy to unseen-policy detection (E4 vs E1) and the imperfect-sensor results (E13).
+   Imperfect sensors (E13): with camera noise, delay and lost frames, the monitor keeps all its detection, but always-on
+   tracking raises false alarms from 7.2% to 9.7%, so faults cost alarms rather than catches (`reports/e13/RESULT.md`).
+   *TODO:* the drop from within-policy to unseen-policy detection (E4 vs E1).
 3. **Human oversight and the cost of wrong predictions.** The monitor suggests an abort; the operator stays in the loop.
    A false alarm costs about 11 s, a missed failure about 109 s, and too many alarms get ignored, so the operating point
    is set by false alarms per hour, not by accuracy. *TODO:* the deployment-bar verdict and what it means for a real cell.
@@ -165,7 +188,13 @@ behind each alarm; whether warnings come early enough to stop in time (lead time
 
 ## 9. Recommendation and when not to use it
 
-*TODO (after Dec 1):* the recommendation from the decision table (deploy the ML monitor, the best rule, or nothing), with its evidence.
+*TODO (after Dec 1):* the final recommendation from the lockbox, with its evidence.
+
+**Where the development data points (preview memo, not signed).** Real arm: gradient-boosted trees with gripper features
+(M3_gbt_grip), the only model that beats the best rule, with its higher false-alarm rate stated next to it. Simulator,
+robot's own sensors only: the rule R11, because no model beats it. Simulator with object state: random forest.  Whether
+any of them is worth deploying is still open: that is the deployment-bar verdict (E18), which needs the lead times (E16)
+and the lockbox. Source: `reports/selection_memo.md`.
 
 Known in advance; not to be used:
 - on a robot policy very different from the training ones without checking it first: performance on unseen policies is
@@ -175,7 +204,13 @@ Known in advance; not to be used:
 - on a new robot policy with the threshold tuned elsewhere: on development data, a held-out policy's false-alarm rate
   ranged from 2% to 40% at a 10% target, so the threshold has to be reset on that policy's own successful attempts first.
 
-Known limitations: the real-arm policies are partly trained, so they fail far more often (75%) than a factory cell would
+- to catch drops: on development data it catches only about 16% of cans that are lifted and then dropped, because most
+  drops happen after the prediction time (section 7).
+
+Known limitations: the lockbox holds 34% of the real-arm attempts (2 whole policies of 7) and 47% of simulator checkpoints
+7 to 12, so development has only 5 real-arm policies and its intervals are wide (kept as built: it was frozen before any
+result, `reports/data_card.md`). The real-arm winner's gain comes from 8 gripper features designed after looking at
+development results (E20 failed, E21 worked), so its development lead may be optimistic. The real-arm policies are partly trained, so they fail far more often (75%) than a factory cell would
 (we reweight to 5-20% failures); the real arm has no object position, so the camera question is answered in simulation
 only; the closed-loop test uses a policy we trained ourselves. At 2.25 s into an attempt many failures have not shown yet
 (the earliest success comes at step 44, and most failures are attempts that never lift the can), so early warnings trade
