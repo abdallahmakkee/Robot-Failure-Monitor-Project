@@ -202,6 +202,7 @@ def test_saved_rule_files_are_in_the_shared_format_and_dev_only():
           "armnetbench": pd.read_csv(ROOT / "data" / "splits" / "armnetbench_splits.csv").set_index("episode_index")}
     files = sorted(PRED.glob("*_R*.csv")) + sorted(PRED.glob("*_S1.csv")) + sorted(PRED.glob("*_T1.csv")) \
         + sorted((PRED / "rule_variants").glob("*.csv"))
+    files = [f for f in files if f.stem.split(chr(95))[1][:1] in (chr(82), chr(83), chr(84))]  # Windows glob ignores case: *_R* also matched *_rf.csv
     assert files
     for f in files:
         df = predictions.read(f)
