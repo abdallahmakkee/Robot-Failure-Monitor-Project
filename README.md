@@ -169,7 +169,8 @@ time (lead time against measured abort time, E16); the same analysis on the lock
 1. **Data leakage.** Three leaks were found in the data and closed before training: attempt length gives the outcome away
    on the real arm (fixed early prefixes only), a random split lets the model recognise the policy (unseen-policy
    splits; E5 shows a random split overstates ROC-AUC by up to +0.15 at the earliest times), and step 0 of the simulator
-   pose is junk (skipped). `tests/test_splits.py` fails if a lockbox attempt enters development; `tests/test_features.py` fails if any feature reads a step after time T, if a
+   pose is junk (skipped). `tests/test_splits.py` fails if a lockbox attempt enters development;
+   `tests/test_features.py` fails if any feature reads a step after time T, if a
    real-arm attempt that ended before T is padded instead of dropped, or if a feature depends on attempt length.
 2. **Robustness and distribution shift.** A deployed monitor always meets a robot policy it has not seen; every number is
    measured that way, and the lockbox adds two never-touched policies. Development data already shows the cost of this: a
