@@ -1,0 +1,137 @@
+"""Failure-monitor API (Checklist task 05, stub; Docker comes in task 09).
+
+Start it (project folder, virtual environment active, after  python serving/monitor.py  once):
+    uvicorn serving.api:app --port 8000
+Then open http://127.0.0.1:8000/docs to try every endpoint in the browser.
+
+Endpoints
+    GET  /health                   status, and for each dataset: the inputs to send per step, check times, model
+    POST /session                  start an attempt: {"dataset": "armnetbench" | "robomimic"} -> {"session_id": ...}
+    POST /session/{id}/step        send ONE step (20 Hz): {"readings": [...]} in the order given by /health.
+                                   When a check time is reached the risk is computed; the reply always carries the
+                                   latest check and whether an alarm has fired so far in this attempt.
+    GET  /session/{id}             what the session has seen so far (every check result)
+    DELETE /session/{id}           end the attempt
+    POST /predict                  a whole prefix at once: {"dataset": ..., "readings": [[...], [...], ...]}
+                                   -> the result at every check time the prefix reaches
+
+Inputs per step
+    armnetbench (real SO-101 arm): joint_pos0..5 then joint_cmd0..5 (12 numbers)
+    robomimic   (simulated Panda): eef_pos(3), gripper_qpos(2), joint_pos(7), joint_vel(7), action(7) (26 numbers)
+
+Sessions live in memory (one process); that is enough for the dashboard and Rasha's closed loop.
+"""
+from __future__ import annotations
+
+import uuid
+from typing import Literal
+
+import numpy as np
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+from serving.monitor import CHECKS, HZ, INPUTS, TIME_UNIT, Monitor, load_monitor
+
+Dataset = Literal["armnetbench", "robomimic"]
+app = FastAPI(title="Robot failure monitor", version="0.1.0",
+              description="Early failure warnings for robot pick-and-place from cheap joint sensors.")
+
+MONITORS: dict[str, Monitor] = {}      # loaded on first use; tests put small stand-in monitors here
+SESSIONS: dict[str, dict] = {}
+
+
+def get_monitor(dataset: str) -> Monitor:
+    if dataset not in MONITORS:
+        try:
+            MONITORS[dataset] = load_monitor(dataset)
+        except FileNotFoundError as e:
+            raise HTTPException(503, str(e)) from e
+    return MONITORS[dataset]
+
+
+class NewSession(BaseModel):
+    dataset: Dataset = "armnetbench"
+    note: str | None = Field(None, description="free text, e.g. robot or task name")
+
+
+class Step(BaseModel):
+    readings: list[float]
+
+
+class Prefix(BaseModel):
+    dataset: Dataset = "armnetbench"
+    readings: list[list[float]]
+
+
+def _check_row(dataset: str, row: list[float]) -> None:
+    if len(row) != len(INPUTS[dataset]):
+        raise HTTPException(422, f"{dataset} needs {len(INPUTS[dataset])} readings per step "
+                                 f"({', '.join(INPUTS[dataset])}), got {len(row)}")
+    if not np.isfinite(row).all():
+        raise HTTPException(422, "readings must be finite numbers")
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok", "hz": HZ,
+            "datasets": {ds: {"inputs": INPUTS[ds], "check_times": list(CHECKS[ds]), "unit": TIME_UNIT[ds],
+                              "check_steps": list(CHECKS[ds].values()),
+                              "model": MONITORS[ds].info.get("model") if ds in MONITORS else "not loaded yet"}
+                         for ds in CHECKS}}
+
+
+@app.post("/session")
+def new_session(body: NewSession) -> dict:
+    get_monitor(body.dataset)                       # fail now, not at the first check, if no model is built
+    sid = uuid.uuid4().hex[:12]
+    SESSIONS[sid] = {"dataset": body.dataset, "note": body.note, "rows": [], "checks": [], "alarm": False}
+    return {"session_id": sid, "dataset": body.dataset, "inputs": INPUTS[body.dataset],
+            "check_steps": list(CHECKS[body.dataset].values())}
+
+
+def _session(sid: str) -> dict:
+    if sid not in SESSIONS:
+        raise HTTPException(404, f"unknown session {sid}")
+    return SESSIONS[sid]
+
+
+@app.post("/session/{sid}/step")
+def step(sid: str, body: Step) -> dict:
+    s = _session(sid)
+    _check_row(s["dataset"], body.readings)
+    s["rows"].append(body.readings)
+    n = len(s["rows"])
+    checked = None
+    for label, steps in CHECKS[s["dataset"]].items():
+        if steps == n:
+            checked = get_monitor(s["dataset"]).check(np.array(s["rows"]), label)
+            s["checks"].append(checked)
+            s["alarm"] = s["alarm"] or checked["alarm"]
+    return {"step": n, "time_s": n / HZ, "checked_now": checked is not None,
+            "latest_check": s["checks"][-1] if s["checks"] else None, "alarm": s["alarm"],
+            "first_alarm": next((c for c in s["checks"] if c["alarm"]), None)}
+
+
+@app.get("/session/{sid}")
+def session_info(sid: str) -> dict:
+    s = _session(sid)
+    return {"dataset": s["dataset"], "note": s["note"], "steps": len(s["rows"]), "checks": s["checks"],
+            "alarm": s["alarm"]}
+
+
+@app.delete("/session/{sid}")
+def end_session(sid: str) -> dict:
+    s = SESSIONS.pop(sid, None)
+    if s is None:
+        raise HTTPException(404, f"unknown session {sid}")
+    return {"ended": sid, "steps": len(s["rows"]), "alarm": s["alarm"]}
+
+
+@app.post("/predict")
+def predict(body: Prefix) -> dict:
+    for row in body.readings:
+        _check_row(body.dataset, row)
+    m, R = get_monitor(body.dataset), np.array(body.readings, dtype=float)
+    checks = [m.check(R, label) for label, steps in CHECKS[body.dataset].items() if len(R) >= steps]
+    return {"dataset": body.dataset, "steps": len(R), "checks": checks, "alarm": any(c["alarm"] for c in checks),
+            "note": None if checks else f"no check yet: the first one needs {min(CHECKS[body.dataset].values())} steps"}

@@ -19,3 +19,6 @@ experiments/results/
 
 # Secrets
 .env
+
+# Trained API models, rebuilt with python serving/monitor.py
+serving/artifacts/

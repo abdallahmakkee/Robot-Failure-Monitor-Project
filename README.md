@@ -183,9 +183,42 @@ detection for time to stop: waiting to 3 s raises detection to 47-66% on develop
 
 ## 10. Using the system
 
-*TODO (Abdallah and Rasha):* how to start the Docker API and the dashboard, with example requests. Planned endpoints:
-`/health`, `/session` (start an attempt), `/session/{id}/step` (send one step, get the risk back), `/predict` (send a whole
-prefix). The dashboard replays held-out real-arm attempts with the risk curve, the alarm moment and the sensors behind it.
+**API (task 05; Docker image in task 09).** Build the models once (about a minute; development data only), then start
+the server:
+```
+python serving/monitor.py
+uvicorn serving.api:app --port 8000
+```
+Open http://127.0.0.1:8000/docs to try every endpoint in the browser.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | status; per dataset, the readings to send at each step (in order), the check times and the model |
+| `POST /session` | start an attempt: `{"dataset": "armnetbench"}` or `"robomimic"`; returns a `session_id` |
+| `POST /session/{id}/step` | send one step (20 Hz): `{"readings": [...]}`; at each check time the risk is computed, and the reply says whether an alarm has fired so far |
+| `GET /session/{id}`, `DELETE /session/{id}` | what the attempt has seen so far; end it |
+| `POST /predict` | a whole prefix at once: `{"dataset": ..., "readings": [[...], ...]}`; the result at every check time it reaches |
+
+Readings per step: real arm (`armnetbench`) `joint_pos0..5` then `joint_cmd0..5` (12 numbers), checked at 2, 4, 5, 6
+and 8 s; simulator (`robomimic`) end-effector position (3), gripper (2), joint positions (7), joint velocities (7) and the
+commanded action (7), 26 numbers, checked at steps 15, 30, 45 and 60. Models for now: GBT with the E21 gripper
+features on the real arm, GBT on the simulator's cheap sensors; they are swapped for the selection memo's choice before
+the final run. The API makes exactly the features the evaluation used (checked in `tests/test_api.py`).
+
+Example (Python):
+```python
+import requests
+url = "http://127.0.0.1:8000"
+sid = requests.post(f"{url}/session", json={"dataset": "armnetbench"}).json()["session_id"]
+for row in readings:                       # 12 numbers per step, 20 per second
+    r = requests.post(f"{url}/session/{sid}/step", json={"readings": row}).json()
+    if r["alarm"]:
+        print("stop and retry at", r["time_s"], "s, risk", r["first_alarm"]["risk"])
+        break
+```
+
+*TODO (Rasha):* the dashboard replays held-out real-arm attempts with the risk curve, the alarm moment and the sensors
+behind it.
 
 ## 11. Setup
 
