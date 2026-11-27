@@ -14,12 +14,6 @@ SELECTION RULES (pre-registered)
         and choose the first model that "matches" the best one (paired bootstrap, lower 95% bound of its
         detection minus the best's >= -5 points). Why: the course rewards justified complexity; a more complex
         model must earn its place (analysis plan E10).
-        Dated note (Nov 27, E24, written before E24 ran): on the real arm the candidates also include the gripper
-        models from E21 and E24 (reports/task07/grip/), and the ladder becomes
-            M1_logreg < M2_rf < M3_gbt < M4_oneclass < M5_seq < M1_logreg_grip < M2_rf_grip < M3_gbt_grip
-        Why last: the 8 gripper features were designed after looking at development results, so adding them is
-        the larger and less tested step. Each decision also reports the chosen model's and the best rule's
-        false-alarm rate with its interval; if the chosen model's interval lies above the target, the memo says so.
     R4  Best rule = rule with the highest validation-fold detection (val_detection column), never test results.
     R5  ML vs rules: if the chosen model does not beat the best rule (paired bootstrap, lower bound > 0), the
         recommendation is to deploy the best rule (decision table, analysis plan E12), and the memo says so first.
@@ -30,6 +24,13 @@ SELECTION RULES (pre-registered)
     R8  Freeze: the final model is refitted on all development data, saved with its threshold and calibrator,
         and every input is fingerprinted (SHA-256): split files, config, prediction files, model bundle, and
         the git commit. After all three sign the memo, nothing changes before the lockbox (Dec 1).
+    Dated note (Nov 27, analysis plan E24, written before E24 ran): on the real arm the candidates also include
+        the gripper-feature models from E21 and E24 (M1_logreg_grip, M2_rf_grip, M3_gbt_grip, kept in
+        reports/task07/grip/), and the R3 ladder there is
+            M1_logreg < M2_rf < M3_gbt < M4_oneclass < M5_seq < M1_logreg_grip < M2_rf_grip < M3_gbt_grip
+        (gripper models after every plain model: those features were designed after looking at development
+        results). The memo also reports the development false-alarm rate of the chosen model and the best rule,
+        and flags it when its 95% interval lies above the target.
 
 Usage (project folder, virtual environment active):
     python scripts/select_and_freeze.py                 writes reports/selection_memo.md (no files frozen)
@@ -58,10 +59,12 @@ ROOT = T.ROOT
 MEMO = ROOT / "reports" / "selection_memo.md"
 FROZEN = ROOT / "configs" / "frozen_model.json"
 MODELS = ROOT / "models"
-GRIP_DIR = ROOT / "reports" / "task07" / "grip"        # E21 and E24: gripper models, real arm only
-LADDER = ["M1_logreg", "M2_rf", "M3_gbt", "M4_oneclass", "M5_seq", "M1_logreg_grip", "M2_rf_grip", "M3_gbt_grip"]
+GRIP_DIR = ROOT / "reports" / "task07" / "grip"        # E21/E24 gripper-feature models (real arm only)
+LADDER = ["M1_logreg", "M2_rf", "M3_gbt", "M4_oneclass", "M5_seq"]
+GRIP_LADDER = ["M1_logreg_grip", "M2_rf_grip", "M3_gbt_grip"]
+LADDERS = {"robomimic": LADDER, "armnetbench": LADDER + GRIP_LADDER}    # dated note R1/R3 (E24)
 OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_seq": "Rasha",
-         "M1_logreg_grip": "Christia (E24)", "M2_rf_grip": "Christia (E24)", "M3_gbt_grip": "Abdallah (E21)"}
+         "M1_logreg_grip": "Christia", "M2_rf_grip": "Christia", "M3_gbt_grip": "Abdallah"}
 MARGIN = 0.05
 
 
@@ -80,9 +83,9 @@ def git_commit() -> str:
 
 
 def candidate_files() -> list[Path]:
-    """reports/predictions/ plus the real-arm gripper models of E21 and E24 (dated note under R3)."""
-    grip = [f for f in sorted(GRIP_DIR.glob("armnetbench_M*_grip.csv")) if f.stem.split("_", 1)[1] in LADDER]
-    return sorted(T.PRED_DIR.glob("*.csv")) + grip
+    """reports/predictions/ plus the E21/E24 gripper-feature models (dated note to R1)."""
+    grip = [GRIP_DIR / f"armnetbench_{m}.csv" for m in GRIP_LADDER]
+    return sorted(T.PRED_DIR.glob("*.csv")) + [f for f in grip if f.exists()]
 
 
 def load_predictions() -> pd.DataFrame:
@@ -116,7 +119,7 @@ def select(pred: pd.DataFrame, dataset: str, tier: str) -> dict:
     if d.empty:
         return {**out, "error": "no predictions at the headline time"}
     det = {m: float((g.score > g[f"thr_{key}"])[g.y == 1].mean()) for m, g in d.groupby("model")}
-    ml = [m for m in LADDER if m in det]
+    ml = [m for m in LADDERS.get(dataset, LADDER) if m in det]
     rules = [m for m in det if is_rule(m)]
     out["detection"] = det
     if not ml:
@@ -133,8 +136,6 @@ def select(pred: pd.DataFrame, dataset: str, tier: str) -> dict:
             chosen = m
             break
     out.update({"best_ml": best, "chosen": chosen, "ladder_checks": checks})
-    fa_rng = np.random.default_rng(T.SEED + 1)        # own stream, so the paired intervals stay as before
-    out["false_alarms"] = {"target": T.PRIMARY_FA[dataset], chosen: fa_rate(d, chosen, key, fa_rng)}
     if rules:                                      # R4: best rule by validation detection only
         if "val_detection" in d and d[d.model.isin(rules)].val_detection.notna().any():
             best_rule = d[d.model.isin(rules)].groupby("model").val_detection.mean().idxmax()
@@ -145,18 +146,17 @@ def select(pred: pd.DataFrame, dataset: str, tier: str) -> dict:
         if best_rule:
             r = T.paired(d, chosen, best_rule, key, rng)
             out.update({"best_rule": best_rule, "vs_best_rule": r, "ml_beats_rule": bool(r and r["diff_ci_low"] > 0)})
-            out["false_alarms"][best_rule] = fa_rate(d, best_rule, key, fa_rng)
+    # dated note (E24): development false-alarm rate of the chosen model and the best rule, with a 95% interval
+    target = T.PRIMARY_FA[dataset]
+    out["false_alarms"] = {}
+    for m in [chosen] + ([out["best_rule"]] if out.get("best_rule") else []):
+        g = d[(d.model == m) & (d.y == 0)]
+        alarms = (g.score > g[f"thr_{key}"]).to_numpy(dtype=float)
+        if len(alarms):
+            lo, hi = T.boot_ci(lambda i: alarms[i].mean(), len(alarms), rng)
+            out["false_alarms"][m] = {"rate": float(alarms.mean()), "ci_low": lo, "ci_high": hi,
+                                      "above_target": bool(lo > target), "target": target}
     return out
-
-
-def fa_rate(d: pd.DataFrame, model: str, key: str, rng) -> tuple[float, float, float]:
-    """Realized false-alarm rate on the development test folds at the operating point, with a bootstrap interval."""
-    g = d[(d.model == model) & (d.y == 0)]
-    alarm = (g.score > g[f"thr_{key}"]).to_numpy(dtype=float)
-    if not len(alarm):
-        return (float("nan"),) * 3
-    lo, hi = T.boot_ci(lambda i: alarm[i].mean(), len(alarm), rng)
-    return float(alarm.mean()), float(lo), float(hi)
 
 
 def stub_status() -> list[str]:
@@ -249,19 +249,14 @@ def write_memo(results: list[dict], t03: dict, frozen: dict | None, stubs: list[
             lines.append(f"- Best rule (R4, {r['best_rule_chosen_by']}): {r['best_rule']}. Chosen model vs best rule: {fmt_check(r['vs_best_rule'])}.")
             if not r["ml_beats_rule"]:
                 lines.append("- **R5: the chosen model does not beat the best rule on development data. Recommendation: deploy the best rule.**")
-        fas = r.get("false_alarms", {})
-        if fas:
-            target = fas["target"]
-            parts = [f"{m} {v[0]:.1%} ({v[1]:.1%} to {v[2]:.1%})" for m, v in fas.items() if m != "target"]
-            lines.append(f"- False alarms on the development test folds (target {target:.0%}): " + "; ".join(parts) + ".")
-            c = fas.get(r["chosen"])
-            if c and c[1] > target:
-                lines.append(f"- **Note (E24): {r['chosen']}'s false-alarm interval lies above the {target:.0%} target, "
-                             "so part of its detection gain is bought with extra false alarms.**")
         elif "best_rule_chosen_by" in r:
             lines.append(f"- Rules: {r['best_rule_chosen_by']}.")
         else:
             lines.append("- Rules: no rule prediction files yet (Rasha), so R4 and R5 cannot be applied.")
+        for m, f in r.get("false_alarms", {}).items():
+            flag = " **Above the target: its interval lies above it, so its detection is not at the same false-alarm rate.**" if f["above_target"] else ""
+            lines.append(f"- False alarms (dev, unseen folds) of {m}: {f['rate']:.1%} ({f['ci_low']:.1%} to {f['ci_high']:.1%}); "
+                         f"target {f['target']:.0%}.{flag}")
         lines.append("")
     if t03:
         rec, cost = t03.get("recommendation", "").replace("**", ""), t03.get("cost", "")
