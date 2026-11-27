@@ -64,7 +64,7 @@ change it after that experiment has produced numbers. Cost weights and the deplo
       no better.
     - Not running by Nov 28: replace it with the offline replay estimate, labelled "estimate" everywhere.
 
-- **Dated note, Nov 27 (Abdallah), written before any closed-loop run.** What changed and why:
+- **Dated note, Nov 27 (Abdallah), written before any closed-loop run. REPLACED as the main E3 by the second note below;** kept as written because the re-fit it describes was run (labelled extra, see below). What changed and why:
   - *Finding that forces it:* our BC-RNN policy (epoch 350) succeeds in 89 of 100 attempts (seed 490), but the
     simulator monitor trained on the RoboMimic checkpoints does not transfer to it: at 2.25 s it catches 0 of 11
     failures; at 3 s it catches 7 of 11 with 53% false alarms. Our policy is slower (first success at step 87,
@@ -82,6 +82,34 @@ change it after that experiment has produced numbers. Cost weights and the deplo
     R0, R11, ML). On an alarm the attempt is aborted and the next attempt starts (new seed); a failure without an
     alarm runs to the 400-step horizon and costs a manual reset (reset_seconds in configs/costs_and_bar.json).
     Outcome = successful picks per hour with bootstrap 95% intervals, as in E3.
+
+- **Second dated note, Nov 27 (Abdallah, agreed with Christia), replaces the note above as the main E3. Written
+  before any run of the frozen monitors in the loop.**
+  - *Why:* the note above re-fits the monitors on 1,000 newly generated simulator attempts. That breaks the
+    project rule that new simulator data never trains or tunes anything (README, data section). The team had not
+    agreed to it, and the re-fit loop was run anyway (results in `reports/closed_loop/`). It is kept only as a
+    labelled extra, "added after the plan; run before the team agreed", reported next to the main E3, never
+    instead of it.
+  - *Main E3: frozen monitors only.* Nothing is trained, tuned or re-thresholded on new simulator data.
+    - Headline: rule R11 (the selection memo's recommendation for the simulator with cheap sensors), with the
+      setting, direction and 5% threshold at 2.25 s fixed on development data at signing.
+    - Second row: the frozen M2_rf with full sensors (the memo's full-sensor choice, `models/final_robomimic_full.joblib`),
+      its frozen 5% threshold at 2.25 s. The can's position comes from the recorded object observations.
+    - Baselines: no monitor, and timeout R0 at a step fixed on development data: the 95th percentile of the
+      first-success step of the development successes (checkpoints 7, 9, 10, 12, split "dev"). Not from our policy.
+  - *Attempts:* the 500 fresh attempts already recorded (seeds 2000-2499, `sim/record_attempts.sh test`), used
+    only as test data. The 1,000 attempts of seeds 1000-1999 are not used by the main E3.
+  - *Check time:* 2.25 s only (the frozen models exist only at the headline time).
+  - *Time accounting and outcome:* as in the note above (stop costs its time plus the arm returning home, a missed
+    failure runs to the horizon plus a manual reset); successful picks per hour with paired bootstrap 95% intervals.
+  - *Already seen before this note:* the task 05 placeholder (GBT, cheap, development data) on 100 attempts of
+    seed 490: 0 of 11 failures caught at 2.25 s. No result of the frozen R11 or the frozen RF on our policy has
+    been seen. The re-fit loop's numbers have been seen (they are the labelled extra).
+  - *Reporting rule (both results):* each monitor's detection is given with its false-alarm rate; and whichever
+    setup gets the most picks per hour is stated as plainly as the ML result. In particular, if a timeout beats
+    the monitors, the summary says so first ("a timeout beats both here, because failures in this cell do no
+    damage before it fires").
+  - *When:* after the memo is signed and the models are frozen (Nov 29), before the lockbox opens.
 
 ## Secondary experiments
 
