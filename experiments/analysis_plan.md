@@ -95,6 +95,10 @@ Note, Nov 27 (Christia), written before E5 runs: how E5 is run, since the entry 
 - **"Large gap"** = at least 0.05 AUC with the 95% interval above 0 for all 3 seeds; otherwise "small gap". ROC-AUC
   inside each held-out policy is reported (the range quoted for Lift) but not tested.
 - Script: `scripts/e5_random_split.py`, output `reports/e5/`.
+- **Timing, stated openly.** This note was written at 15:07 on Nov 27, before E5 first ran (15:09), but that copy
+  of the file was overwritten on the laptop before it was committed, so it was committed just after the run (2fa3e64),
+  word for word as first written. Nothing in it was changed after seeing results. (This line was meant to be in
+  2fa3e64 too but was lost the same way; added in the next commit.)
 
 ### E6. Shortcut controls: policy fingerprint, action ablation, progress-only model
 - **Question:** Can a classifier tell which policy made an attempt from its first seconds? Does the monitor's
@@ -105,6 +109,24 @@ Note, Nov 27 (Christia), written before E5 runs: how E5 is run, since the entry 
     - Fingerprint well above chance and a large drop without actions: the monitor partly recognises policies.
       Leave-one-policy-out results are the honest ones, and a large drop goes in the limitations.
     - Fingerprint near chance and a small drop: the monitor reads behaviour, not identity.
+
+Note, Nov 27 (Christia), written before E6 runs: how E6 is run, since the entry leaves these choices open.
+- **Data.** Development policies only (Can checkpoints 7, 9, 10, 12; 5 real-arm policies), so chance is 1/4 on Can and
+  1/5 on the real arm, not 1/13 and 1/7 (those count lockbox and unused policies, which are not read). Can cheap and
+  full sensors, real arm cheap. Headline: Can 2.25 s, real arm 5 s; every prediction time is plotted.
+- **Feature sets** (from `features/build.py`). All; no actions (Can `action*`; real arm `joint_cmd*` and `track_err*`,
+  since tracking error carries the command); progress only (the `last` and `change` summaries of position channels:
+  Can `eef_pos`, `gripper_qpos`, plus `can_pos`, `can_to_eef*` with full sensors; real arm `joint_pos`). "Before and
+  after fixes" is read as these three sets.
+- **Fingerprint.** Multinomial logistic regression (C = 1, balanced weights) predicts the policy; 5-fold stratified
+  by policy, 3 seeds; balanced accuracy with a bootstrap interval. "Well above chance" = lower bound at least 2 x
+  chance; "near chance" = upper bound at most 1.5 x chance; otherwise "in between".
+- **Ablation.** Logistic regression with fixed settings (C = 1, balanced weights, nothing tuned) as a fast stand-in
+  for the monitor; leave-one-policy-out with the threshold from inner folds at 5% (Can) / 10% (real arm) false alarms.
+  "Large drop without actions" = all clearly beats no-actions (shared definition). Progress-only is compared with
+  "matches". A random forest with fixed settings can be added (`--with-rf`) as a check; the verdict uses LR.
+- **Verdict.** Both pre-written outcomes need both halves; anything else is reported as mixed, as it is.
+- Script: `scripts/e6_shortcut_controls.py`, output `reports/e6/`.
 
 ### E7. Learning curve over number of training policies
 - **Question:** Does unseen-policy detection keep rising with more training checkpoints (2, 4, 6, 8, 10)?
