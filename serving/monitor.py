@@ -6,8 +6,9 @@ the real arm), so the API scores an attempt exactly as the evaluation did.
     real arm  (armnetbench): GBT + gripper features (M3_gbt_grip), checked at 2, 4, 5, 6, 8 s
     simulator (robomimic):   GBT, cheap sensors (M3_gbt), checked at steps 15, 30, 45, 60 (0.75 to 3 s)
 
-Both are placeholders until the selection memo picks the final model per dataset; swapping one in only changes
-`fit_monitor`. Models are trained on DEVELOPMENT data only (the lockbox is never read) with the hyperparameters
+Frozen model first: when configs/frozen_model.json holds the memo's frozen model for a dataset (real arm:
+M3_gbt_grip, written by scripts/freeze_gbt_grip.py), the API serves that file, checked against its SHA-256, at its
+one check time (5 s), and also returns its calibrated probability. Otherwise it serves the placeholder below. Models are trained on DEVELOPMENT data only (the lockbox is never read) with the hyperparameters
 and class balance tuned in task 07 (reports/task07/.../run_info_*.json). The alarm threshold for each check time
 is set at the target false-alarm rate (real arm 10%, simulator 5%) on leave-one-policy-out scores of the
 development successes, so it reflects a robot the model has not seen.
@@ -31,6 +32,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from features.build import CAN_CHEAP, REAL_CHEAP, load_prefix, summarise  # noqa: E402
 
 ARTIFACTS = ROOT / "serving" / "artifacts"
+FROZEN = ROOT / "configs" / "frozen_model.json"          # the selection memo's frozen models (task 04, R8)
 HZ = 20
 # check time label -> number of steps that must have arrived
 CHECKS = {"armnetbench": {2: 40, 4: 80, 5: 100, 6: 120, 8: 160},
@@ -67,18 +69,37 @@ class Monitor:
     models: dict                      # check label -> fitted classifier
     thresholds: dict                  # check label -> alarm if score > threshold
     info: dict = field(default_factory=dict)
+    checks: dict | None = None        # check label -> steps; None = all of CHECKS[dataset]
+    calibrator: object = None         # frozen model only: raw score -> calibrated failure probability
+
+    @property
+    def check_steps(self) -> dict:
+        return self.checks if self.checks is not None else CHECKS[self.dataset]
 
     def score(self, readings: np.ndarray, label) -> float:
-        """Risk score (higher = more likely to fail) from the first CHECKS[label] steps of one attempt."""
-        steps = CHECKS[self.dataset][label]
+        """Risk score (higher = more likely to fail) from the first check_steps[label] steps of one attempt."""
+        steps = self.check_steps[label]
         R = np.asarray(readings, dtype=float)[None, :steps, :]
         X, ch = to_channels(self.dataset, R)
         return float(self.models[label].predict_proba(featurize(self.dataset, X, ch))[0, 1])
 
     def check(self, readings: np.ndarray, label) -> dict:
         s = self.score(readings, label)
-        return {"check": label, "unit": TIME_UNIT[self.dataset], "time_s": CHECKS[self.dataset][label] / HZ,
-                "risk": s, "threshold": self.thresholds[label], "alarm": bool(s > self.thresholds[label])}
+        out = {"check": label, "unit": TIME_UNIT[self.dataset], "time_s": self.check_steps[label] / HZ,
+               "risk": s, "threshold": self.thresholds[label], "alarm": bool(s > self.thresholds[label])}
+        if self.calibrator is not None:
+            out["probability"] = calibrated(self.calibrator, s)
+        return out
+
+
+def calibrated(cal, s: float) -> float:
+    """Calibrated failure probability from the frozen bundle's calibrator (Platt on the logit, or isotonic)."""
+    from sklearn.linear_model import LogisticRegression
+
+    if isinstance(cal, LogisticRegression):
+        z = np.log(np.clip(s, 1e-6, 1 - 1e-6) / (1 - np.clip(s, 1e-6, 1 - 1e-6)))
+        return float(cal.predict_proba([[z]])[0, 1])
+    return float(np.clip(cal.predict([s])[0], 0, 1))
 
 
 def _dev_attempts(dataset: str) -> pd.DataFrame:
@@ -121,7 +142,37 @@ def fit_monitor(dataset: str) -> Monitor:
                     "target_false_alarm_rate": TARGET_FA[dataset], "trained_on": "development data only"})
 
 
+def load_frozen(dataset: str) -> Monitor | None:
+    """The selection memo's frozen model (configs/frozen_model.json, cheap tier) if it is there, else None.
+
+    Only an entry whose model the API can score is used (MODEL_NAME[dataset]); its file must match the recorded
+    SHA-256, so the API cannot silently serve a model other than the one frozen and signed. The frozen model was
+    fitted at one time (the headline), so it is the only check.
+    """
+    import hashlib
+
+    if not FROZEN.exists():
+        return None
+    entry = json.loads(FROZEN.read_text(encoding="utf-8")).get("models", {}).get(f"{dataset}/cheap", {})
+    if entry.get("model_name") != MODEL_NAME[dataset] or "file" not in entry:
+        return None
+    path = ROOT / entry["file"]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+        raise RuntimeError(f"{path} does not match the SHA-256 in {FROZEN.name}: refusing to serve it")
+    b = joblib.load(path)
+    label = next(k for k, v in CHECKS[dataset].items() if v == b["prefix_steps"])
+    return Monitor(dataset, {label: b["model"]}, {label: b["thresholds"][b["operating_point"]]},
+                   {"model": b["model_name"], "frozen": True, "file": entry["file"], "sha256": entry["sha256"],
+                    "operating_point": b["operating_point"], "params": b["params"], "balance": b["balance"],
+                    "calibration": b["calibration_method"], "trained_on": "development data only"},
+                   checks={label: b["prefix_steps"]}, calibrator=b["calibrator"])
+
+
 def load_monitor(dataset: str) -> Monitor:
+    """Frozen model if configs/frozen_model.json has one for this dataset, else the task 05 placeholder."""
+    frozen = load_frozen(dataset)
+    if frozen is not None:
+        return frozen
     path = ARTIFACTS / f"{dataset}.joblib"
     if not path.exists():
         raise FileNotFoundError(f"{path} not found: run  python serving/monitor.py  first")

@@ -17,5 +17,7 @@ matplotlib==3.9.2
 fastapi==0.115.5
 uvicorn==0.32.1
 streamlit==1.40.2
+# Dashboard: cuts the real-arm videos (AV1) into clips browsers play (task 07)
+imageio-ffmpeg==0.6.0
 pytest==8.3.3
 httpx==0.27.2          # needed by FastAPI's test client (tests/test_api.py)

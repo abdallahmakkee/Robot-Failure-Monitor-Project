@@ -241,6 +241,11 @@ uvicorn serving.api:app --port 8000
 ```
 Open http://127.0.0.1:8000/docs to try every endpoint in the browser.
 
+Once the real-arm model is frozen (`python scripts/freeze_gbt_grip.py`, step 8a below), the API serves that file
+instead of the placeholder: M3_gbt_grip from `configs/frozen_model.json`, refused if its SHA-256 does not match,
+checked once at 5 s, and each check also returns the calibrated failure `probability`. `/health` says which model is
+served (`"frozen": true`).
+
 | Endpoint | What it does |
 |---|---|
 | `GET /health` | status; per dataset, the readings to send at each step (in order), the check times and the model |
@@ -303,6 +308,7 @@ From the project folder with the virtual environment active, in this order:
 | 6. One table with every model and rule | `python scripts/task02_baselines.py --merge` | `reports/task02/combined_*.md` | seconds |
 | 7. Adaptive monitor and cost curves (headline time, 2.25 s) | `python scripts/task03_adaptive.py` | `reports/task03/` | 2 to 6 min |
 | 8. Model selection memo | `python scripts/select_and_freeze.py` | `reports/selection_memo.md` | seconds |
+| 8a. Freeze the real-arm model the memo picked (M3_gbt_grip, development data only) | `python scripts/freeze_gbt_grip.py` | `models/final_armnetbench_cheap.joblib`, its entry in `configs/frozen_model.json` | 1 min |
 | 9a. Simulator (WSL or Linux, see `sim/requirements-sim.txt`): train our robot policy, replay attempts as video | `python sim/make_bc_rnn_config.py`, then `python -m robomimic.scripts.train --config configs/bc_rnn_can_ph.json`; `python sim/show_arm.py` | `experiments/results/bc_rnn_can_ph/`, `sim/videos/` | about 10 h (CPU); minutes |
 | 9b. API | `python serving/monitor.py`, then `uvicorn serving.api:app --port 8000` (section 10) | `serving/artifacts/` | 1 min |
 | 9c. *TODO* lockbox run, closed loop and dashboard | *Abdallah and Rasha add their commands* | | |
