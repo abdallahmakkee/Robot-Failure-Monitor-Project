@@ -1,6 +1,8 @@
 # E16: is the warning early enough? (development data, unseen-policy folds)
 
-**Stop time: 2.65 s median (hold 0.2 s + return home 2.5 s), measured by Abdallah in task 05 Step 3 with only 3 distinct stops; provisional until the real run on seeds 3000-3199**
+**Stop time: 2.1 s median (hold + joint-space return home), measured by Rasha in task 05's pipeline check, 7 stops, longest 3.05 s (sim/STOP_AND_RETRY.md); rerun if the Task 08 run measures a different median**
+
+**Label caveat (task 06, Nov 28):** the 'lifted then dropped' type and its drop moment come from task 01's can-height rule. In the blind check of 30 watched replays only 4 of 10 automatic 'lifted then dropped' attempts were real drops: 4 were cans lowered while still held (or set on the divider) and 2 were tiny or ungripped lifts (reports/task06/label_check.md). So the dropped-can numbers below mix real drops with other failures, and the drop moment can be wrong for those.
 
 Alarm at the headline check only (Can 2.25 s, real arm 5 s), as the frozen monitors do. Lead time = failure moment - alarm. Only 'lifted then dropped' has a real failure moment on Can; the other types and the real arm use the attempt's end, an upper bound. Dated plan note, Nov 28.
 
@@ -8,10 +10,10 @@ Alarm at the headline check only (Can 2.25 s, real arm 5 s), as the frozen monit
 
 | Sensors | Monitor | Abort time | Drops caught | Saved, of caught (95% CI) | Caught early enough, of all drops (95% CI) |
 |---|---|---|---|---|---|
-| cheap | R11 (deployed rule) | 2.65 s | 34 of 178 | 50% (32%-68%) | 10% (6%-14%) |
-| cheap | M5_sequence (best ML) | 2.65 s | 39 of 178 | 18% (8%-31%) | 4% (2%-7%) |
-| full | M2_rf (deployed ML) | 2.65 s | 29 of 178 | 48% (31%-66%) | 8% (4%-12%) |
-| full | R5 (best rule) | 2.65 s | 32 of 178 | 28% (12%-44%) | 5% (2%-9%) |
+| cheap | R11 (deployed rule) | 2.1 s | 34 of 178 | 56% (38%-74%) | 11% (6%-15%) |
+| cheap | M5_sequence (best ML) | 2.1 s | 39 of 178 | 23% (10%-36%) | 5% (2%-8%) |
+| full | M2_rf (deployed ML) | 2.1 s | 29 of 178 | 52% (31%-69%) | 8% (4%-13%) |
+| full | R5 (best rule) | 2.1 s | 32 of 178 | 31% (16%-47%) | 6% (2%-10%) |
 
 Pre-registered reading: under 50% saved means alarms come too late to save most failures, and that is the headline limitation.
 
@@ -19,24 +21,24 @@ Pre-registered reading: under 50% saved means alarms come too late to save most 
 
 | dataset | tier | model | failures | abort_s | n_failures | detection | n_caught | saved | of_all | upper_bound |
 |---|---|---|---|---|---|---|---|---|---|---|
-| robomimic | cheap | R11 | all failures | 2.65 | 569 | 0.348 | 198 | 0.914 | 0.318 | True |
-| robomimic | cheap | R11 | lifted then dropped | 2.65 | 178 | 0.191 | 34 | 0.5 | 0.096 | False |
-| robomimic | cheap | R11 | never lifted | 2.65 | 362 | 0.436 | 158 | 1.0 | 0.436 | True |
-| robomimic | cheap | R11 | lifted, not placed | 2.65 | 29 | 0.207 | 6 | 1.0 | 0.207 | True |
-| robomimic | cheap | M5_sequence | all failures | 2.65 | 569 | 0.392 | 223 | 0.857 | 0.336 | True |
-| robomimic | cheap | M5_sequence | lifted then dropped | 2.65 | 178 | 0.219 | 39 | 0.179 | 0.039 | False |
-| robomimic | cheap | M5_sequence | never lifted | 2.65 | 362 | 0.5 | 181 | 1.0 | 0.5 | True |
-| robomimic | cheap | M5_sequence | lifted, not placed | 2.65 | 29 | 0.103 | 3 | 1.0 | 0.103 | True |
-| robomimic | full | M2_rf | all failures | 2.65 | 569 | 0.462 | 263 | 0.943 | 0.436 | True |
-| robomimic | full | M2_rf | lifted then dropped | 2.65 | 178 | 0.163 | 29 | 0.483 | 0.079 | False |
-| robomimic | full | M2_rf | never lifted | 2.65 | 362 | 0.63 | 228 | 1.0 | 0.63 | True |
-| robomimic | full | M2_rf | lifted, not placed | 2.65 | 29 | 0.207 | 6 | 1.0 | 0.207 | True |
-| robomimic | full | R5 | all failures | 2.65 | 569 | 0.392 | 223 | 0.897 | 0.351 | True |
-| robomimic | full | R5 | lifted then dropped | 2.65 | 178 | 0.18 | 32 | 0.281 | 0.051 | False |
-| robomimic | full | R5 | never lifted | 2.65 | 362 | 0.511 | 185 | 1.0 | 0.511 | True |
-| robomimic | full | R5 | lifted, not placed | 2.65 | 29 | 0.207 | 6 | 1.0 | 0.207 | True |
-| armnetbench | cheap | M3_gbt_grip | all failures | 2.65 | 985 | 0.458 | 451 | 0.996 | 0.456 | True |
-| armnetbench | cheap | R1 | all failures | 2.65 | 985 | 0.402 | 396 | 0.995 | 0.4 | True |
+| robomimic | cheap | R11 | all failures | 2.1 | 569 | 0.348 | 198 | 0.924 | 0.322 | True |
+| robomimic | cheap | R11 | lifted then dropped | 2.1 | 178 | 0.191 | 34 | 0.559 | 0.107 | False |
+| robomimic | cheap | R11 | never lifted | 2.1 | 362 | 0.436 | 158 | 1.0 | 0.436 | True |
+| robomimic | cheap | R11 | lifted, not placed | 2.1 | 29 | 0.207 | 6 | 1.0 | 0.207 | True |
+| robomimic | cheap | M5_sequence | all failures | 2.1 | 569 | 0.392 | 223 | 0.865 | 0.339 | True |
+| robomimic | cheap | M5_sequence | lifted then dropped | 2.1 | 178 | 0.219 | 39 | 0.231 | 0.051 | False |
+| robomimic | cheap | M5_sequence | never lifted | 2.1 | 362 | 0.5 | 181 | 1.0 | 0.5 | True |
+| robomimic | cheap | M5_sequence | lifted, not placed | 2.1 | 29 | 0.103 | 3 | 1.0 | 0.103 | True |
+| robomimic | full | M2_rf | all failures | 2.1 | 569 | 0.462 | 263 | 0.947 | 0.438 | True |
+| robomimic | full | M2_rf | lifted then dropped | 2.1 | 178 | 0.163 | 29 | 0.517 | 0.084 | False |
+| robomimic | full | M2_rf | never lifted | 2.1 | 362 | 0.63 | 228 | 1.0 | 0.63 | True |
+| robomimic | full | M2_rf | lifted, not placed | 2.1 | 29 | 0.207 | 6 | 1.0 | 0.207 | True |
+| robomimic | full | R5 | all failures | 2.1 | 569 | 0.392 | 223 | 0.901 | 0.353 | True |
+| robomimic | full | R5 | lifted then dropped | 2.1 | 178 | 0.18 | 32 | 0.312 | 0.056 | False |
+| robomimic | full | R5 | never lifted | 2.1 | 362 | 0.511 | 185 | 1.0 | 0.511 | True |
+| robomimic | full | R5 | lifted, not placed | 2.1 | 29 | 0.207 | 6 | 1.0 | 0.207 | True |
+| armnetbench | cheap | M3_gbt_grip | all failures | 2.1 | 985 | 0.458 | 451 | 0.998 | 0.457 | True |
+| armnetbench | cheap | R1 | all failures | 2.1 | 985 | 0.402 | 396 | 0.997 | 0.401 | True |
 
 ## Lead times of caught failures (seconds)
 

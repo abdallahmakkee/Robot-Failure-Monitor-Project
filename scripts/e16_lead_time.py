@@ -197,6 +197,11 @@ def write_result(sv: pd.DataFrame, lead: pd.DataFrame, aborts: list[float], prov
                   "with `--abort-time <median stop time>` for the result.**", ""]
     if note:
         lines += [f"**Stop time: {note}**", ""]
+    lines += ["**Label caveat (task 06, Nov 28):** the 'lifted then dropped' type and its drop moment come from task 01's "
+              "can-height rule. In the blind check of 30 watched replays only 4 of 10 automatic 'lifted then dropped' "
+              "attempts were real drops: 4 were cans lowered while still held (or set on the divider) and 2 were tiny or "
+              "ungripped lifts (reports/task06/label_check.md). So the dropped-can numbers below mix real drops with "
+              "other failures, and the drop moment can be wrong for those.", ""]
     lines += ["Alarm at the headline check only (Can 2.25 s, real arm 5 s), as the frozen monitors do. Lead time = failure "
               "moment - alarm. Only 'lifted then dropped' has a real failure moment on Can; the other types and the "
               "real arm use the attempt's end, an upper bound. Dated plan note, Nov 28.", "",
