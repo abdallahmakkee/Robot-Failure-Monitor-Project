@@ -23,3 +23,6 @@ experiments/results/
 
 # Trained API models, rebuilt with python serving/monitor.py
 serving/artifacts/
+
+# Dashboard video clips, cut from the dataset videos by dashboard/data.py (task 07)
+dashboard/clips/
