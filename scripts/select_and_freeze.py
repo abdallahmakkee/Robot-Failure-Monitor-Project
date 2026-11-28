@@ -352,6 +352,9 @@ def main() -> None:
             sys.exit(f"Refusing to freeze: stand-in runs found ({', '.join(stubs)}).")
         if FROZEN.exists() and not a.force:
             sys.exit("Already frozen (configs/frozen_model.json). Use --force only before the memo is signed.")
+        # Read the commit before anything is written: the freeze rewrites configs/frozen_model.json and the model
+        # files itself, and those writes must not be reported as uncommitted changes (bug seen Nov 28).
+        commit_at_freeze = git_commit()
         frozen = {}
         for r in results:
             if "error" in r:
@@ -369,7 +372,7 @@ def main() -> None:
             else:
                 frozen[k] = {"model_name": r["chosen"], "owner": OWNER.get(r["chosen"]),
                              "todo": f"TODO {OWNER.get(r['chosen'])}: add the frozen {r['chosen']} file under models/ and rerun --freeze --force"}
-        FROZEN.write_text(json.dumps({"frozen_on": time.strftime("%Y-%m-%d %H:%M"), "git_commit": git_commit(),
+        FROZEN.write_text(json.dumps({"frozen_on": time.strftime("%Y-%m-%d %H:%M"), "git_commit": commit_at_freeze,
                                       "models": frozen}, indent=2, default=str), encoding="utf-8")
     write_memo(results, task03_choice(), frozen, stubs)
     print(f"Memo: {MEMO}" + (f"\nFrozen: {FROZEN}" if frozen else ""))
