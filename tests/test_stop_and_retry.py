@@ -1,0 +1,230 @@
+"""Tests for the stop-and-retry loop (task 05) on a tiny fake simulator, through the real API code (FastAPI test
+client), so they run without robosuite, MuJoCo or the trained policy."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "sim"))
+pytest.importorskip("httpx")
+pytest.importorskip("torch")
+
+import stop_and_retry as L  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+import serving.api as api_mod  # noqa: E402
+
+HOME = np.array([0.0, 0.0, 1.0])
+
+
+class FakeEnv:
+    """A point 'gripper' moved by the first three action numbers (5 cm per unit per step). The pick succeeds when
+    it reaches the can. On odd seeds the policy's first try heads the wrong way (a failure in the making)."""
+
+    def __init__(self):
+        self.env = self
+
+    def reset(self):
+        self.pos = HOME + np.random.normal(0, 0.005, 3)
+        self.can = HOME + np.r_[0.0, 0.3, -0.2] + np.random.normal(0, 0.01, 3)
+        self.bad = bool(np.random.randint(0, 2))
+        return self.get_observation()
+
+    def get_observation(self):
+        return {"pos": self.pos.copy(), "can": self.can.copy()}
+
+    def _get_observations(self, force_update=True):
+        return {"robot0_eef_pos": self.pos.copy(), "robot0_eef_quat": np.array([0.0, 0.0, 0.0, 1.0]),
+                "robot0_gripper_qpos": np.array([0.02, -0.02]), "robot0_joint_pos": np.zeros(7),
+                "robot0_joint_vel": np.zeros(7)}
+
+    def step(self, a):
+        self.pos = self.pos + np.clip(np.asarray(a[:3]), -1, 1) * 0.05
+        return self.get_observation(), 0.0, False, {}
+
+    def is_success(self):
+        return {"task": bool(np.linalg.norm(self.pos - self.can) < 0.03)}
+
+
+class FakePolicy:
+    def __init__(self, env):
+        self.env, self.tries = env, 0
+
+    def start_episode(self):
+        self.tries += 1
+
+    def __call__(self, ob):
+        if self.env.bad and self.tries == 1:
+            return np.r_[0.4, 0.0, 0.0, 0, 0, 0, 1.0]                # drifts away along x
+        d = (ob["can"] - ob["pos"]) / 0.05
+        return np.r_[np.clip(d, -0.3, 0.3), 0, 0, 0, 1.0]
+
+
+class DriftMonitor:
+    """Alarms at step 45 when the gripper has drifted more than 50 cm along x."""
+    check_steps = {45: 45}
+    info = {"model": "drift (test)"}
+
+    def check(self, readings, label):
+        r = float(readings[44][0] - readings[0][0])
+        return {"check": label, "unit": "steps", "time_s": 2.25, "risk": r, "threshold": 0.5, "alarm": r > 0.5}
+
+
+class AlwaysMonitor(DriftMonitor):
+    def check(self, readings, label):
+        return {"check": label, "unit": "steps", "time_s": 2.25, "risk": 1.0, "threshold": 0.0, "alarm": True}
+
+
+class ApiViaTestClient(L.Api):
+    def __init__(self):
+        super().__init__("http://test")
+        self.client = TestClient(api_mod.app)
+
+    def _call(self, method, path, body=None):
+        r = self.client.request(method, path, json=body)
+        assert r.status_code == 200, r.text
+        return r.json()
+
+
+@pytest.fixture()
+def setup(monkeypatch):
+    monkeypatch.setitem(api_mod.LOOP_MONITORS, "frozen_model", DriftMonitor())
+    monkeypatch.setitem(api_mod.LOOP_MONITORS, "rule_R11", AlwaysMonitor())
+    env = FakeEnv()
+    return env, FakePolicy(env), ApiViaTestClient()
+
+
+def run(setup_, name, seed, timeout_step=150):
+    env, pol, api = setup_
+    pol.tries = 0
+    return L.attempt(env, pol, api, name, seed, 0, timeout_step)
+
+
+def good_and_bad_seeds():
+    np.random.seed(0)
+    out = {}
+    for s in range(20):
+        np.random.seed(s)
+        env = FakeEnv()
+        env.reset()
+        out.setdefault(env.bad, s)
+    return out[False], out[True]
+
+
+def test_readings_are_the_26_cheap_channels_in_api_order():
+    env = FakeEnv()
+    np.random.seed(0)
+    env.reset()
+    r = L.readings(env._get_observations(), np.arange(7.0))
+    assert len(r) == len(api_mod.INPUTS["robomimic"]) == 26
+    assert r[:3] == list(env.pos) and r[-7:] == list(np.arange(7.0))
+
+
+def test_no_monitor_lets_a_failure_run_to_the_horizon_and_pays_a_reset(setup):
+    good, bad = good_and_bad_seeds()
+    row, stops = run(setup, "none", bad)
+    assert not row["picked"] and row["tries"] == 1 and stops == []
+    assert row["seconds"] == pytest.approx(L.HORIZON / L.HZ + L.RESET_SECONDS)
+    row, _ = run(setup, "none", good)
+    assert row["picked"] and row["tries"] == 1 and row["seconds"] < 10
+
+
+def test_alarm_stops_returns_home_and_the_retry_picks(setup):
+    good, bad = good_and_bad_seeds()
+    row, stops = run(setup, "frozen_model", bad)
+    assert row["picked"] and row["tries"] == 2 and len(stops) == 1
+    s = stops[0]
+    assert s["alarm_step"] == 44                     # alarm arrives with the 45th reading, before that step moves
+    assert s["stop_steps"] >= 1 and 0 < s["home_steps"] < L.MAX_HOME_STEPS and not s["home_capped"]
+    assert row["steps"] >= 44 + s["stop_steps"] + s["home_steps"]
+    assert not row["manual_reset"]
+    row, stops = run(setup, "frozen_model", good)
+    assert row["picked"] and row["tries"] == 1 and stops == []
+
+
+def test_home_means_back_at_the_start_pose(setup):
+    env, pol, api = setup
+    np.random.seed(1)
+    env.reset()
+    home = {"pos": env.pos.copy(), "quat": np.array([0.0, 0.0, 0.0, 1.0])}
+    env.pos = env.pos + np.r_[0.6, -0.2, 0.1]
+    s = L.stop_and_home(env, home, 1.0)
+    assert np.linalg.norm(env.pos - home["pos"]) < L.HOME_POS_TOL and not s["home_capped"]
+
+
+def test_at_most_two_retries_then_a_person_is_called(setup):
+    env, _, api = setup
+
+    class Stuck(FakePolicy):                         # every try drifts away: alarm, stop, home, again
+        def __call__(self, ob):
+            return np.r_[0.4, 0.0, 0.0, 0, 0, 0, 1.0]
+
+    row, stops = L.attempt(env, Stuck(env), api, "frozen_model", 3, 0, 150)
+    assert row["tries"] == L.MAX_RETRIES + 1 == len(stops) == row["stops"]
+    assert row["person_called_after_stops"] and row["manual_reset"] and not row["picked"]
+    assert row["seconds"] > L.RESET_SECONDS
+
+
+def test_timeout_stops_at_its_step(setup):
+    _, bad = good_and_bad_seeds()
+    row, stops = run(setup, "timeout", bad, timeout_step=60)
+    assert stops[0]["alarm_step"] == 60 and row["picked"] and row["tries"] == 2
+
+
+def test_same_seed_same_outcome_and_sessions_are_closed(setup):
+    _, bad = good_and_bad_seeds()
+    a, _ = run(setup, "frozen_model", bad)
+    b, _ = run(setup, "frozen_model", bad)
+    assert a == b
+    assert not api_mod.SESSIONS                      # every API session was ended
+
+
+def test_timeout_step_comes_from_development_successes():
+    t = L.timeout_step_from_dev()
+    assert 44 <= t <= 150
+
+
+def test_api_rejects_loop_monitors_for_the_real_arm():
+    c = TestClient(api_mod.app)
+    r = c.post("/session", json={"dataset": "armnetbench", "monitor": "rule_R11"})
+    assert r.status_code == 422
+
+
+# ------------------------------------------------------------------ disturbances and the offline estimate
+def test_default_disturbances_change_nothing():
+    cfg = __import__("json").loads((ROOT / "configs" / "disturbances.json").read_text(encoding="utf-8"))
+    d = L.Disturbance(cfg)
+    assert not d.active
+    a = np.r_[0.1, -0.2, 0.3, 0, 0, 0, 1.0]
+    d.after_reset(FakeEnv(), 5)                      # touches no simulator internals when inactive
+    np.testing.assert_array_equal(d.action(a), a)
+
+
+def test_action_noise_is_seeded_bounded_and_spares_the_gripper():
+    d = L.Disturbance({"action_noise_std": 0.3})
+    a = np.r_[0.9, -0.9, 0, 0, 0, 0, -1.0]
+
+    class NoSim:                                     # noise needs no simulator access
+        pass
+
+    d.active = False                                 # skip friction/push setup (no simulator here)
+    d.after_reset(NoSim(), 7)
+    x = [d.action(a) for _ in range(5)]
+    d.after_reset(NoSim(), 7)
+    y = [d.action(a) for _ in range(5)]
+    np.testing.assert_array_equal(x, y)              # same seed, same disturbances in every setup
+    assert all(v[6] == -1.0 and np.all(np.abs(v[:6]) <= 1) for v in x)
+    assert not np.allclose(x[0][:6], a[:6])
+
+
+def test_offline_estimate_formula():
+    O = pytest.importorskip("offline_estimate")
+    first = np.array([40, 60, -1, -1])
+    picks, secs = O.estimate(np.array([0, 0, 0, 0]), np.full(4, -1), np.array([40, 60, 50, 50]), 2.0)
+    assert picks == 1 and secs == pytest.approx((41 + 61 + 51 + 51) / 4 / L.HZ)
+    picks, secs = O.estimate(np.full(4, 2), np.full(4, 45), first, 2.0)          # every try stopped
+    assert picks == 0 and secs == pytest.approx((45 / L.HZ + 2.0) * 3 + L.RESET_SECONDS)
+    picks, secs = O.estimate(np.array([1, 1, 1, 1]), np.full(4, -1), first, 2.0)  # every failure unnoticed
+    assert picks == 0 and secs == pytest.approx(L.HORIZON / L.HZ + L.RESET_SECONDS)
