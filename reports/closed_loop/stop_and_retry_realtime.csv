@@ -1,0 +1,5 @@
+setup,attempts,picks,picks_per_hour,ci_low,ci_high,stops,retries_that_picked,person_called_after_3_stops,manual_resets,stopped_would_fail_alone,stopped_would_succeed_alone,failures_alone_rescued
+frozen_model,3,2,59.333,0.000,660.550,0,0,0,1,0,0,0
+none,3,2,59.455,0.000,666.667,0,0,0,1,0,0,0
+rule_R11,3,2,59.333,0.000,660.550,0,0,0,1,0,0,0
+timeout,3,2,55.706,0.000,666.667,3,0,1,1,1,0,0

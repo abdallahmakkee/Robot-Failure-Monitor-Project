@@ -189,7 +189,11 @@ def begin(env, policy, seed: int, k: int, dist: "Disturbance"):
         policy.begin_attempt(env, k)
         obs = env.get_observation()
     else:
-        obs = env.reset()
+        env.reset()
+        # robomimic's own rollout (run_trained_agent.py) resets, then resets again to the same state: "hack that is
+        # necessary for robosuite tasks". Without it our policy picked 6 of 20 on seeds 9000-9019 instead of 16 of 20
+        # (Abdallah, Nov 28; 87% with robomimic's script on seeds 2000-2499).
+        obs = env.reset_to(env.get_state())
     dist.after_reset(env, seed)
     return env.get_observation() if dist.active else obs
 
