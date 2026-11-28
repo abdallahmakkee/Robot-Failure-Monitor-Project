@@ -53,6 +53,17 @@ change it after that experiment has produced numbers. Cost weights and the deplo
     - Includes 0: no gain over rules, so the decision table decides.
     - Below 0: rules win in simulation; report beside E1.
 
+- **Dated note, Nov 28 (Abdallah, agreed by the team), written before the lockbox is opened.** The simulator lockbox
+  holds two kinds of attempts (`data/splits/robomimic_splits.csv`, split "lockbox"): all 300 attempts of the unseen
+  checkpoints 8 and 11, and 60 held-out attempts of each development checkpoint 7, 9, 10 and 12 (240 in all, never
+  used for training, tuning or any look). E2 above is about the first kind and stays the headline, unchanged.
+  The second kind is reported as a separate secondary panel, "same checkpoints, held-out attempts": every monitor
+  E2 reports, with the same frozen models, thresholds, check time (2.25 s) and paired bootstrap comparison of ML
+  vs the best rule, computed on those 240 attempts only. It is the project's only untouched same-policy test (the
+  real-arm lockbox holds whole policies only), the counterpart of E4's within-policy result on development data.
+  The two panels are never pooled into one number. Only the counts above were looked at to write this note (no
+  outcome).
+
 ### E3. Closed loop in the simulator (primary comparison 3, if it runs; go/no-go Nov 28)
 - **Question:** With frozen disturbances (10–20% failure), does our monitor give more successful picks per hour
   than no monitor, a timeout (R0) and the best rule? Four setups, same seeds, about 500 attempts each.
