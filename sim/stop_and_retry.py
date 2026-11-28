@@ -10,7 +10,8 @@ fresh policy memory and a fresh API session. At most 2 retries; a third alarm st
              frozen_model  the memo's frozen simulator model (M1_logreg, cheap), served by the API
              timeout       R0: stop at the step 95% of development successes are done by (no API needed)
     stop     measured in the simulator: steps from the alarm until the arm is still (hold command), then until it
-             is back at its start pose (open gripper, pose controller). Stop time = both, in simulated seconds.
+             is back at its start pose (gripper open, a joint-space move: see go_home). Stop time = both, in
+             simulated seconds.
              The API's round trip per step is timed too (wall clock; must stay well under 50 ms for 20 Hz).
     time     every simulator step is 1/20 s; a try that is not stopped runs until success or the 400-step horizon;
              an attempt that ends without a pick needs a manual reset (reset_seconds, configs/costs_and_bar.json).
@@ -53,6 +54,7 @@ HZ, HORIZON, MAX_RETRIES = 20, 400, 2
 STILL_SPEED = 0.01           # m/s: the arm counts as stopped below this end-effector speed
 HOME_POS_TOL, HOME_ROT_TOL = 0.01, 0.1       # m, rad: back at the start pose
 MAX_STOP_STEPS, MAX_HOME_STEPS = 40, 200     # 2 s and 10 s caps (a cap that is hit is recorded)
+HOME_DQ, HOME_KP, HOME_ZETA = 0.05, 150.0, 1.0   # joint-space return home: rad per 1/20 s, PD gain, damping
 SETUPS = ("none", "timeout", "rule_R11", "frozen_model")
 DISTURBANCES = ROOT / "configs" / "disturbances.json"
 LOW_DIM = ["robot0_eef_pos", "robot0_eef_quat", "robot0_gripper_qpos", "object"]
@@ -104,8 +106,11 @@ def make_env(policy_path: str | None):
 
 
 def raw_obs(env) -> dict:
-    """All robosuite observations (the policy's wrapper keeps only the keys the policy was trained on)."""
-    return env.env._get_observations(force_update=True)
+    """All robosuite observations (the policy's wrapper keeps only the keys the policy was trained on): the values
+    robosuite stored at the end of the last step or reset, i.e. what the policy saw. Not force_update=True: that
+    re-samples the sensors and resets their timers, which changes the policy's next observation, so a setup that
+    reads the sensors every step (the API setups) would no longer match "no monitor" on the same seed."""
+    return env.env._get_observations(force_update=False)
 
 
 def readings(o: dict, action: np.ndarray) -> list[float]:
@@ -137,16 +142,63 @@ def stop_and_home(env, home: dict, grip: float) -> dict:
         if np.linalg.norm(now - prev) * HZ < STILL_SPEED:
             break
         prev = now
+    n_home = go_home(env, home) if "q" in home else _go_home_cartesian(env, home)
+    return {"stop_steps": n_stop, "home_steps": n_home, "stop_capped": n_stop >= MAX_STOP_STEPS,
+            "home_capped": n_home >= MAX_HOME_STEPS}
+
+
+def at_home(o: dict, home: dict) -> bool:
+    return (np.linalg.norm(home["pos"] - o["robot0_eef_pos"]) < HOME_POS_TOL
+            and np.linalg.norm(rot_error(home["quat"], o["robot0_eef_quat"])) < HOME_ROT_TOL)
+
+
+def arm_indexes(env) -> tuple:
+    r = env.env.robots[0]
+    return (r, np.asarray(r._ref_arm_joint_pos_indexes), np.asarray(r._ref_arm_joint_vel_indexes),
+            np.asarray(r._ref_arm_joint_actuator_indexes))
+
+
+def go_home(env, home: dict) -> int:
+    """Return to the start pose with a joint-space move, as an industrial arm does after an abort.
+
+    Why not the policy's pose controller (OSC): driving the gripper straight home in Cartesian space left the arm
+    stuck at the elbow's joint limit, 30 cm from home, in 3-4 of 18 test stops (seeds 9000-9005, steps 44, 90, 131;
+    Nov 28). The joint move reached home in 18 of 18 (median 2.1 s, longest 3.1 s).
+
+    How: one control step opens the gripper; then every 1/20 s the joint target moves at most HOME_DQ rad per joint
+    (1 rad/s, well under the Panda's joint speed limits) towards the start angles, and a joint PD with gravity
+    compensation tracks it at the simulator's own rate, clipped to the arm's torque limits. Home = within the pose
+    tolerance and nearly still. Returns the control steps used (MAX_HOME_STEPS = capped)."""
+    r, qa, va, ca = arm_indexes(env)
+    E, sim = env.env, env.env.sim
+    env.step(np.r_[np.zeros(6), -1.0])                       # open the gripper (one normal control step)
+    lo, hi = r.torque_limits
+    kd, n_sub = 2 * HOME_ZETA * np.sqrt(HOME_KP), int(round(1 / E.control_freq / E.model_timestep))
+    q_t = sim.data.qpos[qa].copy()
+    for n in range(1, MAX_HOME_STEPS):
+        q_t = q_t + np.clip(home["q"] - q_t, -HOME_DQ, HOME_DQ)
+        for _ in range(n_sub):
+            tau = HOME_KP * (q_t - sim.data.qpos[qa]) - kd * sim.data.qvel[va] + sim.data.qfrc_bias[va]
+            sim.data.ctrl[ca] = np.clip(tau, lo, hi)
+            sim.step()
+        sim.forward()
+        # the sensors were not updated by these raw physics steps, so re-sample them (only stopped tries get here)
+        if at_home(E._get_observations(force_update=True), home) and np.abs(sim.data.qvel[va]).max() < 0.1:
+            return n + 1
+    return MAX_HOME_STEPS
+
+
+def _go_home_cartesian(env, home: dict) -> int:
+    """Stand-ins without joints (the tests' point gripper): drive the gripper straight home."""
     n_home = 0
     while n_home < MAX_HOME_STEPS:
         o = raw_obs(env)
-        dp, dr = home["pos"] - o["robot0_eef_pos"], rot_error(home["quat"], o["robot0_eef_quat"])
-        if np.linalg.norm(dp) < HOME_POS_TOL and np.linalg.norm(dr) < HOME_ROT_TOL:
+        if at_home(o, home):
             break
-        env.step(np.r_[np.clip(dp / 0.05, -1, 1), np.clip(dr / 0.5, -1, 1), -1.0])   # OSC delta scale 5 cm, 0.5 rad
+        dp, dr = home["pos"] - o["robot0_eef_pos"], rot_error(home["quat"], o["robot0_eef_quat"])
+        env.step(np.r_[np.clip(dp / 0.05, -1, 1), np.clip(dr / 0.5, -1, 1), -1.0])
         n_home += 1
-    return {"stop_steps": n_stop, "home_steps": n_home, "stop_capped": n_stop >= MAX_STOP_STEPS,
-            "home_capped": n_home >= MAX_HOME_STEPS}
+    return n_home
 
 
 # ================================================================ policies
@@ -265,6 +317,9 @@ def attempt(env, policy, api: Api, setup: str, seed: int, k: int, timeout_step: 
     obs = begin(env, policy, seed, k, dist)
     o = raw_obs(env)
     home = {"pos": o["robot0_eef_pos"].copy(), "quat": o["robot0_eef_quat"].copy()}
+    if hasattr(env.env, "robots"):                  # robosuite: also the start joint angles, for go_home
+        _, qa, _, _ = arm_indexes(env)
+        home["q"] = env.env.sim.data.qpos[qa].copy()
     steps_total, stops, tries, picked, person = 0, [], 0, False, False
     policy_steps, stopping_steps, tick = 0, 0, time.perf_counter()
     while True:

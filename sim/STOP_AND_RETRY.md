@@ -97,7 +97,18 @@ This writes `reports/closed_loop/stop_and_retry_s3000_n200.md` and `.csv`. Raw r
   the same seeds: each monitor vs no monitor, model vs rule, and each vs the timeout.
 - **Stop time, measured in the simulator** (not assumed).
     - Steps from the alarm until the arm is still (end-effector below 1 cm/s, hold command).
-    - Then steps until it is back at its start pose (within 1 cm and 0.1 rad, gripper open).
+    - Then steps until it is back at its start pose (within 1 cm and 0.1 rad, gripper open). The return is a
+      joint-space move at up to 1 rad/s per joint, as an industrial arm does after an abort (`go_home`). Driving the
+      gripper straight home with the policy's pose controller left the arm stuck at the elbow's joint limit in 3–4
+      of 18 test stops; the joint move reached home in all 18.
+
+**Pipeline check, Nov 28 (seeds 9000–9003, tuning seeds, compared with nothing).** Our policy (epoch 350) through
+the API, 4 attempts × 4 setups:
+- 7 stops, all reached home, none hit a cap. Stop time (hold + return): median 2.1 s, longest 3.05 s; the hold
+  alone took 0.2–0.45 s.
+- API round trip per step: median 4.4 ms, 99th percentile 17.9 ms (20 Hz leaves 50 ms).
+- Same seeds give the same run: every setup without an alarm matched "no monitor" step for step. This needed one
+  fix: reading the sensors with `force_update=True` re-sampled them and changed the policy's next observation.
     - Reported in simulated seconds: median, 95th percentile and maximum, plus how often a cap was hit (2 s hold,
       10 s return).
 - **API round trip per step** (wall clock). 20 Hz leaves 50 ms per step.
