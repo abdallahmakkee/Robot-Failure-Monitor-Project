@@ -1,0 +1,17 @@
+# Keep the image small and free of data: only what the Dockerfile copies is needed.
+.git
+.venv
+data
+reports
+experiments
+sim
+tests
+**/__pycache__
+.pytest_cache
+serving/artifacts
+*.hdf5
+*.parquet
+*.mp4
+.env
+# The trained robot policy is only for the simulator loop, not the API (Abdallah, Nov 28).
+models/policy

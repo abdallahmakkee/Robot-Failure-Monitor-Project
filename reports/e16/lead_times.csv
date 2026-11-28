@@ -1,0 +1,1755 @@
+dataset,tier,model,role,id,fold,ftype,alarm_s,failure_s,lead_s
+robomimic,cheap,R11,deployed rule,demo_2104,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2110,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2114,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2115,7.0,lifted then dropped,2.25,6.5,4.25
+robomimic,cheap,R11,deployed rule,demo_2116,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2122,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2123,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2126,7.0,lifted then dropped,2.25,4.15,1.9000000000000004
+robomimic,cheap,R11,deployed rule,demo_2128,7.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2137,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2139,7.0,lifted then dropped,2.25,3.9,1.65
+robomimic,cheap,R11,deployed rule,demo_2140,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2144,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2149,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2152,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2154,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2159,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2168,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2171,7.0,lifted then dropped,2.25,5.75,3.5
+robomimic,cheap,R11,deployed rule,demo_2178,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2179,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2182,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2189,7.0,lifted then dropped,2.25,3.75,1.5
+robomimic,cheap,R11,deployed rule,demo_2193,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2194,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2195,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2196,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2199,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2202,7.0,lifted then dropped,2.25,5.85,3.5999999999999996
+robomimic,cheap,R11,deployed rule,demo_2204,7.0,lifted then dropped,2.25,6.7,4.45
+robomimic,cheap,R11,deployed rule,demo_2214,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2218,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2223,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2239,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2244,7.0,lifted then dropped,2.25,5.4,3.1500000000000004
+robomimic,cheap,R11,deployed rule,demo_2247,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2249,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2256,7.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2259,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2260,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2261,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2262,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2265,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2268,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2270,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2276,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2279,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2280,7.0,lifted then dropped,2.25,2.1,-0.1499999999999999
+robomimic,cheap,R11,deployed rule,demo_2283,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2295,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2305,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2309,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2310,7.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2311,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2320,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2321,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2326,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2327,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2328,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2338,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2348,7.0,lifted then dropped,2.25,4.15,1.9000000000000004
+robomimic,cheap,R11,deployed rule,demo_2349,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2350,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2352,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2355,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2358,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2362,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2364,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2369,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2373,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2382,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2389,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2391,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2392,7.0,lifted then dropped,2.25,5.0,2.75
+robomimic,cheap,R11,deployed rule,demo_2397,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2400,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2703,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2705,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2707,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2711,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2739,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2753,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2762,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2764,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2775,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2776,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2777,9.0,lifted then dropped,2.25,3.55,1.2999999999999998
+robomimic,cheap,R11,deployed rule,demo_2779,9.0,lifted then dropped,2.25,6.35,4.1
+robomimic,cheap,R11,deployed rule,demo_2783,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2787,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2790,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2806,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2814,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2815,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2833,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2839,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2903,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2905,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2917,9.0,lifted then dropped,2.25,3.1,0.8500000000000001
+robomimic,cheap,R11,deployed rule,demo_2928,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2950,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2954,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2955,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2962,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2965,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2971,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2978,9.0,lifted then dropped,2.25,7.35,5.1
+robomimic,cheap,R11,deployed rule,demo_2985,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2991,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_2997,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3008,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3009,10.0,lifted then dropped,2.25,3.95,1.7000000000000002
+robomimic,cheap,R11,deployed rule,demo_3012,10.0,lifted then dropped,2.25,3.1,0.8500000000000001
+robomimic,cheap,R11,deployed rule,demo_3015,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3025,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3028,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3033,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3034,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3036,10.0,lifted then dropped,2.25,5.85,3.5999999999999996
+robomimic,cheap,R11,deployed rule,demo_3050,10.0,lifted then dropped,2.25,5.1,2.8499999999999996
+robomimic,cheap,R11,deployed rule,demo_3053,10.0,lifted then dropped,2.25,6.15,3.9000000000000004
+robomimic,cheap,R11,deployed rule,demo_3057,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3060,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3062,10.0,lifted then dropped,2.25,3.8,1.5499999999999998
+robomimic,cheap,R11,deployed rule,demo_3075,10.0,lifted then dropped,2.25,5.95,3.7
+robomimic,cheap,R11,deployed rule,demo_3079,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3081,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3087,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3096,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3097,10.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3098,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3107,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3109,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3115,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3121,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3139,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3144,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3146,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3152,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3154,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3156,10.0,lifted then dropped,2.25,3.15,0.8999999999999999
+robomimic,cheap,R11,deployed rule,demo_3159,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3160,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3165,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3170,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3172,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3173,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3174,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3175,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3179,10.0,lifted then dropped,2.25,4.75,2.5
+robomimic,cheap,R11,deployed rule,demo_3190,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3200,10.0,lifted then dropped,2.25,5.85,3.5999999999999996
+robomimic,cheap,R11,deployed rule,demo_3201,10.0,lifted then dropped,2.25,5.05,2.8
+robomimic,cheap,R11,deployed rule,demo_3205,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3208,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3215,10.0,lifted then dropped,2.25,2.15,-0.10000000000000009
+robomimic,cheap,R11,deployed rule,demo_3217,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3224,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3227,10.0,lifted then dropped,2.25,7.0,4.75
+robomimic,cheap,R11,deployed rule,demo_3228,10.0,lifted then dropped,2.25,2.8,0.5499999999999998
+robomimic,cheap,R11,deployed rule,demo_3231,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3234,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3238,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3243,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3244,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3245,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3247,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3250,10.0,lifted then dropped,2.25,4.9,2.6500000000000004
+robomimic,cheap,R11,deployed rule,demo_3258,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3264,10.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3266,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3268,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3272,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3273,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3277,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3284,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3285,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3296,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3297,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3299,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3300,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3601,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3623,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3634,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3639,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3657,12.0,lifted then dropped,2.25,1.15,-1.1
+robomimic,cheap,R11,deployed rule,demo_3712,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3721,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3730,12.0,lifted then dropped,2.25,3.75,1.5
+robomimic,cheap,R11,deployed rule,demo_3734,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3752,12.0,lifted then dropped,2.25,5.05,2.8
+robomimic,cheap,R11,deployed rule,demo_3772,12.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3778,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3819,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3831,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3893,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,R11,deployed rule,demo_3896,12.0,lifted then dropped,2.25,4.7,2.45
+robomimic,cheap,R11,deployed rule,demo_3900,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3008,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3013,10.0,lifted then dropped,2.25,4.95,2.7
+robomimic,cheap,M5_sequence,best ML,demo_3015,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3021,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3028,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3033,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3034,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3039,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3052,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3055,10.0,lifted then dropped,2.25,3.25,1.0
+robomimic,cheap,M5_sequence,best ML,demo_3057,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3060,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3061,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3071,10.0,lifted then dropped,2.25,2.5,0.25
+robomimic,cheap,M5_sequence,best ML,demo_3073,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3079,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3096,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3097,10.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3107,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3108,10.0,lifted then dropped,2.25,1.8,-0.44999999999999996
+robomimic,cheap,M5_sequence,best ML,demo_3113,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3115,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3121,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3136,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3141,10.0,lifted then dropped,2.25,2.25,0.0
+robomimic,cheap,M5_sequence,best ML,demo_3142,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3144,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3152,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3154,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3163,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3165,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3172,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3173,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3174,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3177,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3179,10.0,lifted then dropped,2.25,4.75,2.5
+robomimic,cheap,M5_sequence,best ML,demo_3190,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3191,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3196,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3215,10.0,lifted then dropped,2.25,2.15,-0.10000000000000009
+robomimic,cheap,M5_sequence,best ML,demo_3217,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3224,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3227,10.0,lifted then dropped,2.25,7.0,4.75
+robomimic,cheap,M5_sequence,best ML,demo_3228,10.0,lifted then dropped,2.25,2.8,0.5499999999999998
+robomimic,cheap,M5_sequence,best ML,demo_3231,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3240,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3243,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3244,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3245,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3266,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3267,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3268,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3269,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3272,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3273,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3277,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3284,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3285,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3296,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3300,10.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3601,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3616,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3619,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3622,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3623,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3627,12.0,lifted then dropped,2.25,5.0,2.75
+robomimic,cheap,M5_sequence,best ML,demo_3631,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3633,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3634,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3639,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3648,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3657,12.0,lifted then dropped,2.25,1.15,-1.1
+robomimic,cheap,M5_sequence,best ML,demo_3666,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3667,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3674,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3687,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3718,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3719,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3721,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3730,12.0,lifted then dropped,2.25,3.75,1.5
+robomimic,cheap,M5_sequence,best ML,demo_3734,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3765,12.0,lifted then dropped,2.25,2.35,0.10000000000000009
+robomimic,cheap,M5_sequence,best ML,demo_3790,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3800,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3805,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3813,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3819,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3831,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3851,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3863,12.0,lifted then dropped,2.25,2.25,0.0
+robomimic,cheap,M5_sequence,best ML,demo_3866,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3870,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3872,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_3877,12.0,lifted then dropped,2.25,1.5,-0.75
+robomimic,cheap,M5_sequence,best ML,demo_3893,12.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2106,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2107,7.0,lifted then dropped,2.25,5.6,3.3499999999999996
+robomimic,cheap,M5_sequence,best ML,demo_2110,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2117,7.0,lifted then dropped,2.25,3.35,1.1
+robomimic,cheap,M5_sequence,best ML,demo_2122,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2123,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2124,7.0,lifted then dropped,2.25,4.7,2.45
+robomimic,cheap,M5_sequence,best ML,demo_2125,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2129,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2136,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2138,7.0,lifted then dropped,2.25,2.2,-0.04999999999999982
+robomimic,cheap,M5_sequence,best ML,demo_2152,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2155,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2169,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2170,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2181,7.0,lifted then dropped,2.25,2.75,0.5
+robomimic,cheap,M5_sequence,best ML,demo_2184,7.0,lifted then dropped,2.25,4.2,1.9500000000000002
+robomimic,cheap,M5_sequence,best ML,demo_2188,7.0,lifted then dropped,2.25,2.95,0.7000000000000002
+robomimic,cheap,M5_sequence,best ML,demo_2189,7.0,lifted then dropped,2.25,3.75,1.5
+robomimic,cheap,M5_sequence,best ML,demo_2191,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2196,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2199,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2202,7.0,lifted then dropped,2.25,5.85,3.5999999999999996
+robomimic,cheap,M5_sequence,best ML,demo_2205,7.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2206,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2210,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2212,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2213,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2218,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2220,7.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2223,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2226,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2233,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2235,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2244,7.0,lifted then dropped,2.25,5.4,3.1500000000000004
+robomimic,cheap,M5_sequence,best ML,demo_2246,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2247,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2249,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2250,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2251,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2254,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2257,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2260,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2262,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2263,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2264,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2268,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2274,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2280,7.0,lifted then dropped,2.25,2.1,-0.1499999999999999
+robomimic,cheap,M5_sequence,best ML,demo_2281,7.0,lifted then dropped,2.25,2.25,0.0
+robomimic,cheap,M5_sequence,best ML,demo_2286,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2288,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2293,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2299,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2303,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2307,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2309,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2311,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2313,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2315,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2321,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2329,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2332,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2336,7.0,lifted then dropped,2.25,2.1,-0.1499999999999999
+robomimic,cheap,M5_sequence,best ML,demo_2338,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2339,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2346,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2347,7.0,lifted then dropped,2.25,2.45,0.20000000000000018
+robomimic,cheap,M5_sequence,best ML,demo_2348,7.0,lifted then dropped,2.25,4.15,1.9000000000000004
+robomimic,cheap,M5_sequence,best ML,demo_2349,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2354,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2356,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2362,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2364,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2365,7.0,lifted then dropped,2.25,4.35,2.0999999999999996
+robomimic,cheap,M5_sequence,best ML,demo_2369,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2374,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2376,7.0,lifted then dropped,2.25,2.5,0.25
+robomimic,cheap,M5_sequence,best ML,demo_2379,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2380,7.0,lifted then dropped,2.25,2.75,0.5
+robomimic,cheap,M5_sequence,best ML,demo_2389,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2390,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2394,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2397,7.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2705,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2713,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2721,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2736,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2738,9.0,lifted then dropped,2.25,2.0,-0.25
+robomimic,cheap,M5_sequence,best ML,demo_2739,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2742,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2752,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2753,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2762,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2772,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2775,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2776,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2779,9.0,lifted then dropped,2.25,6.35,4.1
+robomimic,cheap,M5_sequence,best ML,demo_2786,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2790,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2795,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2806,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2816,9.0,lifted then dropped,2.25,4.25,2.0
+robomimic,cheap,M5_sequence,best ML,demo_2822,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2827,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2833,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2839,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2854,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2858,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2861,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2884,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2902,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2906,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2927,9.0,lifted then dropped,2.25,4.05,1.7999999999999998
+robomimic,cheap,M5_sequence,best ML,demo_2930,9.0,lifted then dropped,2.25,4.05,1.7999999999999998
+robomimic,cheap,M5_sequence,best ML,demo_2937,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2939,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2945,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2947,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2962,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2964,9.0,lifted then dropped,2.25,3.95,1.7000000000000002
+robomimic,cheap,M5_sequence,best ML,demo_2965,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2971,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2973,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2983,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2985,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2990,9.0,never lifted,2.25,7.5,5.25
+robomimic,cheap,M5_sequence,best ML,demo_2991,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2106,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2108,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2114,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2116,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2117,7,lifted then dropped,2.25,3.35,1.1
+robomimic,full,M2_rf,deployed ML,demo_2123,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2129,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2133,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2134,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2137,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2138,7,lifted then dropped,2.25,2.2,-0.04999999999999982
+robomimic,full,M2_rf,deployed ML,demo_2139,7,lifted then dropped,2.25,3.9,1.65
+robomimic,full,M2_rf,deployed ML,demo_2140,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2141,7,lifted then dropped,2.25,5.9,3.6500000000000004
+robomimic,full,M2_rf,deployed ML,demo_2144,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2149,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2150,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2152,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2154,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2159,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2166,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2178,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2179,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2182,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2188,7,lifted then dropped,2.25,2.95,0.7000000000000002
+robomimic,full,M2_rf,deployed ML,demo_2191,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2192,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2193,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2195,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2196,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2197,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2199,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2205,7,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2206,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2210,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2211,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2212,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2213,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2214,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2218,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2220,7,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2223,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2226,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2227,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2230,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2241,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2243,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2246,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2249,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2250,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2251,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2254,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2255,7,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2256,7,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2259,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2262,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2263,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2264,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2265,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2270,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2274,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2276,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2279,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2280,7,lifted then dropped,2.25,2.1,-0.1499999999999999
+robomimic,full,M2_rf,deployed ML,demo_2283,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2293,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2299,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2305,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2309,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2311,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2312,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2313,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2314,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2320,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2321,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2326,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2327,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2329,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2336,7,lifted then dropped,2.25,2.1,-0.1499999999999999
+robomimic,full,M2_rf,deployed ML,demo_2338,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2339,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2349,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2350,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2355,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2356,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2358,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2362,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2364,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2368,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2369,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2373,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2374,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2375,7,lifted then dropped,2.25,6.0,3.75
+robomimic,full,M2_rf,deployed ML,demo_2379,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2382,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2389,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2390,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2391,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2397,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2400,7,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2705,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2706,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2707,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2711,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2713,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2717,9,lifted then dropped,2.25,3.8,1.5499999999999998
+robomimic,full,M2_rf,deployed ML,demo_2721,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2725,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2727,9,lifted then dropped,2.25,7.1,4.85
+robomimic,full,M2_rf,deployed ML,demo_2729,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2735,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2738,9,lifted then dropped,2.25,2.0,-0.25
+robomimic,full,M2_rf,deployed ML,demo_2739,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2742,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2752,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2753,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2759,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2761,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2762,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2764,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2767,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2772,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2775,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2776,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2779,9,lifted then dropped,2.25,6.35,4.1
+robomimic,full,M2_rf,deployed ML,demo_2786,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2787,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2790,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2795,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2804,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2806,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2814,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2816,9,lifted then dropped,2.25,4.25,2.0
+robomimic,full,M2_rf,deployed ML,demo_2819,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2822,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2827,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2829,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2833,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2835,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2839,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2846,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2854,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2858,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2884,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2888,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2902,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2903,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2906,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2927,9,lifted then dropped,2.25,4.05,1.7999999999999998
+robomimic,full,M2_rf,deployed ML,demo_2930,9,lifted then dropped,2.25,4.05,1.7999999999999998
+robomimic,full,M2_rf,deployed ML,demo_2933,9,lifted then dropped,2.25,3.55,1.2999999999999998
+robomimic,full,M2_rf,deployed ML,demo_2937,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2939,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2944,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2945,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2947,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2950,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2955,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2962,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2964,9,lifted then dropped,2.25,3.95,1.7000000000000002
+robomimic,full,M2_rf,deployed ML,demo_2965,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2971,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2973,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2978,9,lifted then dropped,2.25,7.35,5.1
+robomimic,full,M2_rf,deployed ML,demo_2983,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2985,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_2991,9,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3008,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3015,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3021,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3025,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3028,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3033,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3034,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3036,10,lifted then dropped,2.25,5.85,3.5999999999999996
+robomimic,full,M2_rf,deployed ML,demo_3050,10,lifted then dropped,2.25,5.1,2.8499999999999996
+robomimic,full,M2_rf,deployed ML,demo_3052,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3053,10,lifted then dropped,2.25,6.15,3.9000000000000004
+robomimic,full,M2_rf,deployed ML,demo_3057,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3060,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3066,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3073,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3075,10,lifted then dropped,2.25,5.95,3.7
+robomimic,full,M2_rf,deployed ML,demo_3079,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3087,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3096,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3097,10,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3098,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3102,10,lifted then dropped,2.25,5.1,2.8499999999999996
+robomimic,full,M2_rf,deployed ML,demo_3107,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3113,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3115,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3136,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3142,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3146,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3153,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3159,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3160,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3163,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3165,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3172,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3173,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3174,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3177,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3179,10,lifted then dropped,2.25,4.75,2.5
+robomimic,full,M2_rf,deployed ML,demo_3190,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3191,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3197,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3199,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3201,10,lifted then dropped,2.25,5.05,2.8
+robomimic,full,M2_rf,deployed ML,demo_3217,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3224,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3227,10,lifted then dropped,2.25,7.0,4.75
+robomimic,full,M2_rf,deployed ML,demo_3231,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3234,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3238,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3240,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3243,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3244,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3245,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3247,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3258,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3262,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3264,10,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3266,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3268,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3269,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3273,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3277,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3279,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3284,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3285,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3296,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3299,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3300,10,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3601,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3619,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3623,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3627,12,lifted then dropped,2.25,5.0,2.75
+robomimic,full,M2_rf,deployed ML,demo_3633,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3634,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3639,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3666,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3667,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3674,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3687,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3718,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3719,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3721,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3730,12,lifted then dropped,2.25,3.75,1.5
+robomimic,full,M2_rf,deployed ML,demo_3734,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3752,12,lifted then dropped,2.25,5.05,2.8
+robomimic,full,M2_rf,deployed ML,demo_3778,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3800,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3805,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3819,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3831,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3851,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3866,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3870,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3872,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3893,12,never lifted,2.25,7.5,5.25
+robomimic,full,M2_rf,deployed ML,demo_3900,12,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2102,7.0,lifted then dropped,2.25,2.45,0.20000000000000018
+robomimic,full,R5,best rule,demo_2104,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2108,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2109,7.0,lifted then dropped,2.25,2.3,0.04999999999999982
+robomimic,full,R5,best rule,demo_2116,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2123,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2133,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2134,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2137,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2138,7.0,lifted then dropped,2.25,2.2,-0.04999999999999982
+robomimic,full,R5,best rule,demo_2139,7.0,lifted then dropped,2.25,3.9,1.65
+robomimic,full,R5,best rule,demo_2140,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2141,7.0,lifted then dropped,2.25,5.9,3.6500000000000004
+robomimic,full,R5,best rule,demo_2144,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2149,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2150,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2152,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2154,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2155,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2159,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2160,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2161,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2166,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2178,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2179,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2188,7.0,lifted then dropped,2.25,2.95,0.7000000000000002
+robomimic,full,R5,best rule,demo_2193,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2195,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2197,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2200,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2205,7.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2206,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2210,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2211,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2213,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2218,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2219,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2220,7.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2223,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2226,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2229,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2241,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2243,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2249,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2250,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2251,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2255,7.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2256,7.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2259,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2261,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2262,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2265,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2269,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2270,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2272,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2273,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2276,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2279,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2280,7.0,lifted then dropped,2.25,2.1,-0.1499999999999999
+robomimic,full,R5,best rule,demo_2281,7.0,lifted then dropped,2.25,2.25,0.0
+robomimic,full,R5,best rule,demo_2283,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2299,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2305,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2308,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2311,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2314,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2319,7.0,lifted then dropped,2.25,2.4,0.1499999999999999
+robomimic,full,R5,best rule,demo_2320,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2321,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2326,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2327,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2329,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2336,7.0,lifted then dropped,2.25,2.1,-0.1499999999999999
+robomimic,full,R5,best rule,demo_2349,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2350,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2355,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2356,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2358,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2364,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2368,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2375,7.0,lifted then dropped,2.25,6.0,3.75
+robomimic,full,R5,best rule,demo_2379,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2381,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2382,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2389,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2390,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2391,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2397,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2400,7.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2705,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2706,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2707,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2711,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2713,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2721,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2735,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2738,9.0,lifted then dropped,2.25,2.0,-0.25
+robomimic,full,R5,best rule,demo_2739,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2761,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2762,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2764,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2772,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2776,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2777,9.0,lifted then dropped,2.25,3.55,1.2999999999999998
+robomimic,full,R5,best rule,demo_2783,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2790,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2793,9.0,lifted then dropped,2.25,2.95,0.7000000000000002
+robomimic,full,R5,best rule,demo_2806,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2814,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2829,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2833,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2835,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2839,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2846,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2858,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2884,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2888,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2902,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2903,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2906,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2925,9.0,lifted then dropped,2.25,2.8,0.5499999999999998
+robomimic,full,R5,best rule,demo_2927,9.0,lifted then dropped,2.25,4.05,1.7999999999999998
+robomimic,full,R5,best rule,demo_2928,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2937,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2939,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2944,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2947,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2950,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2962,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2971,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2973,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2978,9.0,lifted then dropped,2.25,7.35,5.1
+robomimic,full,R5,best rule,demo_2985,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_2997,9.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3001,10.0,lifted then dropped,2.25,2.35,0.10000000000000009
+robomimic,full,R5,best rule,demo_3008,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3015,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3021,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3025,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3028,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3034,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3053,10.0,lifted then dropped,2.25,6.15,3.9000000000000004
+robomimic,full,R5,best rule,demo_3057,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3060,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3066,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3075,10.0,lifted then dropped,2.25,5.95,3.7
+robomimic,full,R5,best rule,demo_3079,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3097,10.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3098,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3107,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3108,10.0,lifted then dropped,2.25,1.8,-0.44999999999999996
+robomimic,full,R5,best rule,demo_3113,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3115,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3121,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3132,10.0,lifted then dropped,2.25,4.95,2.7
+robomimic,full,R5,best rule,demo_3136,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3142,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3146,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3152,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3153,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3154,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3160,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3163,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3165,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3170,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3172,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3174,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3175,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3179,10.0,lifted then dropped,2.25,4.75,2.5
+robomimic,full,R5,best rule,demo_3190,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3191,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3199,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3208,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3215,10.0,lifted then dropped,2.25,2.15,-0.10000000000000009
+robomimic,full,R5,best rule,demo_3217,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3224,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3227,10.0,lifted then dropped,2.25,7.0,4.75
+robomimic,full,R5,best rule,demo_3231,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3238,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3243,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3244,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3245,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3247,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3258,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3264,10.0,"lifted, not placed",2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3266,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3268,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3272,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3273,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3277,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3279,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3284,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3285,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3296,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3297,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3299,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3300,10.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3601,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3606,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3619,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3623,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3627,12.0,lifted then dropped,2.25,5.0,2.75
+robomimic,full,R5,best rule,demo_3631,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3633,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3634,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3666,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3674,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3718,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3734,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3738,12.0,lifted then dropped,2.25,2.4,0.1499999999999999
+robomimic,full,R5,best rule,demo_3752,12.0,lifted then dropped,2.25,5.05,2.8
+robomimic,full,R5,best rule,demo_3765,12.0,lifted then dropped,2.25,2.35,0.10000000000000009
+robomimic,full,R5,best rule,demo_3777,12.0,lifted then dropped,2.25,2.1,-0.1499999999999999
+robomimic,full,R5,best rule,demo_3778,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3780,12.0,lifted then dropped,2.25,2.2,-0.04999999999999982
+robomimic,full,R5,best rule,demo_3805,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3831,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3851,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3870,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3872,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3877,12.0,lifted then dropped,2.25,1.5,-0.75
+robomimic,full,R5,best rule,demo_3893,12.0,never lifted,2.25,7.5,5.25
+robomimic,full,R5,best rule,demo_3900,12.0,never lifted,2.25,7.5,5.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,32,act,real arm (attempt end),5.0,23.35,18.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,35,act,real arm (attempt end),5.0,23.35,18.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,49,act,real arm (attempt end),5.0,22.4,17.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,51,act,real arm (attempt end),5.0,22.45,17.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,59,act,real arm (attempt end),5.0,22.2,17.2
+armnetbench,cheap,M3_gbt_grip,deployed ML,335,act,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,339,act,real arm (attempt end),5.0,21.95,16.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,341,act,real arm (attempt end),5.0,23.25,18.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,346,act,real arm (attempt end),5.0,23.4,18.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,348,act,real arm (attempt end),5.0,6.75,1.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,351,act,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,352,act,real arm (attempt end),5.0,23.55,18.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,356,act,real arm (attempt end),5.0,22.6,17.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,361,act,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,362,act,real arm (attempt end),5.0,22.6,17.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,363,act,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,643,act,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,646,act,real arm (attempt end),5.0,23.2,18.2
+armnetbench,cheap,M3_gbt_grip,deployed ML,653,act,real arm (attempt end),5.0,23.1,18.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,655,act,real arm (attempt end),5.0,23.05,18.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,661,act,real arm (attempt end),5.0,17.95,12.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,662,act,real arm (attempt end),5.0,24.45,19.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,677,act,real arm (attempt end),5.0,32.1,27.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,678,act,real arm (attempt end),5.0,33.25,28.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,680,act,real arm (attempt end),5.0,31.3,26.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,690,act,real arm (attempt end),5.0,33.25,28.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,693,act,real arm (attempt end),5.0,31.45,26.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,695,act,real arm (attempt end),5.0,31.9,26.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,698,act,real arm (attempt end),5.0,32.45,27.450000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,991,act,real arm (attempt end),5.0,26.55,21.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,992,act,real arm (attempt end),5.0,25.0,20.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,994,act,real arm (attempt end),5.0,14.45,9.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,995,act,real arm (attempt end),5.0,25.6,20.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1000,act,real arm (attempt end),5.0,33.35,28.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1001,act,real arm (attempt end),5.0,33.25,28.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1002,act,real arm (attempt end),5.0,33.65,28.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1280,act,real arm (attempt end),5.0,24.35,19.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1284,act,real arm (attempt end),5.0,24.9,19.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,1285,act,real arm (attempt end),5.0,24.7,19.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1287,act,real arm (attempt end),5.0,24.9,19.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,1288,act,real arm (attempt end),5.0,24.35,19.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1290,act,real arm (attempt end),5.0,20.35,15.350000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1292,act,real arm (attempt end),5.0,24.6,19.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1293,act,real arm (attempt end),5.0,24.8,19.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,1297,act,real arm (attempt end),5.0,24.65,19.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1298,act,real arm (attempt end),5.0,18.05,13.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,1299,act,real arm (attempt end),5.0,19.6,14.600000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1301,act,real arm (attempt end),5.0,22.5,17.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1303,act,real arm (attempt end),5.0,24.75,19.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1307,act,real arm (attempt end),5.0,24.8,19.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,1308,act,real arm (attempt end),5.0,24.8,19.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,1310,act,real arm (attempt end),5.0,24.7,19.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1311,act,real arm (attempt end),5.0,24.55,19.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1313,act,real arm (attempt end),5.0,24.5,19.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1314,act,real arm (attempt end),5.0,24.9,19.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,1315,act,real arm (attempt end),5.0,24.85,19.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,1316,act,real arm (attempt end),5.0,24.65,19.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1317,act,real arm (attempt end),5.0,24.7,19.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1318,act,real arm (attempt end),5.0,24.5,19.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1319,act,real arm (attempt end),5.0,24.65,19.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1320,act,real arm (attempt end),5.0,24.8,19.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,1321,act,real arm (attempt end),5.0,24.75,19.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1322,act,real arm (attempt end),5.0,24.75,19.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1323,act,real arm (attempt end),5.0,24.9,19.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,1324,act,real arm (attempt end),5.0,24.4,19.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1325,act,real arm (attempt end),5.0,24.65,19.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1326,act,real arm (attempt end),5.0,24.7,19.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1327,act,real arm (attempt end),5.0,24.95,19.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1329,act,real arm (attempt end),5.0,24.35,19.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1330,act,real arm (attempt end),5.0,24.55,19.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1331,act,real arm (attempt end),5.0,24.6,19.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1332,act,real arm (attempt end),5.0,24.65,19.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1333,act,real arm (attempt end),5.0,24.5,19.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1334,act,real arm (attempt end),5.0,21.1,16.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,1335,act,real arm (attempt end),5.0,24.0,19.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,1337,act,real arm (attempt end),5.0,24.5,19.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1338,act,real arm (attempt end),5.0,24.45,19.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,1339,act,real arm (attempt end),5.0,24.95,19.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1920,act,real arm (attempt end),5.0,47.8,42.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,1922,act,real arm (attempt end),5.0,47.65,42.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1923,act,real arm (attempt end),5.0,47.6,42.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1925,act,real arm (attempt end),5.0,46.35,41.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1928,act,real arm (attempt end),5.0,45.55,40.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1929,act,real arm (attempt end),5.0,45.95,40.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1930,act,real arm (attempt end),5.0,46.35,41.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1931,act,real arm (attempt end),5.0,44.4,39.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1932,act,real arm (attempt end),5.0,46.3,41.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,1933,act,real arm (attempt end),5.0,45.6,40.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1934,act,real arm (attempt end),5.0,48.95,43.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1935,act,real arm (attempt end),5.0,48.9,43.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,1936,act,real arm (attempt end),5.0,49.15,44.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,1937,act,real arm (attempt end),5.0,48.25,43.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1938,act,real arm (attempt end),5.0,48.5,43.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1939,act,real arm (attempt end),5.0,48.85,43.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,1940,act,real arm (attempt end),5.0,48.3,43.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,1941,act,real arm (attempt end),5.0,46.35,41.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1942,act,real arm (attempt end),5.0,46.45,41.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,1943,act,real arm (attempt end),5.0,47.55,42.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1947,act,real arm (attempt end),5.0,45.85,40.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,1949,act,real arm (attempt end),5.0,49.25,44.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1950,act,real arm (attempt end),5.0,49.75,44.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1951,act,real arm (attempt end),5.0,49.35,44.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1952,act,real arm (attempt end),5.0,49.4,44.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1953,act,real arm (attempt end),5.0,49.4,44.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1954,act,real arm (attempt end),5.0,49.45,44.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,1955,act,real arm (attempt end),5.0,49.8,44.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,1956,act,real arm (attempt end),5.0,49.65,44.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1957,act,real arm (attempt end),5.0,49.65,44.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1958,act,real arm (attempt end),5.0,49.7,44.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1959,act,real arm (attempt end),5.0,49.65,44.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1960,act,real arm (attempt end),5.0,49.6,44.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1961,act,real arm (attempt end),5.0,49.55,44.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1962,act,real arm (attempt end),5.0,49.5,44.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1963,act,real arm (attempt end),5.0,49.65,44.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1964,act,real arm (attempt end),5.0,49.35,44.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1966,act,real arm (attempt end),5.0,49.55,44.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1968,act,real arm (attempt end),5.0,23.75,18.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1970,act,real arm (attempt end),5.0,41.85,36.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,1971,act,real arm (attempt end),5.0,49.85,44.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,1972,act,real arm (attempt end),5.0,49.65,44.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1973,act,real arm (attempt end),5.0,19.05,14.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,1975,act,real arm (attempt end),5.0,49.1,44.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,1976,act,real arm (attempt end),5.0,49.4,44.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1977,act,real arm (attempt end),5.0,49.9,44.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,1978,act,real arm (attempt end),5.0,47.75,42.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,2258,act,real arm (attempt end),5.0,24.8,19.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,2261,act,real arm (attempt end),5.0,24.35,19.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,2263,act,real arm (attempt end),5.0,24.9,19.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,2,diffusion,real arm (attempt end),5.0,25.75,20.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,8,diffusion,real arm (attempt end),5.0,25.2,20.2
+armnetbench,cheap,M3_gbt_grip,deployed ML,9,diffusion,real arm (attempt end),5.0,25.4,20.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,10,diffusion,real arm (attempt end),5.0,24.0,19.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,13,diffusion,real arm (attempt end),5.0,25.75,20.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,14,diffusion,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,20,diffusion,real arm (attempt end),5.0,24.75,19.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,23,diffusion,real arm (attempt end),5.0,25.65,20.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,311,diffusion,real arm (attempt end),5.0,22.95,17.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,312,diffusion,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,313,diffusion,real arm (attempt end),5.0,21.05,16.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,314,diffusion,real arm (attempt end),5.0,22.6,17.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,315,diffusion,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,316,diffusion,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,318,diffusion,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,319,diffusion,real arm (attempt end),5.0,23.0,18.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,320,diffusion,real arm (attempt end),5.0,22.85,17.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,321,diffusion,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,322,diffusion,real arm (attempt end),5.0,22.4,17.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,324,diffusion,real arm (attempt end),5.0,22.85,17.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,325,diffusion,real arm (attempt end),5.0,22.45,17.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,326,diffusion,real arm (attempt end),5.0,22.95,17.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,327,diffusion,real arm (attempt end),5.0,22.3,17.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,328,diffusion,real arm (attempt end),5.0,21.9,16.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,330,diffusion,real arm (attempt end),5.0,23.1,18.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,331,diffusion,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,332,diffusion,real arm (attempt end),5.0,22.0,17.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,613,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,615,diffusion,real arm (attempt end),5.0,19.55,14.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,616,diffusion,real arm (attempt end),5.0,20.0,15.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,619,diffusion,real arm (attempt end),5.0,20.4,15.399999999999999
+armnetbench,cheap,M3_gbt_grip,deployed ML,620,diffusion,real arm (attempt end),5.0,19.7,14.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,624,diffusion,real arm (attempt end),5.0,19.95,14.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,628,diffusion,real arm (attempt end),5.0,20.25,15.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,631,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,636,diffusion,real arm (attempt end),5.0,20.15,15.149999999999999
+armnetbench,cheap,M3_gbt_grip,deployed ML,638,diffusion,real arm (attempt end),5.0,19.75,14.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,960,diffusion,real arm (attempt end),5.0,17.95,12.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,961,diffusion,real arm (attempt end),5.0,32.7,27.700000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,962,diffusion,real arm (attempt end),5.0,32.0,27.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,967,diffusion,real arm (attempt end),5.0,33.2,28.200000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,971,diffusion,real arm (attempt end),5.0,31.75,26.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,975,diffusion,real arm (attempt end),5.0,31.4,26.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,976,diffusion,real arm (attempt end),5.0,32.85,27.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,978,diffusion,real arm (attempt end),5.0,33.4,28.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,982,diffusion,real arm (attempt end),5.0,32.1,27.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,989,diffusion,real arm (attempt end),5.0,31.85,26.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,1250,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1251,diffusion,real arm (attempt end),5.0,21.1,16.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,1253,diffusion,real arm (attempt end),5.0,21.5,16.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1254,diffusion,real arm (attempt end),5.0,17.65,12.649999999999999
+armnetbench,cheap,M3_gbt_grip,deployed ML,1257,diffusion,real arm (attempt end),5.0,20.4,15.399999999999999
+armnetbench,cheap,M3_gbt_grip,deployed ML,1258,diffusion,real arm (attempt end),5.0,21.35,16.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1259,diffusion,real arm (attempt end),5.0,21.35,16.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1260,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1261,diffusion,real arm (attempt end),5.0,20.8,15.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,1262,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1263,diffusion,real arm (attempt end),5.0,20.05,15.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,1264,diffusion,real arm (attempt end),5.0,17.7,12.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1266,diffusion,real arm (attempt end),5.0,20.4,15.399999999999999
+armnetbench,cheap,M3_gbt_grip,deployed ML,1267,diffusion,real arm (attempt end),5.0,21.25,16.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1268,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1269,diffusion,real arm (attempt end),5.0,20.95,15.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1270,diffusion,real arm (attempt end),5.0,20.9,15.899999999999999
+armnetbench,cheap,M3_gbt_grip,deployed ML,1272,diffusion,real arm (attempt end),5.0,21.05,16.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,1273,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1274,diffusion,real arm (attempt end),5.0,21.0,16.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,1275,diffusion,real arm (attempt end),5.0,21.7,16.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1276,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1600,diffusion,real arm (attempt end),5.0,21.25,16.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1603,diffusion,real arm (attempt end),5.0,21.65,16.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1606,diffusion,real arm (attempt end),5.0,21.0,16.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,1615,diffusion,real arm (attempt end),5.0,21.75,16.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1623,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1624,diffusion,real arm (attempt end),5.0,21.2,16.2
+armnetbench,cheap,M3_gbt_grip,deployed ML,1889,diffusion,real arm (attempt end),5.0,45.95,40.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1890,diffusion,real arm (attempt end),5.0,46.25,41.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1891,diffusion,real arm (attempt end),5.0,45.85,40.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,1892,diffusion,real arm (attempt end),5.0,44.1,39.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,1893,diffusion,real arm (attempt end),5.0,43.7,38.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1894,diffusion,real arm (attempt end),5.0,41.55,36.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1895,diffusion,real arm (attempt end),5.0,42.95,37.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1896,diffusion,real arm (attempt end),5.0,43.95,38.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1897,diffusion,real arm (attempt end),5.0,42.45,37.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,1898,diffusion,real arm (attempt end),5.0,44.25,39.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1899,diffusion,real arm (attempt end),5.0,44.55,39.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1900,diffusion,real arm (attempt end),5.0,43.15,38.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,1901,diffusion,real arm (attempt end),5.0,44.4,39.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1902,diffusion,real arm (attempt end),5.0,44.75,39.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1903,diffusion,real arm (attempt end),5.0,44.95,39.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1904,diffusion,real arm (attempt end),5.0,46.65,41.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1905,diffusion,real arm (attempt end),5.0,46.65,41.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1906,diffusion,real arm (attempt end),5.0,46.35,41.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1907,diffusion,real arm (attempt end),5.0,46.5,41.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1908,diffusion,real arm (attempt end),5.0,46.5,41.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1909,diffusion,real arm (attempt end),5.0,46.4,41.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1912,diffusion,real arm (attempt end),5.0,45.15,40.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,1913,diffusion,real arm (attempt end),5.0,46.2,41.2
+armnetbench,cheap,M3_gbt_grip,deployed ML,1914,diffusion,real arm (attempt end),5.0,45.6,40.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1915,diffusion,real arm (attempt end),5.0,45.6,40.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1916,diffusion,real arm (attempt end),5.0,46.3,41.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,1917,diffusion,real arm (attempt end),5.0,44.85,39.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,2209,diffusion,real arm (attempt end),5.0,34.2,29.200000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,2210,diffusion,real arm (attempt end),5.0,34.15,29.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,2211,diffusion,real arm (attempt end),5.0,35.1,30.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,2212,diffusion,real arm (attempt end),5.0,30.35,25.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,2213,diffusion,real arm (attempt end),5.0,34.2,29.200000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,2214,diffusion,real arm (attempt end),5.0,35.05,30.049999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,2215,diffusion,real arm (attempt end),5.0,35.3,30.299999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,2216,diffusion,real arm (attempt end),5.0,35.45,30.450000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,2219,diffusion,real arm (attempt end),5.0,35.45,30.450000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,2223,diffusion,real arm (attempt end),5.0,35.45,30.450000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,2224,diffusion,real arm (attempt end),5.0,34.6,29.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,2225,diffusion,real arm (attempt end),5.0,34.3,29.299999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,2226,diffusion,real arm (attempt end),5.0,33.75,28.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,2227,diffusion,real arm (attempt end),5.0,33.35,28.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,2228,diffusion,real arm (attempt end),5.0,34.35,29.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,2230,diffusion,real arm (attempt end),5.0,28.25,23.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,2231,diffusion,real arm (attempt end),5.0,34.25,29.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,2232,diffusion,real arm (attempt end),5.0,33.65,28.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,2235,diffusion,real arm (attempt end),5.0,35.25,30.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,2236,diffusion,real arm (attempt end),5.0,35.35,30.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,2237,diffusion,real arm (attempt end),5.0,35.35,30.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,2238,diffusion,real arm (attempt end),5.0,35.3,30.299999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,201,pi0,real arm (attempt end),5.0,27.85,22.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,213,pi0,real arm (attempt end),5.0,28.8,23.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,215,pi0,real arm (attempt end),5.0,28.8,23.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,501,pi0,real arm (attempt end),5.0,26.9,21.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,502,pi0,real arm (attempt end),5.0,27.5,22.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,505,pi0,real arm (attempt end),5.0,28.25,23.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,506,pi0,real arm (attempt end),5.0,27.25,22.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,507,pi0,real arm (attempt end),5.0,27.75,22.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,509,pi0,real arm (attempt end),5.0,28.1,23.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,510,pi0,real arm (attempt end),5.0,27.3,22.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,518,pi0,real arm (attempt end),5.0,27.7,22.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,520,pi0,real arm (attempt end),5.0,27.8,22.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,521,pi0,real arm (attempt end),5.0,27.05,22.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,523,pi0,real arm (attempt end),5.0,27.75,22.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,528,pi0,real arm (attempt end),5.0,28.1,23.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,860,pi0,real arm (attempt end),5.0,32.45,27.450000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,862,pi0,real arm (attempt end),5.0,17.55,12.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,864,pi0,real arm (attempt end),5.0,14.4,9.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,865,pi0,real arm (attempt end),5.0,31.7,26.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,873,pi0,real arm (attempt end),5.0,32.2,27.200000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,1140,pi0,real arm (attempt end),5.0,33.2,28.200000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,1143,pi0,real arm (attempt end),5.0,31.05,26.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,1144,pi0,real arm (attempt end),5.0,32.2,27.200000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,1147,pi0,real arm (attempt end),5.0,32.15,27.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,1148,pi0,real arm (attempt end),5.0,32.55,27.549999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1149,pi0,real arm (attempt end),5.0,32.4,27.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1150,pi0,real arm (attempt end),5.0,31.45,26.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,1152,pi0,real arm (attempt end),5.0,32.65,27.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1153,pi0,real arm (attempt end),5.0,31.75,26.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1154,pi0,real arm (attempt end),5.0,32.2,27.200000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,1155,pi0,real arm (attempt end),5.0,32.95,27.950000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,1159,pi0,real arm (attempt end),5.0,32.7,27.700000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,1161,pi0,real arm (attempt end),5.0,32.45,27.450000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,1162,pi0,real arm (attempt end),5.0,32.05,27.049999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1164,pi0,real arm (attempt end),5.0,32.15,27.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,1165,pi0,real arm (attempt end),5.0,32.05,27.049999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1166,pi0,real arm (attempt end),5.0,32.65,27.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,1167,pi0,real arm (attempt end),5.0,33.3,28.299999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1168,pi0,real arm (attempt end),5.0,30.35,25.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,1169,pi0,real arm (attempt end),5.0,33.0,28.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,1492,pi0,real arm (attempt end),5.0,19.85,14.850000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,1499,pi0,real arm (attempt end),5.0,24.1,19.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,1503,pi0,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1510,pi0,real arm (attempt end),5.0,14.15,9.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,1511,pi0,real arm (attempt end),5.0,20.6,15.600000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,2102,pi0,real arm (attempt end),5.0,57.95,52.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,2105,pi0,real arm (attempt end),5.0,57.8,52.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,2108,pi0,real arm (attempt end),5.0,57.8,52.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,2110,pi0,real arm (attempt end),5.0,58.1,53.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,2111,pi0,real arm (attempt end),5.0,56.7,51.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,2112,pi0,real arm (attempt end),5.0,58.3,53.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,2113,pi0,real arm (attempt end),5.0,58.3,53.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,2116,pi0,real arm (attempt end),5.0,58.3,53.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,2117,pi0,real arm (attempt end),5.0,36.25,31.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,2119,pi0,real arm (attempt end),5.0,32.85,27.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,2120,pi0,real arm (attempt end),5.0,36.3,31.299999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,2121,pi0,real arm (attempt end),5.0,22.4,17.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,2122,pi0,real arm (attempt end),5.0,54.3,49.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,2123,pi0,real arm (attempt end),5.0,58.25,53.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,2124,pi0,real arm (attempt end),5.0,36.95,31.950000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,2125,pi0,real arm (attempt end),5.0,58.3,53.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,2126,pi0,real arm (attempt end),5.0,58.3,53.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,2127,pi0,real arm (attempt end),5.0,58.3,53.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,2128,pi0,real arm (attempt end),5.0,58.25,53.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,2398,pi0,real arm (attempt end),5.0,23.8,18.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,247,pi0.5,real arm (attempt end),5.0,28.45,23.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,251,pi0.5,real arm (attempt end),5.0,26.6,21.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,533,pi0.5,real arm (attempt end),5.0,28.05,23.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,538,pi0.5,real arm (attempt end),5.0,28.4,23.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,551,pi0.5,real arm (attempt end),5.0,28.45,23.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,552,pi0.5,real arm (attempt end),5.0,27.1,22.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,555,pi0.5,real arm (attempt end),5.0,28.1,23.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,556,pi0.5,real arm (attempt end),5.0,27.85,22.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,559,pi0.5,real arm (attempt end),5.0,27.9,22.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,882,pi0.5,real arm (attempt end),5.0,32.1,27.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,889,pi0.5,real arm (attempt end),5.0,32.65,27.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,894,pi0.5,real arm (attempt end),5.0,11.8,6.800000000000001
+armnetbench,cheap,M3_gbt_grip,deployed ML,898,pi0.5,real arm (attempt end),5.0,27.65,22.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,901,pi0.5,real arm (attempt end),5.0,32.55,27.549999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1172,pi0.5,real arm (attempt end),5.0,32.3,27.299999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1173,pi0.5,real arm (attempt end),5.0,32.25,27.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1174,pi0.5,real arm (attempt end),5.0,31.85,26.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,1176,pi0.5,real arm (attempt end),5.0,33.3,28.299999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1177,pi0.5,real arm (attempt end),5.0,33.5,28.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1178,pi0.5,real arm (attempt end),5.0,32.55,27.549999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1179,pi0.5,real arm (attempt end),5.0,32.25,27.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1181,pi0.5,real arm (attempt end),5.0,32.8,27.799999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1183,pi0.5,real arm (attempt end),5.0,33.1,28.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,1186,pi0.5,real arm (attempt end),5.0,32.7,27.700000000000003
+armnetbench,cheap,M3_gbt_grip,deployed ML,1187,pi0.5,real arm (attempt end),5.0,33.25,28.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1188,pi0.5,real arm (attempt end),5.0,31.9,26.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,1189,pi0.5,real arm (attempt end),5.0,32.8,27.799999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1190,pi0.5,real arm (attempt end),5.0,32.1,27.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,1191,pi0.5,real arm (attempt end),5.0,33.0,28.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,1194,pi0.5,real arm (attempt end),5.0,33.05,28.049999999999997
+armnetbench,cheap,M3_gbt_grip,deployed ML,1195,pi0.5,real arm (attempt end),5.0,31.75,26.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1196,pi0.5,real arm (attempt end),5.0,31.3,26.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,1197,pi0.5,real arm (attempt end),5.0,31.9,26.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,1199,pi0.5,real arm (attempt end),5.0,32.6,27.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1533,pi0.5,real arm (attempt end),5.0,23.65,18.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,2129,pi0.5,real arm (attempt end),5.0,57.85,52.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,2130,pi0.5,real arm (attempt end),5.0,57.6,52.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,2131,pi0.5,real arm (attempt end),5.0,57.8,52.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,2133,pi0.5,real arm (attempt end),5.0,55.3,50.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,2134,pi0.5,real arm (attempt end),5.0,55.25,50.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,2137,pi0.5,real arm (attempt end),5.0,52.4,47.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,2138,pi0.5,real arm (attempt end),5.0,52.5,47.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,2140,pi0.5,real arm (attempt end),5.0,52.85,47.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,2141,pi0.5,real arm (attempt end),5.0,52.5,47.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,2143,pi0.5,real arm (attempt end),5.0,10.1,5.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,2144,pi0.5,real arm (attempt end),5.0,52.8,47.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,2145,pi0.5,real arm (attempt end),5.0,53.0,48.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,2148,pi0.5,real arm (attempt end),5.0,52.1,47.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,2149,pi0.5,real arm (attempt end),5.0,52.85,47.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,2150,pi0.5,real arm (attempt end),5.0,52.6,47.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,2151,pi0.5,real arm (attempt end),5.0,52.75,47.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,2152,pi0.5,real arm (attempt end),5.0,8.3,3.3000000000000007
+armnetbench,cheap,M3_gbt_grip,deployed ML,2153,pi0.5,real arm (attempt end),5.0,53.05,48.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,2154,pi0.5,real arm (attempt end),5.0,52.95,47.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,2156,pi0.5,real arm (attempt end),5.0,52.7,47.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,2157,pi0.5,real arm (attempt end),5.0,7.55,2.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,2158,pi0.5,real arm (attempt end),5.0,28.65,23.65
+armnetbench,cheap,M3_gbt_grip,deployed ML,65,smolvla,real arm (attempt end),5.0,28.45,23.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,68,smolvla,real arm (attempt end),5.0,28.75,23.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,71,smolvla,real arm (attempt end),5.0,27.9,22.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,75,smolvla,real arm (attempt end),5.0,27.8,22.8
+armnetbench,cheap,M3_gbt_grip,deployed ML,77,smolvla,real arm (attempt end),5.0,27.3,22.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,78,smolvla,real arm (attempt end),5.0,27.25,22.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,80,smolvla,real arm (attempt end),5.0,27.7,22.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,81,smolvla,real arm (attempt end),5.0,27.95,22.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,82,smolvla,real arm (attempt end),5.0,27.45,22.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,93,smolvla,real arm (attempt end),5.0,27.85,22.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,95,smolvla,real arm (attempt end),5.0,28.05,23.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,97,smolvla,real arm (attempt end),5.0,28.45,23.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,98,smolvla,real arm (attempt end),5.0,28.75,23.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,100,smolvla,real arm (attempt end),5.0,28.5,23.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,102,smolvla,real arm (attempt end),5.0,27.5,22.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,368,smolvla,real arm (attempt end),5.0,22.15,17.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,371,smolvla,real arm (attempt end),5.0,23.0,18.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,372,smolvla,real arm (attempt end),5.0,23.1,18.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,375,smolvla,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,379,smolvla,real arm (attempt end),5.0,22.3,17.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,380,smolvla,real arm (attempt end),5.0,22.5,17.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,381,smolvla,real arm (attempt end),5.0,23.15,18.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,382,smolvla,real arm (attempt end),5.0,23.25,18.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,384,smolvla,real arm (attempt end),5.0,22.75,17.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,386,smolvla,real arm (attempt end),5.0,21.3,16.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,388,smolvla,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,389,smolvla,real arm (attempt end),5.0,22.05,17.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,390,smolvla,real arm (attempt end),5.0,22.4,17.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,393,smolvla,real arm (attempt end),5.0,22.3,17.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,397,smolvla,real arm (attempt end),5.0,22.3,17.3
+armnetbench,cheap,M3_gbt_grip,deployed ML,399,smolvla,real arm (attempt end),5.0,22.35,17.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,404,smolvla,real arm (attempt end),5.0,22.35,17.35
+armnetbench,cheap,M3_gbt_grip,deployed ML,406,smolvla,real arm (attempt end),5.0,23.85,18.85
+armnetbench,cheap,M3_gbt_grip,deployed ML,408,smolvla,real arm (attempt end),5.0,22.15,17.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,703,smolvla,real arm (attempt end),5.0,22.1,17.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,706,smolvla,real arm (attempt end),5.0,22.75,17.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,714,smolvla,real arm (attempt end),5.0,23.0,18.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,717,smolvla,real arm (attempt end),5.0,22.2,17.2
+armnetbench,cheap,M3_gbt_grip,deployed ML,720,smolvla,real arm (attempt end),5.0,22.1,17.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,723,smolvla,real arm (attempt end),5.0,23.0,18.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,726,smolvla,real arm (attempt end),5.0,22.05,17.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,735,smolvla,real arm (attempt end),5.0,31.95,26.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,739,smolvla,real arm (attempt end),5.0,31.25,26.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,748,smolvla,real arm (attempt end),5.0,32.0,27.0
+armnetbench,cheap,M3_gbt_grip,deployed ML,749,smolvla,real arm (attempt end),5.0,31.7,26.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,750,smolvla,real arm (attempt end),5.0,32.25,27.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,755,smolvla,real arm (attempt end),5.0,33.9,28.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,756,smolvla,real arm (attempt end),5.0,32.15,27.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,757,smolvla,real arm (attempt end),5.0,21.75,16.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,758,smolvla,real arm (attempt end),5.0,31.25,26.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,1037,smolvla,real arm (attempt end),5.0,35.4,30.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1354,smolvla,real arm (attempt end),5.0,24.15,19.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,1659,smolvla,real arm (attempt end),5.0,23.55,18.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1660,smolvla,real arm (attempt end),5.0,24.15,19.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,1662,smolvla,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,M3_gbt_grip,deployed ML,1665,smolvla,real arm (attempt end),5.0,24.15,19.15
+armnetbench,cheap,M3_gbt_grip,deployed ML,1666,smolvla,real arm (attempt end),5.0,24.1,19.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,1668,smolvla,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,M3_gbt_grip,deployed ML,1673,smolvla,real arm (attempt end),5.0,23.75,18.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,1680,smolvla,real arm (attempt end),5.0,24.1,19.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,1979,smolvla,real arm (attempt end),5.0,43.2,38.2
+armnetbench,cheap,M3_gbt_grip,deployed ML,1980,smolvla,real arm (attempt end),5.0,43.4,38.4
+armnetbench,cheap,M3_gbt_grip,deployed ML,1981,smolvla,real arm (attempt end),5.0,43.55,38.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1982,smolvla,real arm (attempt end),5.0,43.55,38.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1983,smolvla,real arm (attempt end),5.0,43.9,38.9
+armnetbench,cheap,M3_gbt_grip,deployed ML,1985,smolvla,real arm (attempt end),5.0,43.45,38.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,1989,smolvla,real arm (attempt end),5.0,38.7,33.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1991,smolvla,real arm (attempt end),5.0,42.5,37.5
+armnetbench,cheap,M3_gbt_grip,deployed ML,1994,smolvla,real arm (attempt end),5.0,43.7,38.7
+armnetbench,cheap,M3_gbt_grip,deployed ML,1996,smolvla,real arm (attempt end),5.0,43.45,38.45
+armnetbench,cheap,M3_gbt_grip,deployed ML,1997,smolvla,real arm (attempt end),5.0,43.6,38.6
+armnetbench,cheap,M3_gbt_grip,deployed ML,1998,smolvla,real arm (attempt end),5.0,43.55,38.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,1999,smolvla,real arm (attempt end),5.0,43.1,38.1
+armnetbench,cheap,M3_gbt_grip,deployed ML,2000,smolvla,real arm (attempt end),5.0,43.25,38.25
+armnetbench,cheap,M3_gbt_grip,deployed ML,2002,smolvla,real arm (attempt end),5.0,43.55,38.55
+armnetbench,cheap,M3_gbt_grip,deployed ML,2006,smolvla,real arm (attempt end),5.0,43.75,38.75
+armnetbench,cheap,M3_gbt_grip,deployed ML,2008,smolvla,real arm (attempt end),5.0,43.8,38.8
+armnetbench,cheap,R1,best rule,0,diffusion,real arm (attempt end),5.0,25.5,20.5
+armnetbench,cheap,R1,best rule,8,diffusion,real arm (attempt end),5.0,25.2,20.2
+armnetbench,cheap,R1,best rule,10,diffusion,real arm (attempt end),5.0,24.0,19.0
+armnetbench,cheap,R1,best rule,13,diffusion,real arm (attempt end),5.0,25.75,20.75
+armnetbench,cheap,R1,best rule,14,diffusion,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,20,diffusion,real arm (attempt end),5.0,24.75,19.75
+armnetbench,cheap,R1,best rule,23,diffusion,real arm (attempt end),5.0,25.65,20.65
+armnetbench,cheap,R1,best rule,307,diffusion,real arm (attempt end),5.0,22.9,17.9
+armnetbench,cheap,R1,best rule,311,diffusion,real arm (attempt end),5.0,22.95,17.95
+armnetbench,cheap,R1,best rule,312,diffusion,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,R1,best rule,313,diffusion,real arm (attempt end),5.0,21.05,16.05
+armnetbench,cheap,R1,best rule,314,diffusion,real arm (attempt end),5.0,22.6,17.6
+armnetbench,cheap,R1,best rule,315,diffusion,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,R1,best rule,316,diffusion,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,R1,best rule,318,diffusion,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,R1,best rule,319,diffusion,real arm (attempt end),5.0,23.0,18.0
+armnetbench,cheap,R1,best rule,320,diffusion,real arm (attempt end),5.0,22.85,17.85
+armnetbench,cheap,R1,best rule,322,diffusion,real arm (attempt end),5.0,22.4,17.4
+armnetbench,cheap,R1,best rule,324,diffusion,real arm (attempt end),5.0,22.85,17.85
+armnetbench,cheap,R1,best rule,327,diffusion,real arm (attempt end),5.0,22.3,17.3
+armnetbench,cheap,R1,best rule,330,diffusion,real arm (attempt end),5.0,23.1,18.1
+armnetbench,cheap,R1,best rule,331,diffusion,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,R1,best rule,332,diffusion,real arm (attempt end),5.0,22.0,17.0
+armnetbench,cheap,R1,best rule,334,diffusion,real arm (attempt end),5.0,22.45,17.45
+armnetbench,cheap,R1,best rule,613,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,614,diffusion,real arm (attempt end),5.0,20.3,15.3
+armnetbench,cheap,R1,best rule,615,diffusion,real arm (attempt end),5.0,19.55,14.55
+armnetbench,cheap,R1,best rule,616,diffusion,real arm (attempt end),5.0,20.0,15.0
+armnetbench,cheap,R1,best rule,619,diffusion,real arm (attempt end),5.0,20.4,15.399999999999999
+armnetbench,cheap,R1,best rule,624,diffusion,real arm (attempt end),5.0,19.95,14.95
+armnetbench,cheap,R1,best rule,628,diffusion,real arm (attempt end),5.0,20.25,15.25
+armnetbench,cheap,R1,best rule,631,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,634,diffusion,real arm (attempt end),5.0,20.65,15.649999999999999
+armnetbench,cheap,R1,best rule,636,diffusion,real arm (attempt end),5.0,20.15,15.149999999999999
+armnetbench,cheap,R1,best rule,638,diffusion,real arm (attempt end),5.0,19.75,14.75
+armnetbench,cheap,R1,best rule,1251,diffusion,real arm (attempt end),5.0,21.1,16.1
+armnetbench,cheap,R1,best rule,1259,diffusion,real arm (attempt end),5.0,21.35,16.35
+armnetbench,cheap,R1,best rule,1260,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,1261,diffusion,real arm (attempt end),5.0,20.8,15.8
+armnetbench,cheap,R1,best rule,1262,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,1263,diffusion,real arm (attempt end),5.0,20.05,15.05
+armnetbench,cheap,R1,best rule,1264,diffusion,real arm (attempt end),5.0,17.7,12.7
+armnetbench,cheap,R1,best rule,1265,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,1266,diffusion,real arm (attempt end),5.0,20.4,15.399999999999999
+armnetbench,cheap,R1,best rule,1269,diffusion,real arm (attempt end),5.0,20.95,15.95
+armnetbench,cheap,R1,best rule,1270,diffusion,real arm (attempt end),5.0,20.9,15.899999999999999
+armnetbench,cheap,R1,best rule,1272,diffusion,real arm (attempt end),5.0,21.05,16.05
+armnetbench,cheap,R1,best rule,1274,diffusion,real arm (attempt end),5.0,21.0,16.0
+armnetbench,cheap,R1,best rule,1275,diffusion,real arm (attempt end),5.0,21.7,16.7
+armnetbench,cheap,R1,best rule,1276,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,1278,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,1279,diffusion,real arm (attempt end),5.0,21.05,16.05
+armnetbench,cheap,R1,best rule,1600,diffusion,real arm (attempt end),5.0,21.25,16.25
+armnetbench,cheap,R1,best rule,1602,diffusion,real arm (attempt end),5.0,20.6,15.600000000000001
+armnetbench,cheap,R1,best rule,1606,diffusion,real arm (attempt end),5.0,21.0,16.0
+armnetbench,cheap,R1,best rule,1613,diffusion,real arm (attempt end),5.0,20.7,15.7
+armnetbench,cheap,R1,best rule,1614,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,1615,diffusion,real arm (attempt end),5.0,21.75,16.75
+armnetbench,cheap,R1,best rule,1616,diffusion,real arm (attempt end),5.0,19.4,14.399999999999999
+armnetbench,cheap,R1,best rule,1617,diffusion,real arm (attempt end),5.0,21.25,16.25
+armnetbench,cheap,R1,best rule,1621,diffusion,real arm (attempt end),5.0,21.05,16.05
+armnetbench,cheap,R1,best rule,1623,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,1624,diffusion,real arm (attempt end),5.0,21.2,16.2
+armnetbench,cheap,R1,best rule,1625,diffusion,real arm (attempt end),5.0,21.25,16.25
+armnetbench,cheap,R1,best rule,1627,diffusion,real arm (attempt end),5.0,21.85,16.85
+armnetbench,cheap,R1,best rule,1628,diffusion,real arm (attempt end),5.0,20.85,15.850000000000001
+armnetbench,cheap,R1,best rule,1890,diffusion,real arm (attempt end),5.0,46.25,41.25
+armnetbench,cheap,R1,best rule,1895,diffusion,real arm (attempt end),5.0,42.95,37.95
+armnetbench,cheap,R1,best rule,1898,diffusion,real arm (attempt end),5.0,44.25,39.25
+armnetbench,cheap,R1,best rule,1906,diffusion,real arm (attempt end),5.0,46.35,41.35
+armnetbench,cheap,R1,best rule,1908,diffusion,real arm (attempt end),5.0,46.5,41.5
+armnetbench,cheap,R1,best rule,1910,diffusion,real arm (attempt end),5.0,45.35,40.35
+armnetbench,cheap,R1,best rule,2209,diffusion,real arm (attempt end),5.0,34.2,29.200000000000003
+armnetbench,cheap,R1,best rule,2211,diffusion,real arm (attempt end),5.0,35.1,30.1
+armnetbench,cheap,R1,best rule,2212,diffusion,real arm (attempt end),5.0,30.35,25.35
+armnetbench,cheap,R1,best rule,2220,diffusion,real arm (attempt end),5.0,35.45,30.450000000000003
+armnetbench,cheap,R1,best rule,32,act,real arm (attempt end),5.0,23.35,18.35
+armnetbench,cheap,R1,best rule,34,act,real arm (attempt end),5.0,22.7,17.7
+armnetbench,cheap,R1,best rule,49,act,real arm (attempt end),5.0,22.4,17.4
+armnetbench,cheap,R1,best rule,51,act,real arm (attempt end),5.0,22.45,17.45
+armnetbench,cheap,R1,best rule,53,act,real arm (attempt end),5.0,23.15,18.15
+armnetbench,cheap,R1,best rule,59,act,real arm (attempt end),5.0,22.2,17.2
+armnetbench,cheap,R1,best rule,335,act,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,R1,best rule,336,act,real arm (attempt end),5.0,22.5,17.5
+armnetbench,cheap,R1,best rule,344,act,real arm (attempt end),5.0,23.45,18.45
+armnetbench,cheap,R1,best rule,346,act,real arm (attempt end),5.0,23.4,18.4
+armnetbench,cheap,R1,best rule,348,act,real arm (attempt end),5.0,6.75,1.75
+armnetbench,cheap,R1,best rule,349,act,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,R1,best rule,351,act,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,352,act,real arm (attempt end),5.0,23.55,18.55
+armnetbench,cheap,R1,best rule,357,act,real arm (attempt end),5.0,22.35,17.35
+armnetbench,cheap,R1,best rule,358,act,real arm (attempt end),5.0,21.75,16.75
+armnetbench,cheap,R1,best rule,360,act,real arm (attempt end),5.0,22.65,17.65
+armnetbench,cheap,R1,best rule,361,act,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,R1,best rule,362,act,real arm (attempt end),5.0,22.6,17.6
+armnetbench,cheap,R1,best rule,363,act,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,R1,best rule,364,act,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,R1,best rule,646,act,real arm (attempt end),5.0,23.2,18.2
+armnetbench,cheap,R1,best rule,653,act,real arm (attempt end),5.0,23.1,18.1
+armnetbench,cheap,R1,best rule,655,act,real arm (attempt end),5.0,23.05,18.05
+armnetbench,cheap,R1,best rule,657,act,real arm (attempt end),5.0,22.95,17.95
+armnetbench,cheap,R1,best rule,661,act,real arm (attempt end),5.0,17.95,12.95
+armnetbench,cheap,R1,best rule,662,act,real arm (attempt end),5.0,24.45,19.45
+armnetbench,cheap,R1,best rule,665,act,real arm (attempt end),5.0,22.65,17.65
+armnetbench,cheap,R1,best rule,666,act,real arm (attempt end),5.0,22.9,17.9
+armnetbench,cheap,R1,best rule,669,act,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,R1,best rule,670,act,real arm (attempt end),5.0,32.4,27.4
+armnetbench,cheap,R1,best rule,671,act,real arm (attempt end),5.0,33.8,28.799999999999997
+armnetbench,cheap,R1,best rule,672,act,real arm (attempt end),5.0,32.95,27.950000000000003
+armnetbench,cheap,R1,best rule,675,act,real arm (attempt end),5.0,32.65,27.65
+armnetbench,cheap,R1,best rule,677,act,real arm (attempt end),5.0,32.1,27.1
+armnetbench,cheap,R1,best rule,678,act,real arm (attempt end),5.0,33.25,28.25
+armnetbench,cheap,R1,best rule,680,act,real arm (attempt end),5.0,31.3,26.3
+armnetbench,cheap,R1,best rule,687,act,real arm (attempt end),5.0,32.6,27.6
+armnetbench,cheap,R1,best rule,688,act,real arm (attempt end),5.0,32.75,27.75
+armnetbench,cheap,R1,best rule,690,act,real arm (attempt end),5.0,33.25,28.25
+armnetbench,cheap,R1,best rule,691,act,real arm (attempt end),5.0,33.8,28.799999999999997
+armnetbench,cheap,R1,best rule,693,act,real arm (attempt end),5.0,31.45,26.45
+armnetbench,cheap,R1,best rule,695,act,real arm (attempt end),5.0,31.9,26.9
+armnetbench,cheap,R1,best rule,698,act,real arm (attempt end),5.0,32.45,27.450000000000003
+armnetbench,cheap,R1,best rule,1280,act,real arm (attempt end),5.0,24.35,19.35
+armnetbench,cheap,R1,best rule,1282,act,real arm (attempt end),5.0,24.75,19.75
+armnetbench,cheap,R1,best rule,1290,act,real arm (attempt end),5.0,20.35,15.350000000000001
+armnetbench,cheap,R1,best rule,1293,act,real arm (attempt end),5.0,24.8,19.8
+armnetbench,cheap,R1,best rule,1297,act,real arm (attempt end),5.0,24.65,19.65
+armnetbench,cheap,R1,best rule,1298,act,real arm (attempt end),5.0,18.05,13.05
+armnetbench,cheap,R1,best rule,1307,act,real arm (attempt end),5.0,24.8,19.8
+armnetbench,cheap,R1,best rule,1308,act,real arm (attempt end),5.0,24.8,19.8
+armnetbench,cheap,R1,best rule,1319,act,real arm (attempt end),5.0,24.65,19.65
+armnetbench,cheap,R1,best rule,1330,act,real arm (attempt end),5.0,24.55,19.55
+armnetbench,cheap,R1,best rule,1337,act,real arm (attempt end),5.0,24.5,19.5
+armnetbench,cheap,R1,best rule,1629,act,real arm (attempt end),5.0,44.55,39.55
+armnetbench,cheap,R1,best rule,1636,act,real arm (attempt end),5.0,44.6,39.6
+armnetbench,cheap,R1,best rule,1644,act,real arm (attempt end),5.0,44.6,39.6
+armnetbench,cheap,R1,best rule,1645,act,real arm (attempt end),5.0,44.45,39.45
+armnetbench,cheap,R1,best rule,1648,act,real arm (attempt end),5.0,44.9,39.9
+armnetbench,cheap,R1,best rule,1650,act,real arm (attempt end),5.0,44.35,39.35
+armnetbench,cheap,R1,best rule,1654,act,real arm (attempt end),5.0,44.35,39.35
+armnetbench,cheap,R1,best rule,1655,act,real arm (attempt end),5.0,44.7,39.7
+armnetbench,cheap,R1,best rule,1920,act,real arm (attempt end),5.0,47.8,42.8
+armnetbench,cheap,R1,best rule,1921,act,real arm (attempt end),5.0,47.6,42.6
+armnetbench,cheap,R1,best rule,1922,act,real arm (attempt end),5.0,47.65,42.65
+armnetbench,cheap,R1,best rule,1925,act,real arm (attempt end),5.0,46.35,41.35
+armnetbench,cheap,R1,best rule,1928,act,real arm (attempt end),5.0,45.55,40.55
+armnetbench,cheap,R1,best rule,1929,act,real arm (attempt end),5.0,45.95,40.95
+armnetbench,cheap,R1,best rule,1930,act,real arm (attempt end),5.0,46.35,41.35
+armnetbench,cheap,R1,best rule,1931,act,real arm (attempt end),5.0,44.4,39.4
+armnetbench,cheap,R1,best rule,1932,act,real arm (attempt end),5.0,46.3,41.3
+armnetbench,cheap,R1,best rule,1933,act,real arm (attempt end),5.0,45.6,40.6
+armnetbench,cheap,R1,best rule,1934,act,real arm (attempt end),5.0,48.95,43.95
+armnetbench,cheap,R1,best rule,1935,act,real arm (attempt end),5.0,48.9,43.9
+armnetbench,cheap,R1,best rule,1937,act,real arm (attempt end),5.0,48.25,43.25
+armnetbench,cheap,R1,best rule,1938,act,real arm (attempt end),5.0,48.5,43.5
+armnetbench,cheap,R1,best rule,1939,act,real arm (attempt end),5.0,48.85,43.85
+armnetbench,cheap,R1,best rule,1941,act,real arm (attempt end),5.0,46.35,41.35
+armnetbench,cheap,R1,best rule,1942,act,real arm (attempt end),5.0,46.45,41.45
+armnetbench,cheap,R1,best rule,1943,act,real arm (attempt end),5.0,47.55,42.55
+armnetbench,cheap,R1,best rule,1948,act,real arm (attempt end),5.0,46.85,41.85
+armnetbench,cheap,R1,best rule,1949,act,real arm (attempt end),5.0,49.25,44.25
+armnetbench,cheap,R1,best rule,1951,act,real arm (attempt end),5.0,49.35,44.35
+armnetbench,cheap,R1,best rule,1952,act,real arm (attempt end),5.0,49.4,44.4
+armnetbench,cheap,R1,best rule,1953,act,real arm (attempt end),5.0,49.4,44.4
+armnetbench,cheap,R1,best rule,1954,act,real arm (attempt end),5.0,49.45,44.45
+armnetbench,cheap,R1,best rule,1955,act,real arm (attempt end),5.0,49.8,44.8
+armnetbench,cheap,R1,best rule,1956,act,real arm (attempt end),5.0,49.65,44.65
+armnetbench,cheap,R1,best rule,1957,act,real arm (attempt end),5.0,49.65,44.65
+armnetbench,cheap,R1,best rule,1958,act,real arm (attempt end),5.0,49.7,44.7
+armnetbench,cheap,R1,best rule,1959,act,real arm (attempt end),5.0,49.65,44.65
+armnetbench,cheap,R1,best rule,1960,act,real arm (attempt end),5.0,49.6,44.6
+armnetbench,cheap,R1,best rule,1961,act,real arm (attempt end),5.0,49.55,44.55
+armnetbench,cheap,R1,best rule,1962,act,real arm (attempt end),5.0,49.5,44.5
+armnetbench,cheap,R1,best rule,1963,act,real arm (attempt end),5.0,49.65,44.65
+armnetbench,cheap,R1,best rule,1964,act,real arm (attempt end),5.0,49.35,44.35
+armnetbench,cheap,R1,best rule,1967,act,real arm (attempt end),5.0,49.7,44.7
+armnetbench,cheap,R1,best rule,1968,act,real arm (attempt end),5.0,23.75,18.75
+armnetbench,cheap,R1,best rule,1969,act,real arm (attempt end),5.0,43.5,38.5
+armnetbench,cheap,R1,best rule,1971,act,real arm (attempt end),5.0,49.85,44.85
+armnetbench,cheap,R1,best rule,1973,act,real arm (attempt end),5.0,19.05,14.05
+armnetbench,cheap,R1,best rule,1975,act,real arm (attempt end),5.0,49.1,44.1
+armnetbench,cheap,R1,best rule,1976,act,real arm (attempt end),5.0,49.4,44.4
+armnetbench,cheap,R1,best rule,2259,act,real arm (attempt end),5.0,24.75,19.75
+armnetbench,cheap,R1,best rule,2263,act,real arm (attempt end),5.0,24.9,19.9
+armnetbench,cheap,R1,best rule,2268,act,real arm (attempt end),5.0,24.95,19.95
+armnetbench,cheap,R1,best rule,63,smolvla,real arm (attempt end),5.0,28.15,23.15
+armnetbench,cheap,R1,best rule,65,smolvla,real arm (attempt end),5.0,28.45,23.45
+armnetbench,cheap,R1,best rule,68,smolvla,real arm (attempt end),5.0,28.75,23.75
+armnetbench,cheap,R1,best rule,71,smolvla,real arm (attempt end),5.0,27.9,22.9
+armnetbench,cheap,R1,best rule,82,smolvla,real arm (attempt end),5.0,27.45,22.45
+armnetbench,cheap,R1,best rule,89,smolvla,real arm (attempt end),5.0,27.1,22.1
+armnetbench,cheap,R1,best rule,93,smolvla,real arm (attempt end),5.0,27.85,22.85
+armnetbench,cheap,R1,best rule,95,smolvla,real arm (attempt end),5.0,28.05,23.05
+armnetbench,cheap,R1,best rule,96,smolvla,real arm (attempt end),5.0,28.2,23.2
+armnetbench,cheap,R1,best rule,97,smolvla,real arm (attempt end),5.0,28.45,23.45
+armnetbench,cheap,R1,best rule,98,smolvla,real arm (attempt end),5.0,28.75,23.75
+armnetbench,cheap,R1,best rule,100,smolvla,real arm (attempt end),5.0,28.5,23.5
+armnetbench,cheap,R1,best rule,101,smolvla,real arm (attempt end),5.0,28.3,23.3
+armnetbench,cheap,R1,best rule,365,smolvla,real arm (attempt end),5.0,22.45,17.45
+armnetbench,cheap,R1,best rule,366,smolvla,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,R1,best rule,367,smolvla,real arm (attempt end),5.0,23.7,18.7
+armnetbench,cheap,R1,best rule,368,smolvla,real arm (attempt end),5.0,22.15,17.15
+armnetbench,cheap,R1,best rule,369,smolvla,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,R1,best rule,371,smolvla,real arm (attempt end),5.0,23.0,18.0
+armnetbench,cheap,R1,best rule,372,smolvla,real arm (attempt end),5.0,23.1,18.1
+armnetbench,cheap,R1,best rule,374,smolvla,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,R1,best rule,375,smolvla,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,R1,best rule,376,smolvla,real arm (attempt end),5.0,22.9,17.9
+armnetbench,cheap,R1,best rule,377,smolvla,real arm (attempt end),5.0,21.2,16.2
+armnetbench,cheap,R1,best rule,378,smolvla,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,R1,best rule,379,smolvla,real arm (attempt end),5.0,22.3,17.3
+armnetbench,cheap,R1,best rule,380,smolvla,real arm (attempt end),5.0,22.5,17.5
+armnetbench,cheap,R1,best rule,381,smolvla,real arm (attempt end),5.0,23.15,18.15
+armnetbench,cheap,R1,best rule,382,smolvla,real arm (attempt end),5.0,23.25,18.25
+armnetbench,cheap,R1,best rule,383,smolvla,real arm (attempt end),5.0,22.0,17.0
+armnetbench,cheap,R1,best rule,384,smolvla,real arm (attempt end),5.0,22.75,17.75
+armnetbench,cheap,R1,best rule,385,smolvla,real arm (attempt end),5.0,22.0,17.0
+armnetbench,cheap,R1,best rule,386,smolvla,real arm (attempt end),5.0,21.3,16.3
+armnetbench,cheap,R1,best rule,387,smolvla,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,R1,best rule,388,smolvla,real arm (attempt end),5.0,23.3,18.3
+armnetbench,cheap,R1,best rule,389,smolvla,real arm (attempt end),5.0,22.05,17.05
+armnetbench,cheap,R1,best rule,390,smolvla,real arm (attempt end),5.0,22.4,17.4
+armnetbench,cheap,R1,best rule,392,smolvla,real arm (attempt end),5.0,22.95,17.95
+armnetbench,cheap,R1,best rule,393,smolvla,real arm (attempt end),5.0,22.3,17.3
+armnetbench,cheap,R1,best rule,394,smolvla,real arm (attempt end),5.0,22.9,17.9
+armnetbench,cheap,R1,best rule,396,smolvla,real arm (attempt end),5.0,22.85,17.85
+armnetbench,cheap,R1,best rule,397,smolvla,real arm (attempt end),5.0,22.3,17.3
+armnetbench,cheap,R1,best rule,399,smolvla,real arm (attempt end),5.0,22.35,17.35
+armnetbench,cheap,R1,best rule,400,smolvla,real arm (attempt end),5.0,22.95,17.95
+armnetbench,cheap,R1,best rule,401,smolvla,real arm (attempt end),5.0,22.05,17.05
+armnetbench,cheap,R1,best rule,402,smolvla,real arm (attempt end),5.0,14.45,9.45
+armnetbench,cheap,R1,best rule,403,smolvla,real arm (attempt end),5.0,22.75,17.75
+armnetbench,cheap,R1,best rule,404,smolvla,real arm (attempt end),5.0,22.35,17.35
+armnetbench,cheap,R1,best rule,406,smolvla,real arm (attempt end),5.0,23.85,18.85
+armnetbench,cheap,R1,best rule,407,smolvla,real arm (attempt end),5.0,21.75,16.75
+armnetbench,cheap,R1,best rule,408,smolvla,real arm (attempt end),5.0,22.15,17.15
+armnetbench,cheap,R1,best rule,702,smolvla,real arm (attempt end),5.0,23.4,18.4
+armnetbench,cheap,R1,best rule,703,smolvla,real arm (attempt end),5.0,22.1,17.1
+armnetbench,cheap,R1,best rule,705,smolvla,real arm (attempt end),5.0,22.2,17.2
+armnetbench,cheap,R1,best rule,706,smolvla,real arm (attempt end),5.0,22.75,17.75
+armnetbench,cheap,R1,best rule,709,smolvla,real arm (attempt end),5.0,22.1,17.1
+armnetbench,cheap,R1,best rule,710,smolvla,real arm (attempt end),5.0,21.75,16.75
+armnetbench,cheap,R1,best rule,711,smolvla,real arm (attempt end),5.0,22.95,17.95
+armnetbench,cheap,R1,best rule,712,smolvla,real arm (attempt end),5.0,23.15,18.15
+armnetbench,cheap,R1,best rule,713,smolvla,real arm (attempt end),5.0,22.55,17.55
+armnetbench,cheap,R1,best rule,714,smolvla,real arm (attempt end),5.0,23.0,18.0
+armnetbench,cheap,R1,best rule,715,smolvla,real arm (attempt end),5.0,22.5,17.5
+armnetbench,cheap,R1,best rule,716,smolvla,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,R1,best rule,717,smolvla,real arm (attempt end),5.0,22.2,17.2
+armnetbench,cheap,R1,best rule,718,smolvla,real arm (attempt end),5.0,22.7,17.7
+armnetbench,cheap,R1,best rule,719,smolvla,real arm (attempt end),5.0,22.0,17.0
+armnetbench,cheap,R1,best rule,720,smolvla,real arm (attempt end),5.0,22.1,17.1
+armnetbench,cheap,R1,best rule,722,smolvla,real arm (attempt end),5.0,22.75,17.75
+armnetbench,cheap,R1,best rule,723,smolvla,real arm (attempt end),5.0,23.0,18.0
+armnetbench,cheap,R1,best rule,724,smolvla,real arm (attempt end),5.0,22.7,17.7
+armnetbench,cheap,R1,best rule,725,smolvla,real arm (attempt end),5.0,21.65,16.65
+armnetbench,cheap,R1,best rule,726,smolvla,real arm (attempt end),5.0,22.05,17.05
+armnetbench,cheap,R1,best rule,727,smolvla,real arm (attempt end),5.0,22.15,17.15
+armnetbench,cheap,R1,best rule,728,smolvla,real arm (attempt end),5.0,22.1,17.1
+armnetbench,cheap,R1,best rule,729,smolvla,real arm (attempt end),5.0,22.8,17.8
+armnetbench,cheap,R1,best rule,735,smolvla,real arm (attempt end),5.0,31.95,26.95
+armnetbench,cheap,R1,best rule,738,smolvla,real arm (attempt end),5.0,31.15,26.15
+armnetbench,cheap,R1,best rule,739,smolvla,real arm (attempt end),5.0,31.25,26.25
+armnetbench,cheap,R1,best rule,740,smolvla,real arm (attempt end),5.0,31.2,26.2
+armnetbench,cheap,R1,best rule,743,smolvla,real arm (attempt end),5.0,31.65,26.65
+armnetbench,cheap,R1,best rule,746,smolvla,real arm (attempt end),5.0,30.95,25.95
+armnetbench,cheap,R1,best rule,747,smolvla,real arm (attempt end),5.0,32.3,27.299999999999997
+armnetbench,cheap,R1,best rule,748,smolvla,real arm (attempt end),5.0,32.0,27.0
+armnetbench,cheap,R1,best rule,749,smolvla,real arm (attempt end),5.0,31.7,26.7
+armnetbench,cheap,R1,best rule,750,smolvla,real arm (attempt end),5.0,32.25,27.25
+armnetbench,cheap,R1,best rule,751,smolvla,real arm (attempt end),5.0,31.65,26.65
+armnetbench,cheap,R1,best rule,753,smolvla,real arm (attempt end),5.0,30.75,25.75
+armnetbench,cheap,R1,best rule,754,smolvla,real arm (attempt end),5.0,32.65,27.65
+armnetbench,cheap,R1,best rule,756,smolvla,real arm (attempt end),5.0,32.15,27.15
+armnetbench,cheap,R1,best rule,757,smolvla,real arm (attempt end),5.0,21.75,16.75
+armnetbench,cheap,R1,best rule,758,smolvla,real arm (attempt end),5.0,31.25,26.25
+armnetbench,cheap,R1,best rule,759,smolvla,real arm (attempt end),5.0,31.5,26.5
+armnetbench,cheap,R1,best rule,1020,smolvla,real arm (attempt end),5.0,36.75,31.75
+armnetbench,cheap,R1,best rule,1022,smolvla,real arm (attempt end),5.0,35.1,30.1
+armnetbench,cheap,R1,best rule,1023,smolvla,real arm (attempt end),5.0,34.65,29.65
+armnetbench,cheap,R1,best rule,1024,smolvla,real arm (attempt end),5.0,36.3,31.299999999999997
+armnetbench,cheap,R1,best rule,1047,smolvla,real arm (attempt end),5.0,36.65,31.65
+armnetbench,cheap,R1,best rule,1340,smolvla,real arm (attempt end),5.0,23.7,18.7
+armnetbench,cheap,R1,best rule,1341,smolvla,real arm (attempt end),5.0,24.15,19.15
+armnetbench,cheap,R1,best rule,1343,smolvla,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,1344,smolvla,real arm (attempt end),5.0,23.8,18.8
+armnetbench,cheap,R1,best rule,1345,smolvla,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,1347,smolvla,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,R1,best rule,1348,smolvla,real arm (attempt end),5.0,23.0,18.0
+armnetbench,cheap,R1,best rule,1349,smolvla,real arm (attempt end),5.0,24.4,19.4
+armnetbench,cheap,R1,best rule,1350,smolvla,real arm (attempt end),5.0,24.1,19.1
+armnetbench,cheap,R1,best rule,1351,smolvla,real arm (attempt end),5.0,24.1,19.1
+armnetbench,cheap,R1,best rule,1352,smolvla,real arm (attempt end),5.0,23.85,18.85
+armnetbench,cheap,R1,best rule,1353,smolvla,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,1354,smolvla,real arm (attempt end),5.0,24.15,19.15
+armnetbench,cheap,R1,best rule,1357,smolvla,real arm (attempt end),5.0,24.15,19.15
+armnetbench,cheap,R1,best rule,1358,smolvla,real arm (attempt end),5.0,24.15,19.15
+armnetbench,cheap,R1,best rule,1359,smolvla,real arm (attempt end),5.0,18.8,13.8
+armnetbench,cheap,R1,best rule,1360,smolvla,real arm (attempt end),5.0,24.0,19.0
+armnetbench,cheap,R1,best rule,1361,smolvla,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,1362,smolvla,real arm (attempt end),5.0,24.0,19.0
+armnetbench,cheap,R1,best rule,1363,smolvla,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,1364,smolvla,real arm (attempt end),5.0,24.0,19.0
+armnetbench,cheap,R1,best rule,1365,smolvla,real arm (attempt end),5.0,23.9,18.9
+armnetbench,cheap,R1,best rule,1366,smolvla,real arm (attempt end),5.0,21.9,16.9
+armnetbench,cheap,R1,best rule,1367,smolvla,real arm (attempt end),5.0,24.1,19.1
+armnetbench,cheap,R1,best rule,1369,smolvla,real arm (attempt end),5.0,24.25,19.25
+armnetbench,cheap,R1,best rule,1374,smolvla,real arm (attempt end),5.0,24.1,19.1
+armnetbench,cheap,R1,best rule,1375,smolvla,real arm (attempt end),5.0,15.05,10.05
+armnetbench,cheap,R1,best rule,1376,smolvla,real arm (attempt end),5.0,18.35,13.350000000000001
+armnetbench,cheap,R1,best rule,1378,smolvla,real arm (attempt end),5.0,11.95,6.949999999999999
+armnetbench,cheap,R1,best rule,1379,smolvla,real arm (attempt end),5.0,23.75,18.75
+armnetbench,cheap,R1,best rule,1380,smolvla,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,1381,smolvla,real arm (attempt end),5.0,23.85,18.85
+armnetbench,cheap,R1,best rule,1382,smolvla,real arm (attempt end),5.0,17.0,12.0
+armnetbench,cheap,R1,best rule,1383,smolvla,real arm (attempt end),5.0,24.15,19.15
+armnetbench,cheap,R1,best rule,1384,smolvla,real arm (attempt end),5.0,23.9,18.9
+armnetbench,cheap,R1,best rule,1385,smolvla,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,1386,smolvla,real arm (attempt end),5.0,24.1,19.1
+armnetbench,cheap,R1,best rule,1390,smolvla,real arm (attempt end),5.0,24.05,19.05
+armnetbench,cheap,R1,best rule,1391,smolvla,real arm (attempt end),5.0,24.2,19.2
+armnetbench,cheap,R1,best rule,1393,smolvla,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,R1,best rule,1394,smolvla,real arm (attempt end),5.0,24.15,19.15
+armnetbench,cheap,R1,best rule,1395,smolvla,real arm (attempt end),5.0,24.2,19.2
+armnetbench,cheap,R1,best rule,1396,smolvla,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,R1,best rule,1397,smolvla,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,R1,best rule,1398,smolvla,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,R1,best rule,1399,smolvla,real arm (attempt end),5.0,22.85,17.85
+armnetbench,cheap,R1,best rule,1683,smolvla,real arm (attempt end),5.0,24.2,19.2
+armnetbench,cheap,R1,best rule,1685,smolvla,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,R1,best rule,1687,smolvla,real arm (attempt end),5.0,23.75,18.75
+armnetbench,cheap,R1,best rule,1688,smolvla,real arm (attempt end),5.0,24.25,19.25
+armnetbench,cheap,R1,best rule,2003,smolvla,real arm (attempt end),5.0,43.3,38.3
+armnetbench,cheap,R1,best rule,2004,smolvla,real arm (attempt end),5.0,43.45,38.45
+armnetbench,cheap,R1,best rule,2006,smolvla,real arm (attempt end),5.0,43.75,38.75
+armnetbench,cheap,R1,best rule,200,pi0,real arm (attempt end),5.0,26.8,21.8
+armnetbench,cheap,R1,best rule,201,pi0,real arm (attempt end),5.0,27.85,22.85
+armnetbench,cheap,R1,best rule,212,pi0,real arm (attempt end),5.0,28.55,23.55
+armnetbench,cheap,R1,best rule,213,pi0,real arm (attempt end),5.0,28.8,23.8
+armnetbench,cheap,R1,best rule,215,pi0,real arm (attempt end),5.0,28.8,23.8
+armnetbench,cheap,R1,best rule,216,pi0,real arm (attempt end),5.0,29.1,24.1
+armnetbench,cheap,R1,best rule,501,pi0,real arm (attempt end),5.0,26.9,21.9
+armnetbench,cheap,R1,best rule,505,pi0,real arm (attempt end),5.0,28.25,23.25
+armnetbench,cheap,R1,best rule,506,pi0,real arm (attempt end),5.0,27.25,22.25
+armnetbench,cheap,R1,best rule,510,pi0,real arm (attempt end),5.0,27.3,22.3
+armnetbench,cheap,R1,best rule,518,pi0,real arm (attempt end),5.0,27.7,22.7
+armnetbench,cheap,R1,best rule,520,pi0,real arm (attempt end),5.0,27.8,22.8
+armnetbench,cheap,R1,best rule,523,pi0,real arm (attempt end),5.0,27.75,22.75
+armnetbench,cheap,R1,best rule,528,pi0,real arm (attempt end),5.0,28.1,23.1
+armnetbench,cheap,R1,best rule,860,pi0,real arm (attempt end),5.0,32.45,27.450000000000003
+armnetbench,cheap,R1,best rule,862,pi0,real arm (attempt end),5.0,17.55,12.55
+armnetbench,cheap,R1,best rule,864,pi0,real arm (attempt end),5.0,14.4,9.4
+armnetbench,cheap,R1,best rule,1140,pi0,real arm (attempt end),5.0,33.2,28.200000000000003
+armnetbench,cheap,R1,best rule,1144,pi0,real arm (attempt end),5.0,32.2,27.200000000000003
+armnetbench,cheap,R1,best rule,1150,pi0,real arm (attempt end),5.0,31.45,26.45
+armnetbench,cheap,R1,best rule,1165,pi0,real arm (attempt end),5.0,32.05,27.049999999999997
+armnetbench,cheap,R1,best rule,1490,pi0,real arm (attempt end),5.0,24.3,19.3
+armnetbench,cheap,R1,best rule,1492,pi0,real arm (attempt end),5.0,19.85,14.850000000000001
+armnetbench,cheap,R1,best rule,1499,pi0,real arm (attempt end),5.0,24.1,19.1
+armnetbench,cheap,R1,best rule,1503,pi0,real arm (attempt end),5.0,23.95,18.95
+armnetbench,cheap,R1,best rule,1510,pi0,real arm (attempt end),5.0,14.15,9.15
+armnetbench,cheap,R1,best rule,1511,pi0,real arm (attempt end),5.0,20.6,15.600000000000001
+armnetbench,cheap,R1,best rule,1515,pi0,real arm (attempt end),5.0,23.75,18.75
+armnetbench,cheap,R1,best rule,2100,pi0,real arm (attempt end),5.0,52.2,47.2
+armnetbench,cheap,R1,best rule,2103,pi0,real arm (attempt end),5.0,57.25,52.25
+armnetbench,cheap,R1,best rule,2107,pi0,real arm (attempt end),5.0,57.8,52.8
+armnetbench,cheap,R1,best rule,2125,pi0,real arm (attempt end),5.0,58.3,53.3
+armnetbench,cheap,R1,best rule,2127,pi0,real arm (attempt end),5.0,58.3,53.3
+armnetbench,cheap,R1,best rule,251,pi0.5,real arm (attempt end),5.0,26.6,21.6
+armnetbench,cheap,R1,best rule,532,pi0.5,real arm (attempt end),5.0,28.2,23.2
+armnetbench,cheap,R1,best rule,533,pi0.5,real arm (attempt end),5.0,28.05,23.05
+armnetbench,cheap,R1,best rule,538,pi0.5,real arm (attempt end),5.0,28.4,23.4
+armnetbench,cheap,R1,best rule,547,pi0.5,real arm (attempt end),5.0,27.85,22.85
+armnetbench,cheap,R1,best rule,551,pi0.5,real arm (attempt end),5.0,28.45,23.45
+armnetbench,cheap,R1,best rule,552,pi0.5,real arm (attempt end),5.0,27.1,22.1
+armnetbench,cheap,R1,best rule,553,pi0.5,real arm (attempt end),5.0,27.65,22.65
+armnetbench,cheap,R1,best rule,554,pi0.5,real arm (attempt end),5.0,28.0,23.0
+armnetbench,cheap,R1,best rule,555,pi0.5,real arm (attempt end),5.0,28.1,23.1
+armnetbench,cheap,R1,best rule,556,pi0.5,real arm (attempt end),5.0,27.85,22.85
+armnetbench,cheap,R1,best rule,558,pi0.5,real arm (attempt end),5.0,28.8,23.8
+armnetbench,cheap,R1,best rule,559,pi0.5,real arm (attempt end),5.0,27.9,22.9
+armnetbench,cheap,R1,best rule,882,pi0.5,real arm (attempt end),5.0,32.1,27.1
+armnetbench,cheap,R1,best rule,889,pi0.5,real arm (attempt end),5.0,32.65,27.65
+armnetbench,cheap,R1,best rule,894,pi0.5,real arm (attempt end),5.0,11.8,6.800000000000001
+armnetbench,cheap,R1,best rule,898,pi0.5,real arm (attempt end),5.0,27.65,22.65
+armnetbench,cheap,R1,best rule,901,pi0.5,real arm (attempt end),5.0,32.55,27.549999999999997
+armnetbench,cheap,R1,best rule,1179,pi0.5,real arm (attempt end),5.0,32.25,27.25
+armnetbench,cheap,R1,best rule,1190,pi0.5,real arm (attempt end),5.0,32.1,27.1
+armnetbench,cheap,R1,best rule,1196,pi0.5,real arm (attempt end),5.0,31.3,26.3
+armnetbench,cheap,R1,best rule,1197,pi0.5,real arm (attempt end),5.0,31.9,26.9
+armnetbench,cheap,R1,best rule,1199,pi0.5,real arm (attempt end),5.0,32.6,27.6
+armnetbench,cheap,R1,best rule,2138,pi0.5,real arm (attempt end),5.0,52.5,47.5
+armnetbench,cheap,R1,best rule,2140,pi0.5,real arm (attempt end),5.0,52.85,47.85
+armnetbench,cheap,R1,best rule,2145,pi0.5,real arm (attempt end),5.0,53.0,48.0
+armnetbench,cheap,R1,best rule,2150,pi0.5,real arm (attempt end),5.0,52.6,47.6
+armnetbench,cheap,R1,best rule,2154,pi0.5,real arm (attempt end),5.0,52.95,47.95
+armnetbench,cheap,R1,best rule,2157,pi0.5,real arm (attempt end),5.0,7.55,2.55
+armnetbench,cheap,R1,best rule,2424,pi0.5,real arm (attempt end),5.0,24.05,19.05

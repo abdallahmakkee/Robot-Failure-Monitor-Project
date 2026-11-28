@@ -152,6 +152,22 @@ change it after that experiment has produced numbers. Cost weights and the deplo
       policy, so recommend retraining per policy.
     - The two gains are similar: the monitor transfers.
 
+Note, Nov 28 (Christia), written before E4 runs: how E4 is run, since the entry leaves these choices open.
+- **Data.** Development data only: Can checkpoints 7, 9, 10, 12 (cheap and full sensors) and the 5 development real-arm
+  policies; all have at least 15 successes and 15 failures. The lockbox is not read.
+- **Within-policy model.** Gradient-boosted trees (task 07's LightGBM with the settings task 07 chose,
+  `reports/task07/run_info_*.json`), refit inside one checkpoint or policy: 5-fold stratified by outcome, 3 seeds, out-of-fold
+  scores. Nothing is tuned again inside the policy.
+- **Rule.** The best rule at each time (validation detection, shared definitions), using its saved scores from
+  `reports/predictions/`. A rule fits no weights, so its score is the same within and across policies.
+- **Unseen-policy gain.** From the saved leave-one-policy-out files (M3_gbt and the same best rule), ROC-AUC computed inside
+  each held-out policy, so both gains are measured on the same attempts and in the same way.
+- **Test.** For each policy, gain = AUC(GBT) - AUC(best rule); difference = within-policy gain - unseen-policy gain,
+  averaged over policies, with a bootstrap over attempts inside each policy (1,000 resamples). "Much larger" = difference
+  at least 0.05 with its 95% interval above 0; otherwise "similar". Headline: Can at 2.25 s (cheap and full), real arm
+  at 5 s; every time is plotted.
+- Script: `scripts/e4_within_policy.py`, output `reports/e4/`.
+
 ### E5. Random split, shown once on purpose (shortcut demonstration)
 - **Question:** How much does a random split overstate performance compared with leave-one-policy-out?
 - **Plot:** ROC-AUC under random split against leave-one-policy-out, side by side, for Lift and Can.
@@ -328,6 +344,26 @@ Note, Nov 27 (Christia), written before E13 runs: how E13 is run, since the entr
     - On the real arm the failure moment is not recorded (failures run until the operator stops them). There, lead
       time is measured on Can only, and the real arm uses time saved = attempt length − alarm time, labelled as an
       upper bound.
+
+Note, Nov 28 (Christia), written before E16 runs: how E16 is run, since the entry leaves these choices open.
+- **Data.** Development data only, unseen-policy folds (the saved prediction files). The lockbox is not read.
+- **Monitors and alarm time.** The selection memo's choices at the headline check, which is the only check the frozen
+  monitors make: Can 2.25 s, cheap sensors R11 (deployed) against M5_sequence (best ML), full sensors M2_rf (deployed)
+  against R5 (best rule); real arm 5 s, M3_gbt_grip against R1. Alarm = score above the 5% (Can) or 10% (real arm)
+  threshold from the validation folds. Alarm time = the check time.
+- **Failure moment on Can.** "Lifted then dropped": the first step after the can's highest point at which it is back
+  within 2 cm of its resting height or 8 cm below its highest point (task 01's own rule, `scripts/clean_eda.py`).
+  "Never lifted" and "lifted, not placed": nothing irreversible happens before the attempt ends, so the failure moment
+  is the end of the attempt (step 150, 7.5 s); this is reported separately and labelled an upper bound, as on the real
+  arm. Lead time = failure moment − alarm time.
+- **Abort time.** The median measured stop time (hold, then return home) from task 05's loop (Rasha's
+  `sim/stop_and_retry.py`, run by Abdallah). Until it exists, results are shown for 0.5, 1, 2, 3 and 4 s and marked
+  provisional; if task 05 is a no-go, 2 s is used (the offline estimate's default), and the report says so.
+- **Outcome.** Saved share = share of caught failures with lead time at least the abort time, with a bootstrap 95%
+  interval; also saved share x detection = share of all failures caught early enough (the number the deployment bar
+  E18 needs). Headline: dropped failures on Can (the only type with a real failure moment). Under 50% saved: the headline
+  limitation, as the entry says.
+- Script: `scripts/e16_lead_time.py`, output `reports/e16/`.
 
 ### E17. Cost score and its sensitivity
 - **Question:** What share of the no-monitor cost does each approach remove, at 10 : 1 : 0.2 and 5%, 10% and

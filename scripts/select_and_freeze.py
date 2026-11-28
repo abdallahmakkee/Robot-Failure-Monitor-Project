@@ -31,6 +31,8 @@ SELECTION RULES (pre-registered)
         (gripper models after every plain model: those features were designed after looking at development
         results). The memo also reports the development false-alarm rate of the chosen model and the best rule,
         and flags it when its 95% interval lies above the target.
+    Dated note (Nov 28): Rasha's M5 prediction files are named M5_sequence (PR #16), so "M5_seq" in the ladders above
+        means that model; the code uses the file name, otherwise M5 would be left out of the memo without a warning.
 
 Usage (project folder, virtual environment active):
     python scripts/select_and_freeze.py                 writes reports/selection_memo.md (no files frozen)
@@ -60,10 +62,10 @@ MEMO = ROOT / "reports" / "selection_memo.md"
 FROZEN = ROOT / "configs" / "frozen_model.json"
 MODELS = ROOT / "models"
 GRIP_DIR = ROOT / "reports" / "task07" / "grip"        # E21/E24 gripper-feature models (real arm only)
-LADDER = ["M1_logreg", "M2_rf", "M3_gbt", "M4_oneclass", "M5_seq"]
+LADDER = ["M1_logreg", "M2_rf", "M3_gbt", "M4_oneclass", "M5_sequence"]   # M5_seq in the rules = Rasha's M5_sequence files
 GRIP_LADDER = ["M1_logreg_grip", "M2_rf_grip", "M3_gbt_grip"]
 LADDERS = {"robomimic": LADDER, "armnetbench": LADDER + GRIP_LADDER}    # dated note R1/R3 (E24)
-OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_seq": "Rasha",
+OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_sequence": "Rasha",
          "M1_logreg_grip": "Christia", "M2_rf_grip": "Christia", "M3_gbt_grip": "Abdallah"}
 MARGIN = 0.05
 # Choices the rules leave to the team (R6 says the sensor choice is made at signing when E12 and E17 disagree).
@@ -76,6 +78,9 @@ TEAM_CHOICES = [
     "Features (Nov 27, E5/E6): unchanged. E6's finding that position-only features beat all features on Can with "
     "full sensors came from development data after the fact; it is reported in the README limitations.",
     "Real arm: M3_gbt_grip, with its higher false-alarm rate stated in words above (Abdallah's review of PR #13).",
+    "Cheap sensors, chosen ML model not frozen (Nov 28, proposed by Christia, agreed by Abdallah): R5 says deploy "
+    "R11, so the chosen ML model (M5_sequence since Rasha's PR #16) is reported but not frozen; R11's one setting "
+    "and threshold, chosen on all development data, are frozen instead.",
 ]
 
 
@@ -231,8 +236,23 @@ def freeze_model(dataset: str, tier: str, model_name: str, trials: int) -> dict:
     joblib.dump({"model": final, "calibration_method": method, "calibrator": cal, "thresholds": thr,
                  "operating_point": T.primary_key(dataset), "dataset": dataset, "tier": tier, "prefix_steps": steps,
                  "model_name": model_name, "params": params, "balance": bal}, path)
-    return {"file": str(path.relative_to(ROOT)), "sha256": sha(path), "params": params, "balance": bal,
+    return {"file": path.relative_to(ROOT).as_posix(), "sha256": sha(path), "params": params, "balance": bal,
             "calibration": method, "thresholds": thr, "n_training_attempts": int(use.sum())}
+
+
+def freeze_rule(r: dict) -> dict:
+    """R5 says deploy the best rule: record it, and the rule's frozen setting and threshold when its owner's code is
+    there (Rasha's serving/loop_monitors.py, function freeze_rule(dataset, tier, rule) -> dict). The chosen ML model
+    is named but not frozen (team decision, Nov 28)."""
+    base = {"deployed": r["best_rule"], "deployed_because": "R5: the chosen ML model does not beat the best rule",
+            "chosen_ml": r["chosen"], "chosen_ml_frozen": False, "owner": "Rasha"}
+    try:
+        sys.path.insert(0, str(ROOT))
+        from serving.loop_monitors import freeze_rule as rasha_freeze_rule  # noqa: WPS433
+    except (ImportError, AttributeError):
+        return {**base, "todo": f"TODO Rasha: record {r['best_rule']}'s setting and 5% threshold chosen on all "
+                                "development data (serving/loop_monitors.py freeze_rule), then rerun --freeze --force"}
+    return {**base, **rasha_freeze_rule(r["dataset"], r["tier"], r["best_rule"])}
 
 
 # ======================================================================= memo
@@ -302,6 +322,10 @@ def write_memo(results: list[dict], t03: dict, frozen: dict | None, stubs: list[
                 op = T.primary_key(k.split("/")[0])
                 lines.append(f"- {k}: `{v['file']}` (sha256 `{v['sha256']}`), trained on {v['n_training_attempts']} "
                              f"development attempts, calibration {v['calibration']}, alarm threshold {v['thresholds'][op]:.4f} ({op})")
+            elif "deployed" in v:
+                extra = v.get("todo") or ", ".join(f"{a}: {v[a]}" for a in ("setting", "threshold", "frozen_by") if a in v)
+                lines.append(f"- {k}: deploy rule **{v['deployed']}** ({v['deployed_because']}); chosen ML "
+                             f"{v['chosen_ml']} reported, not frozen (team decision, Nov 28). {extra}")
             else:
                 lines.append(f"- {k}: {v['todo']}")
     lines += ["", "## Signatures\n", "After signing, nothing changes before the lockbox is opened on Dec 1.\n",
@@ -328,17 +352,27 @@ def main() -> None:
             sys.exit(f"Refusing to freeze: stand-in runs found ({', '.join(stubs)}).")
         if FROZEN.exists() and not a.force:
             sys.exit("Already frozen (configs/frozen_model.json). Use --force only before the memo is signed.")
+        # Read the commit before anything is written: the freeze rewrites configs/frozen_model.json and the model
+        # files itself, and those writes must not be reported as uncommitted changes (bug seen Nov 28).
+        commit_at_freeze = git_commit()
         frozen = {}
         for r in results:
             if "error" in r:
                 continue
             k = f"{r['dataset']}/{r['tier']}"
-            if r["chosen"] in ("M1_logreg", "M2_rf"):
+            if r.get("best_rule") and not r.get("ml_beats_rule"):
+                # Team decision, Nov 28: when R5 says deploy the rule, the chosen ML model is reported but not frozen
+                # (nothing deploys it); the rule's one setting and threshold, chosen on all development data, are.
+                frozen[k] = freeze_rule(r)
+            elif r["chosen"] in ("M1_logreg", "M2_rf"):
                 frozen[k] = freeze_model(r["dataset"], r["tier"], r["chosen"], a.trials)
+            elif r["chosen"] == "M3_gbt_grip" and (ROOT / "scripts" / "freeze_gbt_grip.py").exists():
+                import freeze_gbt_grip                 # Abdallah's freeze (PR #14): same recipe and bundle format
+                frozen[k] = freeze_gbt_grip.freeze(a.trials)
             else:
                 frozen[k] = {"model_name": r["chosen"], "owner": OWNER.get(r["chosen"]),
                              "todo": f"TODO {OWNER.get(r['chosen'])}: add the frozen {r['chosen']} file under models/ and rerun --freeze --force"}
-        FROZEN.write_text(json.dumps({"frozen_on": time.strftime("%Y-%m-%d %H:%M"), "git_commit": git_commit(),
+        FROZEN.write_text(json.dumps({"frozen_on": time.strftime("%Y-%m-%d %H:%M"), "git_commit": commit_at_freeze,
                                       "models": frozen}, indent=2, default=str), encoding="utf-8")
     write_memo(results, task03_choice(), frozen, stubs)
     print(f"Memo: {MEMO}" + (f"\nFrozen: {FROZEN}" if frozen else ""))

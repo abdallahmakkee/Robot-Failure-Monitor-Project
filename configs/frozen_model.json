@@ -1,31 +1,57 @@
 {
-  "frozen_on": "2026-11-27 17:41",
-  "git_commit": "465bfa6ddb15e3dccb10c057758a0c77b079850b",
+  "frozen_on": "2026-11-28 19:49",
+  "git_commit": "f91581177a4669a4af4d3c0d376039db657370e2",
   "models": {
     "armnetbench/cheap": {
       "model_name": "M3_gbt_grip",
       "owner": "Abdallah",
-      "todo": "TODO Abdallah: add the frozen M3_gbt_grip file under models/ and rerun --freeze --force"
-    },
-    "robomimic/cheap": {
-      "file": "models\\final_robomimic_cheap.joblib",
-      "sha256": "91a89de29275fbb48f5dd6e33484a82477a07f0d91c0a9f219954425cd00c32d",
+      "file": "models/final_armnetbench_cheap.joblib",
+      "sha256": "3d58584b88d18abaa5cd82c80af1ae030b9ea62c030e445c09bed2819a6785e6",
       "params": {
-        "C": 0.05728329196865068
+        "n_estimators": 100,
+        "learning_rate": 0.010204727870443565,
+        "num_leaves": 35,
+        "min_child_samples": 7,
+        "subsample": 0.7678996059146955,
+        "colsample_bytree": 0.3182523149614051,
+        "reg_lambda": 1.055745722495547
       },
-      "balance": "weights",
+      "balance": "undersample",
       "calibration": "platt",
       "thresholds": {
-        "fa05": 0.8875583512530401,
-        "fa10": 0.7522656964648824,
-        "fa20": 0.512362926785998,
-        "bar": 0.9426072003578139
+        "fa05": 0.6475662446191413,
+        "fa10": 0.5979844507794457,
+        "fa20": 0.5413349785285582,
+        "bar": 0.7008681342248332
       },
-      "n_training_attempts": 960
+      "n_training_attempts": 1345,
+      "n_training_failures": 985,
+      "prefix_steps": 100,
+      "frozen_by": "scripts/freeze_gbt_grip.py",
+      "frozen_on": "2026-11-28 19:47"
+    },
+    "robomimic/cheap": {
+      "deployed": "R11",
+      "deployed_because": "R5: the chosen ML model does not beat the best rule",
+      "chosen_ml": "M5_sequence",
+      "chosen_ml_frozen": false,
+      "owner": "Rasha",
+      "setting": {
+        "part": "arm",
+        "order": 1,
+        "last": 20
+      },
+      "direction": "as defined",
+      "threshold": 0.4082353886255684,
+      "check_step": 45,
+      "false_alarm_target": 0.05,
+      "validation_detection": 0.3251,
+      "chosen_on": "all development data: setting by leave-one-checkpoint-out detection (task 03 criterion), threshold at 5% false alarms on the left-out scores of the successes, rule then fitted on all development data",
+      "frozen_by": "Rasha (serving/loop_monitors.py freeze_rule)"
     },
     "robomimic/full": {
-      "file": "models\\final_robomimic_full.joblib",
-      "sha256": "df8c729d1fa7d9dbb9628d64cd9462d3a68fee766f7e5fba3031b3437acddea5",
+      "file": "models/final_robomimic_full.joblib",
+      "sha256": "dc89689dad2768f9db816206fec39ced549bfaebb53e46f5b09cd8f513540016",
       "params": {
         "n_estimators": 300,
         "max_depth": 4,
@@ -35,10 +61,10 @@
       "balance": "undersample",
       "calibration": "platt",
       "thresholds": {
-        "fa05": 0.8141583881315333,
-        "fa10": 0.725706767433821,
-        "fa20": 0.5610871583015347,
-        "bar": 0.8809301177458913
+        "fa05": 0.8141583881315334,
+        "fa10": 0.7257067674338207,
+        "fa20": 0.5610871583015344,
+        "bar": 0.8809301177458911
       },
       "n_training_attempts": 960
     }
