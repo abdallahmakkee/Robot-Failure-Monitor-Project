@@ -1,6 +1,7 @@
 {
   "_what": "Simulator disturbances for the closed loop (Checklist task 06, Abdallah: tune until about 10-20% of attempts fail with no monitor, then set frozen to true and commit BEFORE any monitor runs). Read by sim/stop_and_retry.py. These defaults change nothing (no disturbance).",
-  "frozen": false,
+  "frozen": true,
+  "_decision": "Nov 28 (Abdallah, task 06): no disturbance. With no monitor our policy fails in 11-14% of attempts (re-fit extra, seeds 1000-2499) and 4 of 20 in the loop on tuning seeds 9000-9019, inside the plan's 10-20%. Frozen before any comparison run (seeds 3000-3199).",
   "start_range_scale": 1.0,
   "_start_range_scale": "multiplies the can's start-position range (robosuite placement sampler x_range, y_range); 1.0 = as recorded",
   "action_noise_std": 0.0,
