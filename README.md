@@ -150,9 +150,17 @@ Still missing: the closed-loop test (E3) and the lockbox run. Rasha's one-class 
 
 ## 7. Error analysis and failure cases
 
-**Development data, provisional (E15).** The failure types are task 01's automatic estimates from the can's height. The
-plan trusts them only if Rasha's check of 30 watched replays agrees on at least 27; until then these numbers are
-provisional. Source: `reports/e15/RESULT.md`.
+**Development data (E15).** The failure types are task 01's automatic estimates from the can's height. The plan trusts
+them only if a blind check of 30 watched replays (10 per type) agrees on at least 27. **It did not: 22 of 30 agree (73%,
+95% CI 56-86%)**, so by the plan's rule the per-type numbers below hold only as estimates, and per-type results are
+reported for the watched sample (`reports/task06/label_check.md`, watched by Christia, Nov 28; labels committed before
+scoring). "Never lifted" agrees 10 of 10, "lifted, not placed" 8 of 10, "lifted then dropped" only 4 of 10. The
+misses are systematic, not noise: the rule looks at the can's height only, so a can lowered while still held (or set on
+the divider) counts as dropped (4 clips), and a can shoved or flung upward without being gripped counts as lifted (3
+clips, plus one 6 cm lift just over the 5 cm cut-off). So the "lifted then dropped" group mixes real drops with held,
+lowered cans, and every figure built on it (below, and E16's dropped-can lead times) carries that caveat. A rule that
+also uses the gripper would fix both patterns, but it was found by looking at these clips, so it would be exploratory.
+Source: `reports/e15/RESULT.md`.
 
 - **Which failures are missed.** At 2.25 s, RF with full sensors catches 63% of "never lifted" failures (362 attempts) but
   only 16% of "lifted then dropped" (178) and 21% of "lifted, not placed" (29). Every model and rule shows the same order.
@@ -164,7 +172,7 @@ provisional. Source: `reports/e15/RESULT.md`.
   their risk falls from about 0.6 at 0.75 s to about 0.03 at 2.25 s, as the can is lifted and the attempt looks fine. The
   5 most confident false alarms are successes that looked like failures from early on (risk 0.9 or more by 2.25 s).
 
-*TODO:* the sensors behind each case-study alarm; Rasha's watched labels; whether warnings come early enough to stop in
+*TODO:* the sensors behind each case-study alarm; whether warnings come early enough to stop in
 time with the final stop time (E16 with the 2.65 s measured so far: R11 saves half of the drops it catches, about
 1 in 10 of all drops, see section 6; provisional until the real closed-loop run); the same analysis on the lockbox.
 
