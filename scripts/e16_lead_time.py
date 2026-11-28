@@ -104,6 +104,7 @@ def caught_failures(pred: pd.DataFrame, ds: str, tier: str, model: str) -> pd.Da
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--abort-time", type=float, help="task 05's measured median stop time in seconds")
+    ap.add_argument("--abort-note", default="", help="where the stop time comes from, printed in RESULT.md")
     a = ap.parse_args()
     aborts = [a.abort_time] if a.abort_time else PROVISIONAL_ABORTS
     provisional = a.abort_time is None
@@ -150,11 +151,11 @@ def main() -> None:
     lead.to_csv(OUT / "lead_times.csv", index=False)
     sv.to_csv(OUT / "saved.csv", index=False)
     plot(lead, aborts)
-    write_result(sv, lead, aborts, provisional)
+    write_result(sv, lead, aborts, provisional, a.abort_note)
     print(f"wrote {OUT.relative_to(ROOT)}/ (RESULT.md, saved.csv, lead_times.csv, e16_lead_time.png)")
     h = sv[(sv.failures == "lifted then dropped")]
     for r in h.itertuples():
-        print(f"  {r.tier:5s} {r.model:12s} abort {r.abort_s:.1f} s: dropped caught {r.n_caught}/{r.n_failures}, "
+        print(f"  {r.tier:5s} {r.model:12s} abort {r.abort_s:g} s: dropped caught {r.n_caught}/{r.n_failures}, "
               f"saved {r.saved_share_of_caught:.0%} of caught, {r.caught_early_enough_of_all:.1%} of all drops")
 
 
@@ -188,12 +189,14 @@ def plot(lead: pd.DataFrame, aborts: list[float]) -> None:
     plt.close(fig)
 
 
-def write_result(sv: pd.DataFrame, lead: pd.DataFrame, aborts: list[float], provisional: bool) -> None:
+def write_result(sv: pd.DataFrame, lead: pd.DataFrame, aborts: list[float], provisional: bool, note: str = "") -> None:
     pct = lambda v: "-" if pd.isna(v) else f"{100 * v:.0f}%"  # noqa: E731
     lines = ["# E16: is the warning early enough? (development data, unseen-policy folds)", ""]
     if provisional:
         lines += ["**PROVISIONAL: task 05's measured abort time is not in yet, so several abort times are shown. Rerun "
                   "with `--abort-time <median stop time>` for the result.**", ""]
+    if note:
+        lines += [f"**Stop time: {note}**", ""]
     lines += ["Alarm at the headline check only (Can 2.25 s, real arm 5 s), as the frozen monitors do. Lead time = failure "
               "moment - alarm. Only 'lifted then dropped' has a real failure moment on Can; the other types and the "
               "real arm use the attempt's end, an upper bound. Dated plan note, Nov 28.", "",
@@ -201,7 +204,7 @@ def write_result(sv: pd.DataFrame, lead: pd.DataFrame, aborts: list[float], prov
               "| Sensors | Monitor | Abort time | Drops caught | Saved, of caught (95% CI) | Caught early enough, of all drops (95% CI) |",
               "|---|---|---|---|---|---|"]
     for r in sv[sv.failures == "lifted then dropped"].itertuples():
-        lines.append(f"| {r.tier} | {r.model} ({r.role}) | {r.abort_s:.1f} s | {r.n_caught} of {r.n_failures} | "
+        lines.append(f"| {r.tier} | {r.model} ({r.role}) | {r.abort_s:g} s | {r.n_caught} of {r.n_failures} | "
                      f"{pct(r.saved_share_of_caught)} ({pct(r.ci_low)}-{pct(r.ci_high)}) | "
                      f"{pct(r.caught_early_enough_of_all)} ({pct(r.all_ci_low)}-{pct(r.all_ci_high)}) |")
     lines += ["", "Pre-registered reading: under 50% saved means alarms come too late to save most failures, and that is "
