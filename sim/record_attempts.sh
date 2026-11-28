@@ -6,7 +6,7 @@
 # Output: experiments/results/closed_loop/<name>_s<seed>.hdf5 (+ .log); used by the E3 closed loop (analysis plan).
 set -u
 NAME=$1; N=$2; shift 2
-CK=experiments/results/bc_rnn_can_ph/bc_rnn_can_ph/20261125092839/models/model_epoch_350_low_dim_v15_success_0.68.pth
+CK=models/policy/bc_rnn_can_ph_epoch350.pth   # our BC-RNN policy, epoch 350 (models/policy/README.md)
 OUT=experiments/results/closed_loop
 mkdir -p "$OUT"
 export PYTHONPATH= MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
