@@ -1,0 +1,554 @@
+{
+ "dataset": "armnetbench",
+ "trials": 30,
+ "seed": 490,
+ "primary_false_alarm_rate": 0.1,
+ "folds": [
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 2,
+   "test_group": "act",
+   "params": {
+    "method": "knn",
+    "pca": 0.9,
+    "k": 1
+   },
+   "calibration": "isotonic",
+   "validation_detection": 0.2116502490660921,
+   "thresholds": {
+    "fa05": 7.7549803732630735,
+    "fa10": 5.6388728479930865,
+    "fa20": 4.1693140034830405,
+    "bar": 8.751379062964796
+   },
+   "test_detection": 0.4330708661417323,
+   "test_false_alarms": 0.07462686567164178,
+   "seconds": 16.1
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 2,
+   "test_group": "diffusion",
+   "params": {
+    "method": "knn",
+    "pca": 0.9,
+    "k": 4
+   },
+   "calibration": "platt",
+   "validation_detection": 0.3639825424585222,
+   "thresholds": {
+    "fa05": 5.923298460473363,
+    "fa10": 5.4515140590392255,
+    "fa20": 4.878845646548747,
+    "bar": 6.932877968925262
+   },
+   "test_detection": 0.44021739130434784,
+   "test_false_alarms": 0.5471698113207547,
+   "seconds": 16.1
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 2,
+   "test_group": "pi0",
+   "params": {
+    "method": "mahalanobis",
+    "pca": 0
+   },
+   "calibration": "isotonic",
+   "validation_detection": 0.23633349658450736,
+   "thresholds": {
+    "fa05": 14.903246294581876,
+    "fa10": 13.1252001861193,
+    "fa20": 11.362740012820149,
+    "bar": 16.572779290866787
+   },
+   "test_detection": 0.006802721088435374,
+   "test_false_alarms": 0.034482758620689655,
+   "seconds": 16.5
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 2,
+   "test_group": "pi0.5",
+   "params": {
+    "method": "mahalanobis",
+    "pca": 0
+   },
+   "calibration": "isotonic",
+   "validation_detection": 0.19438880810122472,
+   "thresholds": {
+    "fa05": 16.022866926052533,
+    "fa10": 13.990518975142495,
+    "fa20": 12.341352079659368,
+    "bar": 17.657541432287612
+   },
+   "test_detection": 0.11904761904761904,
+   "test_false_alarms": 0.01834862385321101,
+   "seconds": 16.5
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 2,
+   "test_group": "smolvla",
+   "params": {
+    "method": "knn",
+    "pca": 0.9,
+    "k": 2
+   },
+   "calibration": "platt",
+   "validation_detection": 0.28663063565035735,
+   "thresholds": {
+    "fa05": 7.312493876513466,
+    "fa10": 6.228451391469376,
+    "fa20": 4.8376065601912766,
+    "bar": 8.368653459320536
+   },
+   "test_detection": 0.01824817518248175,
+   "test_false_alarms": 0.022222222222222223,
+   "seconds": 16.1
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 4,
+   "test_group": "act",
+   "params": {
+    "method": "knn",
+    "pca": 0.9,
+    "k": 2
+   },
+   "calibration": "platt",
+   "validation_detection": 0.29219919746169914,
+   "thresholds": {
+    "fa05": 6.320734381565435,
+    "fa10": 5.242872414752713,
+    "fa20": 4.025103702433537,
+    "bar": 9.345637418721656
+   },
+   "test_detection": 0.5905511811023622,
+   "test_false_alarms": 0.34328358208955223,
+   "seconds": 16.0
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 4,
+   "test_group": "diffusion",
+   "params": {
+    "method": "knn",
+    "pca": 0,
+    "k": 4
+   },
+   "calibration": "platt",
+   "validation_detection": 0.31828939787114724,
+   "thresholds": {
+    "fa05": 9.023902598304769,
+    "fa10": 8.264811429161584,
+    "fa20": 6.88586352131229,
+    "bar": 10.310276338038397
+   },
+   "test_detection": 0.44565217391304346,
+   "test_false_alarms": 0.18867924528301888,
+   "seconds": 18.8
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 4,
+   "test_group": "pi0",
+   "params": {
+    "method": "knn",
+    "pca": 0.99,
+    "k": 8
+   },
+   "calibration": "isotonic",
+   "validation_detection": 0.3489042978442357,
+   "thresholds": {
+    "fa05": 10.827194671556644,
+    "fa10": 9.695307649535293,
+    "fa20": 8.313241155330214,
+    "bar": 11.906183001852666
+   },
+   "test_detection": 0.11564625850340136,
+   "test_false_alarms": 0.0,
+   "seconds": 16.1
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 4,
+   "test_group": "pi0.5",
+   "params": {
+    "method": "knn",
+    "pca": 0.99,
+    "k": 4
+   },
+   "calibration": "platt",
+   "validation_detection": 0.2974265249234357,
+   "thresholds": {
+    "fa05": 9.788288419324305,
+    "fa10": 9.024471173561828,
+    "fa20": 8.150105724887343,
+    "bar": 10.608907090576539
+   },
+   "test_detection": 0.11904761904761904,
+   "test_false_alarms": 0.03669724770642202,
+   "seconds": 16.0
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 4,
+   "test_group": "smolvla",
+   "params": {
+    "method": "mahalanobis",
+    "pca": 0
+   },
+   "calibration": "platt",
+   "validation_detection": 0.3524592422841555,
+   "thresholds": {
+    "fa05": 16.281359007450384,
+    "fa10": 13.757709048279395,
+    "fa20": 11.215503232682078,
+    "bar": 20.294886743921246
+   },
+   "test_detection": 0.0364963503649635,
+   "test_false_alarms": 0.022222222222222223,
+   "seconds": 16.5
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 5,
+   "test_group": "act",
+   "params": {
+    "method": "knn",
+    "pca": 0.9,
+    "k": 4
+   },
+   "calibration": "platt",
+   "validation_detection": 0.3243096125046866,
+   "thresholds": {
+    "fa05": 7.196744546727174,
+    "fa10": 5.999509375414661,
+    "fa20": 4.860708934569156,
+    "bar": 8.756917241354078
+   },
+   "test_detection": 0.6496062992125984,
+   "test_false_alarms": 0.30303030303030304,
+   "seconds": 16.4
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 5,
+   "test_group": "diffusion",
+   "params": {
+    "method": "knn",
+    "pca": 0,
+    "k": 1
+   },
+   "calibration": "platt",
+   "validation_detection": 0.3383989149427229,
+   "thresholds": {
+    "fa05": 8.902501637314419,
+    "fa10": 7.815454124547358,
+    "fa20": 6.109328140086365,
+    "bar": 10.58974715138123
+   },
+   "test_detection": 0.44565217391304346,
+   "test_false_alarms": 0.16981132075471697,
+   "seconds": 16.2
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 5,
+   "test_group": "pi0",
+   "params": {
+    "method": "knn",
+    "pca": 0,
+    "k": 2
+   },
+   "calibration": "platt",
+   "validation_detection": 0.30131648888224105,
+   "thresholds": {
+    "fa05": 10.351351236864247,
+    "fa10": 8.600710063126174,
+    "fa20": 7.490600928091121,
+    "bar": 11.937412561591454
+   },
+   "test_detection": 0.1292517006802721,
+   "test_false_alarms": 0.022988505747126436,
+   "seconds": 15.7
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 5,
+   "test_group": "pi0.5",
+   "params": {
+    "method": "knn",
+    "pca": 0.99,
+    "k": 2
+   },
+   "calibration": "platt",
+   "validation_detection": 0.2678745782754736,
+   "thresholds": {
+    "fa05": 10.004535168834984,
+    "fa10": 8.526428462227322,
+    "fa20": 7.458340838171978,
+    "bar": 11.310327363674455
+   },
+   "test_detection": 0.1111111111111111,
+   "test_false_alarms": 0.027522935779816515,
+   "seconds": 15.9
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 5,
+   "test_group": "smolvla",
+   "params": {
+    "method": "knn",
+    "pca": 0.9,
+    "k": 5
+   },
+   "calibration": "platt",
+   "validation_detection": 0.3796165619049171,
+   "thresholds": {
+    "fa05": 7.708660580811247,
+    "fa10": 6.473561310251754,
+    "fa20": 5.581708774695755,
+    "bar": 9.183461517196609
+   },
+   "test_detection": 0.029197080291970802,
+   "test_false_alarms": 0.022222222222222223,
+   "seconds": 20.9
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 6,
+   "test_group": "act",
+   "params": {
+    "method": "mahalanobis",
+    "pca": 0
+   },
+   "calibration": "platt",
+   "validation_detection": 0.2804318410956893,
+   "thresholds": {
+    "fa05": 15.145246926321802,
+    "fa10": 13.300996557443568,
+    "fa20": 10.348431178269887,
+    "bar": 16.91343245765055
+   },
+   "test_detection": 0.4921259842519685,
+   "test_false_alarms": 0.1864406779661017,
+   "seconds": 17.0
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 6,
+   "test_group": "diffusion",
+   "params": {
+    "method": "knn",
+    "pca": 0,
+    "k": 2
+   },
+   "calibration": "platt",
+   "validation_detection": 0.3238707029452393,
+   "thresholds": {
+    "fa05": 8.99595770110345,
+    "fa10": 7.616292939795835,
+    "fa20": 6.611814976297727,
+    "bar": 11.432146774921707
+   },
+   "test_detection": 0.41847826086956524,
+   "test_false_alarms": 0.20754716981132076,
+   "seconds": 16.4
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 6,
+   "test_group": "pi0",
+   "params": {
+    "method": "mahalanobis",
+    "pca": 0
+   },
+   "calibration": "platt",
+   "validation_detection": 0.3191192374060986,
+   "thresholds": {
+    "fa05": 16.688358050026523,
+    "fa10": 13.534779834221508,
+    "fa20": 11.857726750789974,
+    "bar": 18.969815120360142
+   },
+   "test_detection": 0.10884353741496598,
+   "test_false_alarms": 0.04597701149425287,
+   "seconds": 17.1
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 6,
+   "test_group": "pi0.5",
+   "params": {
+    "method": "knn",
+    "pca": 0,
+    "k": 1
+   },
+   "calibration": "platt",
+   "validation_detection": 0.29624840412879205,
+   "thresholds": {
+    "fa05": 10.38919527023733,
+    "fa10": 9.159773408108613,
+    "fa20": 7.740462830854677,
+    "bar": 12.30109716748076
+   },
+   "test_detection": 0.05555555555555555,
+   "test_false_alarms": 0.03669724770642202,
+   "seconds": 16.6
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 6,
+   "test_group": "smolvla",
+   "params": {
+    "method": "mahalanobis",
+    "pca": 0
+   },
+   "calibration": "platt",
+   "validation_detection": 0.32936748104468305,
+   "thresholds": {
+    "fa05": 14.536178541199588,
+    "fa10": 12.45764960315876,
+    "fa20": 10.48568108553618,
+    "bar": 16.747178775747354
+   },
+   "test_detection": 0.043795620437956206,
+   "test_false_alarms": 0.023255813953488372,
+   "seconds": 17.0
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 8,
+   "test_group": "act",
+   "params": {
+    "method": "knn",
+    "pca": 0,
+    "k": 1
+   },
+   "calibration": "platt",
+   "validation_detection": 0.33388286532599937,
+   "thresholds": {
+    "fa05": 9.299623512589317,
+    "fa10": 7.787150368664546,
+    "fa20": 6.546488776097468,
+    "bar": 11.180036748388293
+   },
+   "test_detection": 0.6825396825396826,
+   "test_false_alarms": 0.16666666666666666,
+   "seconds": 17.4
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 8,
+   "test_group": "diffusion",
+   "params": {
+    "method": "knn",
+    "pca": 0.99,
+    "k": 2
+   },
+   "calibration": "platt",
+   "validation_detection": 0.37256036638399653,
+   "thresholds": {
+    "fa05": 9.265944021771116,
+    "fa10": 7.957988297915959,
+    "fa20": 6.842437963970035,
+    "bar": 11.08443441073348
+   },
+   "test_detection": 0.33152173913043476,
+   "test_false_alarms": 0.12,
+   "seconds": 17.5
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 8,
+   "test_group": "pi0",
+   "params": {
+    "method": "knn",
+    "pca": 0,
+    "k": 3
+   },
+   "calibration": "isotonic",
+   "validation_detection": 0.36667697296309826,
+   "thresholds": {
+    "fa05": 12.53688231299232,
+    "fa10": 10.932911028840806,
+    "fa20": 8.885443738211585,
+    "bar": 13.87527888666008
+   },
+   "test_detection": 0.1095890410958904,
+   "test_false_alarms": 0.038461538461538464,
+   "seconds": 15.6
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 8,
+   "test_group": "pi0.5",
+   "params": {
+    "method": "iforest",
+    "n_estimators": 100,
+    "max_samples": 256,
+    "max_features": 1.0
+   },
+   "calibration": "platt",
+   "validation_detection": 0.3724656988564733,
+   "thresholds": {
+    "fa05": 0.5416579226139481,
+    "fa10": 0.530161620552286,
+    "fa20": 0.5146723395379597,
+    "bar": 0.5581600192901373
+   },
+   "test_detection": 0.064,
+   "test_false_alarms": 0.02197802197802198,
+   "seconds": 15.4
+  },
+  {
+   "model": "M4_oneclass",
+   "tier": "cheap",
+   "t": 8,
+   "test_group": "smolvla",
+   "params": {
+    "method": "knn",
+    "pca": 0.9,
+    "k": 2
+   },
+   "calibration": "platt",
+   "validation_detection": 0.3865089740680866,
+   "thresholds": {
+    "fa05": 7.209222048963499,
+    "fa10": 6.4156705768603235,
+    "fa20": 5.510316934773591,
+    "bar": 8.76951858103582
+   },
+   "test_detection": 0.2610294117647059,
+   "test_false_alarms": 0.02631578947368421,
+   "seconds": 7.5
+  }
+ ],
+ "minutes": 1.0
+}
