@@ -1,0 +1,12 @@
+{
+  "_what": "Simulator disturbances for the closed loop (Checklist task 06, Abdallah: tune until about 10-20% of attempts fail with no monitor, then set frozen to true and commit BEFORE any monitor runs). Read by sim/stop_and_retry.py. These defaults change nothing (no disturbance).",
+  "frozen": false,
+  "start_range_scale": 1.0,
+  "_start_range_scale": "multiplies the can's start-position range (robosuite placement sampler x_range, y_range); 1.0 = as recorded",
+  "action_noise_std": 0.0,
+  "_action_noise_std": "Gaussian noise added to the 6 arm action numbers at every step (actions are in [-1, 1]); gripper untouched",
+  "can_friction_scale": 1.0,
+  "_can_friction_scale": "multiplies the sliding friction of the can's geoms (below 1 = more slippery)",
+  "push": {"probability": 0.0, "newtons": 0.0, "step_range": [30, 90], "duration_steps": 5},
+  "_push": "with this probability per attempt, a horizontal push of this force on the can, in a random direction, starting at a random step in step_range, for duration_steps"
+}
