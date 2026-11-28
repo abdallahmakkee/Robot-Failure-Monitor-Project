@@ -111,6 +111,24 @@ change it after that experiment has produced numbers. Cost weights and the deplo
     damage before it fires").
   - *When:* after the memo is signed and the models are frozen (Nov 29), before the lockbox opens.
 
+- **Third dated note, Nov 28 (Abdallah, agreed with Christia and Rasha), refines the second note. Written before
+  any comparison run of the live loop (only Rasha's pipeline checks on seeds below 3000, which compare nothing).**
+  - *Attempts:* fresh seeds 3000-3199 (200 attempts per setup, the same seeds for every setup), not the 500
+    recorded attempts of seeds 2000-2499: the no-monitor outcome of those has already been seen in the re-fit extra.
+    Seeds 9000 and up are for tuning only and never compared.
+  - *Loop:* Rasha's live stop-and-retry loop (`sim/stop_and_retry.py`, task 05), calling the API at every step. On
+    an alarm the arm stops, returns home and retries, at most 2 retries; a third alarm counts as a manual reset.
+    The stop and return time is measured in the simulator, not assumed.
+  - *Setups:* none; timeout R0 at step 131 (95% of the development successes are done by then); R11 at step 45
+    with its development setting and threshold (headline); the frozen M2_rf with full sensors at step 45 (second
+    row; the can's position from the simulator's object observations). The frozen cheap logistic regression is
+    not used: it is no longer the memo's cheap-sensor ML pick, and the memo deploys R11 there.
+  - *Disturbances (task 06):* none. Our policy already fails in 11-14% of attempts, inside the plan's 10-20%;
+    `configs/disturbances.json` is committed with no disturbance and `"frozen": true` before the comparison run.
+  - *When:* after the final freeze (the API checks each model file's SHA-256), before the lockbox opens.
+  - Everything else as in the second note: outcome, reporting rule (false alarms with every detection; the setup
+    with the most picks per hour stated first and plainly).
+
 ## Secondary experiments
 
 ### E4. Within-policy upper bound
