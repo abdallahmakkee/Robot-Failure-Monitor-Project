@@ -31,6 +31,8 @@ SELECTION RULES (pre-registered)
         (gripper models after every plain model: those features were designed after looking at development
         results). The memo also reports the development false-alarm rate of the chosen model and the best rule,
         and flags it when its 95% interval lies above the target.
+    Dated note (Nov 28): Rasha's M5 prediction files are named M5_sequence (PR #16), so "M5_seq" in the ladders above
+        means that model; the code uses the file name, otherwise M5 would be left out of the memo without a warning.
 
 Usage (project folder, virtual environment active):
     python scripts/select_and_freeze.py                 writes reports/selection_memo.md (no files frozen)
@@ -60,10 +62,10 @@ MEMO = ROOT / "reports" / "selection_memo.md"
 FROZEN = ROOT / "configs" / "frozen_model.json"
 MODELS = ROOT / "models"
 GRIP_DIR = ROOT / "reports" / "task07" / "grip"        # E21/E24 gripper-feature models (real arm only)
-LADDER = ["M1_logreg", "M2_rf", "M3_gbt", "M4_oneclass", "M5_seq"]
+LADDER = ["M1_logreg", "M2_rf", "M3_gbt", "M4_oneclass", "M5_sequence"]   # M5_seq in the rules = Rasha's M5_sequence files
 GRIP_LADDER = ["M1_logreg_grip", "M2_rf_grip", "M3_gbt_grip"]
 LADDERS = {"robomimic": LADDER, "armnetbench": LADDER + GRIP_LADDER}    # dated note R1/R3 (E24)
-OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_seq": "Rasha",
+OWNER = {"M1_logreg": "Christia", "M2_rf": "Christia", "M3_gbt": "Abdallah", "M4_oneclass": "Rasha", "M5_sequence": "Rasha",
          "M1_logreg_grip": "Christia", "M2_rf_grip": "Christia", "M3_gbt_grip": "Abdallah"}
 MARGIN = 0.05
 # Choices the rules leave to the team (R6 says the sensor choice is made at signing when E12 and E17 disagree).
