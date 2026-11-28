@@ -13,3 +13,5 @@ serving/artifacts
 *.parquet
 *.mp4
 .env
+# The trained robot policy is only for the simulator loop, not the API (Abdallah, Nov 28).
+models/policy
