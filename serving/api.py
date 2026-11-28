@@ -19,6 +19,10 @@ Inputs per step
     armnetbench (real SO-101 arm): joint_pos0..5 then joint_cmd0..5 (12 numbers)
     robomimic   (simulated Panda): eef_pos(3), gripper_qpos(2), joint_pos(7), joint_vel(7), action(7) (26 numbers)
 
+Model served: the selection memo's frozen model when configs/frozen_model.json has it (real arm: M3_gbt_grip,
+checked once at 5 s, reply also carries its calibrated "probability"); otherwise the task 05 placeholder built by
+serving/monitor.py (checked at every time in CHECKS). /health and POST /session say which one ("frozen").
+
 Sessions live in memory (one process); that is enough for the dashboard and Rasha's closed loop.
 """
 from __future__ import annotations
@@ -74,19 +78,22 @@ def _check_row(dataset: str, row: list[float]) -> None:
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok", "hz": HZ,
-            "datasets": {ds: {"inputs": INPUTS[ds], "check_times": list(CHECKS[ds]), "unit": TIME_UNIT[ds],
-                              "check_steps": list(CHECKS[ds].values()),
-                              "model": MONITORS[ds].info.get("model") if ds in MONITORS else "not loaded yet"}
+            "datasets": {ds: {"inputs": INPUTS[ds], "unit": TIME_UNIT[ds],
+                              "check_times": list(MONITORS[ds].check_steps if ds in MONITORS else CHECKS[ds]),
+                              "check_steps": list((MONITORS[ds].check_steps if ds in MONITORS else CHECKS[ds]).values()),
+                              "model": MONITORS[ds].info.get("model") if ds in MONITORS else "not loaded yet",
+                              "frozen": bool(MONITORS[ds].info.get("frozen")) if ds in MONITORS else None}
                          for ds in CHECKS}}
 
 
 @app.post("/session")
 def new_session(body: NewSession) -> dict:
-    get_monitor(body.dataset)                       # fail now, not at the first check, if no model is built
+    m = get_monitor(body.dataset)                   # fail now, not at the first check, if no model is built
     sid = uuid.uuid4().hex[:12]
     SESSIONS[sid] = {"dataset": body.dataset, "note": body.note, "rows": [], "checks": [], "alarm": False}
     return {"session_id": sid, "dataset": body.dataset, "inputs": INPUTS[body.dataset],
-            "check_steps": list(CHECKS[body.dataset].values())}
+            "check_steps": list(m.check_steps.values()), "model": m.info.get("model"),
+            "frozen": bool(m.info.get("frozen"))}
 
 
 def _session(sid: str) -> dict:
@@ -102,9 +109,10 @@ def step(sid: str, body: Step) -> dict:
     s["rows"].append(body.readings)
     n = len(s["rows"])
     checked = None
-    for label, steps in CHECKS[s["dataset"]].items():
+    m = get_monitor(s["dataset"])
+    for label, steps in m.check_steps.items():
         if steps == n:
-            checked = get_monitor(s["dataset"]).check(np.array(s["rows"]), label)
+            checked = m.check(np.array(s["rows"]), label)
             s["checks"].append(checked)
             s["alarm"] = s["alarm"] or checked["alarm"]
     return {"step": n, "time_s": n / HZ, "checked_now": checked is not None,
@@ -132,6 +140,6 @@ def predict(body: Prefix) -> dict:
     for row in body.readings:
         _check_row(body.dataset, row)
     m, R = get_monitor(body.dataset), np.array(body.readings, dtype=float)
-    checks = [m.check(R, label) for label, steps in CHECKS[body.dataset].items() if len(R) >= steps]
+    checks = [m.check(R, label) for label, steps in m.check_steps.items() if len(R) >= steps]
     return {"dataset": body.dataset, "steps": len(R), "checks": checks, "alarm": any(c["alarm"] for c in checks),
-            "note": None if checks else f"no check yet: the first one needs {min(CHECKS[body.dataset].values())} steps"}
+            "note": None if checks else f"no check yet: the first one needs {min(m.check_steps.values())} steps"}
