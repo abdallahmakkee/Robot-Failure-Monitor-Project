@@ -137,6 +137,8 @@ folds, and are not the headline numbers. Each figure is copied from the file nam
 | Is the camera worth it? (E12, E17) | Object state adds +9.7 points of detection (95% CI +5.9 to +13.5). The cost-based gate A5 is no better than random tracking, so the adaptive-monitor hypothesis is not supported. By cost, cheap sensors alone are cheapest in the reference cell (missed-failure weights 5 to 20) | `reports/task03/decision_robomimic_t45.md` |
 | Does the camera survive real-world faults? (E13) | Yes. At the realistic setting (10 mm and 5 deg noise, 200 ms delay, 15% lost frames) and everywhere in the sweep, no detection is lost (always-on tracking keeps 1.09 of its clean detection, the 10% uncertainty band 1.00). False alarms rise from 7.2% to 9.7% for always-on tracking | `reports/e13/RESULT.md` |
 | More training policies? (E7) | 27%, 24% and 31% detection with 1, 2 and 3 training checkpoints, with a wide spread: no evidence that more help | `reports/task03/learning_curve_robomimic.csv` |
+| Within one policy vs a new one (E4) | Gain of GBT over the best rule in ROC-AUC, inside one policy against on an unseen policy, same attempts. Can: similar (cheap +0.036 vs +0.057, full +0.105 vs +0.129), so the monitor transfers between checkpoints. Real arm at 5 s: much larger within a policy (+0.239 vs +0.167, difference +0.072, CI +0.036 to +0.108), so a new policy costs about a third of ML's advantage, and the plan recommends retraining or re-tuning per policy | `reports/e4/RESULT.md` |
+| Is the warning early enough? (E16, provisional until task 05's measured stop time) | Can, dropped cans, single check at 2.25 s: 16-22% of the 178 drops are caught. Of the caught drops, R11 leaves enough time for 79% at a 1 s stop and 56% at 2 s; RF (full) 83% and 55%; M5 51% and 28%, because it catches drops later (median lead 1.0 s against 2.6 s for R11). Even at 1 s at most 15% of all drops are caught early enough. Never-lifted and not-placed failures always leave 5.25 s; on the real arm 19-24 s remain until the attempt's end (an upper bound) | `reports/e16/RESULT.md` |
 | Deployment bar (E18) | Not decided yet. At the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
 
 **What the development results say so far.** Machine learning earns its place in two cases only: when it can see where
@@ -162,7 +164,8 @@ provisional. Source: `reports/e15/RESULT.md`.
   5 most confident false alarms are successes that looked like failures from early on (risk 0.9 or more by 2.25 s).
 
 *TODO:* the sensors behind each case-study alarm; Rasha's watched labels; whether warnings come early enough to stop in
-time (lead time against measured abort time, E16); the same analysis on the lockbox.
+time with the measured abort time (E16 is provisional: at a 2 s stop, about half of the caught drops are saved, see
+section 6); the same analysis on the lockbox.
 
 ## 8. Responsible ML
 
@@ -181,7 +184,9 @@ time (lead time against measured abort time, E16); the same analysis on the lock
    monitor needs its threshold reset on a few successful attempts of each new policy before it is trusted.
    Imperfect sensors (E13): with camera noise, delay and lost frames, the monitor keeps all its detection, but always-on
    tracking raises false alarms from 7.2% to 9.7%, so faults cost alarms rather than catches (`reports/e13/RESULT.md`).
-   *TODO:* the drop from within-policy to unseen-policy detection (E4 vs E1).
+   Within one policy against a new one (E4): on Can the gain over the rule is the same, but on the real arm a new
+   policy costs about a third of it (ROC-AUC gain +0.24 within a policy, +0.17 on an unseen one), so the monitor should
+   be re-tuned on each new real-arm policy (`reports/e4/RESULT.md`).
 3. **Human oversight and the cost of wrong predictions.** The monitor suggests an abort; the operator stays in the loop.
    A false alarm costs about 11 s, a missed failure about 109 s, and too many alarms get ignored, so the operating point
    is set by false alarms per hour, not by accuracy. *TODO:* the deployment-bar verdict and what it means for a real cell.
