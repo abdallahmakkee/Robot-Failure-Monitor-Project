@@ -1,33 +1,31 @@
-clip,watched_type,sure,what_happened,,,,,,,
-clip_01,lifted then dropped,yes,"grabbed and lifted, missed the target, tapped it on the wooden edge several times, then dropped it; ends on the ground",,,,,,,
-clip_02,never lifted,no,"can tipped onto its side while the arm was trying to grab it; gripper then grabbed it, raised it barely at all, dropped it immediately; never clearly lifted",,,,,,,
-clip_03,"lifted, not placed",yes,"grabbed and lifted, missed the target at 3 s, ends resting on the wooden corner in the centre of the dark bin",,,,,,,
-clip_04,never lifted,no,never gripped; at 3 s the arm shoved the can up and pushed it; ends on its side on the wooden edge of its correct compartment,,,,,,,
-clip_05,never lifted,yes,"grab failed; never lifted; can fell on its side, still in the tray near where it started",,,,,,,
-clip_06,"lifted, not placed",yes,grabbed and lifted; from 4 s the arm stays up in the air and never places it; still held at the end,,,,,,,
-clip_07,never lifted,yes,"grab failed, not gripped; ends lying against the edge of the tray",,,,,,,
-clip_08,never lifted,no,"never gripped; arm pinned the can against the tray edge, can flew up and landed on the arm; ends resting on the arm",,,,,,,
-clip_09,never lifted,yes,"arm never reached the can, got stuck behind the tray's wooden edge; can never moved",,,,,,,
-clip_10,never lifted,yes,"several grab attempts, none gripped; ends on its side by the tray edge",,,,,,,
-clip_11,"lifted, not placed",yes,"grabbed and lifted, carried to directly above the target; arm shakes as if trying to place but never releases; ends still held above the target",,,,,,,
-clip_12,never lifted,yes,"arm repositioned, tried to grab once and failed; can fell on its side, still on the tray",,,,,,,
-clip_13,"lifted, not placed",yes,"grabbed and lifted, carried to directly above the target; arm shakes but never places it; ends still held above the target",,,,,,,
-clip_14,"lifted, not placed",yes,"grabbed and lifted, carried to directly above the target; arm shakes, moving backwards, never places it; ends still held above the target",,,,,,,
-clip_15,"lifted, not placed",yes,"grabbed and lifted; hand moved back towards the arm's elbow; ends still held, near the elbow, not placed anywhere",,,,,,,
-clip_16,"lifted, not placed",yes,"grabbed and lifted, lowered very close to the target surface but never released; ends still held",,,,,,,
-clip_17,never lifted,yes,"several grab attempts, never a proper grip; ends on its side on the edge of the tray",,,,,,,
-clip_18,never lifted,no,"never gripped; arm pressed the can into the tray corner, can flew up into the air; ends on the ground, outside the tray",,,,,,,
-clip_19,"lifted, not placed",yes,"grabbed with a poor grip but never dropped; carried towards the target but never reached it; ends held in the air, short of the target",,,,,,,
-clip_20,never lifted,yes,"tried to grab and failed, pushed it slightly; never gripped; ends on its side, still on the tray",,,,,,,
-clip_21,never lifted,yes,"grab failed; arm pushed the can, still standing, closer to the tray edge; never gripped",,,,,,,
-clip_22,never lifted,no,"several failed grabs; one poor grip raised it barely at all, then dropped it; ends on its side on the tray ",,,,,,,
-clip_23,"lifted, not placed",yes,"grabbed and lifted, carried above the target; ends still held above the target",,,,,,,
-clip_24,never lifted,yes,one failed grab; can tipped over on its side in its starting spot on the tray,,,,,,,
-clip_25,lifted then dropped,no,"several attempts, one lifted it and dropped it instantly; finally lifted with a poor grip and threw it into the wrong compartment (for another object); ends resting in that compartment, not held",,,,,,,
-clip_26,lifted then dropped,no,"several grab attempts, dragged the can to the tray edge nearest the robot; at ~3.5 s gripped it and lifted it over that edge; dropped at ~4 s; ends on the ground by the robot's base (checked frames with Claude)",,,,,,,
-clip_27,"lifted, not placed",yes,"grabbed and lifted, carried above the target near its corner; ends still held above the target",,,,,,,
-clip_28,"lifted, not placed",yes,"several attempts, cornered the can against the tray edge, then grabbed and lifted it, carried towards the target; ends still held, not placed",,,,,,,
-clip_29,lifted then dropped,no,"grabbed with a poor grip, lifted slightly, then it fell into the wrong compartment (for another object); ends there, not held",,,,,,,
-clip_30,"lifted, not placed",yes,"grabbed and lifted, held above the target near its edge; ends still held above the target",,,,,,,
-,,,,,,,,,,
-,,,,,,,,,,
+clip,watched_type,sure,what_happened
+clip_01,lifted then dropped,yes,"grabbed and lifted, missed the target, tapped it on the wooden edge several times, then dropped it; ends on the ground"
+clip_02,never lifted,no,"can tipped onto its side while the arm was trying to grab it; gripper then grabbed it, raised it barely at all, dropped it immediately; never clearly lifted"
+clip_03,"lifted, not placed",yes,"grabbed and lifted, missed the target at 3 s, ends resting on the wooden corner in the centre of the dark bin"
+clip_04,never lifted,no,never gripped; at 3 s the arm shoved the can up and pushed it; ends on its side on the wooden edge of its correct compartment
+clip_05,never lifted,yes,"grab failed; never lifted; can fell on its side, still in the tray near where it started"
+clip_06,"lifted, not placed",yes,grabbed and lifted; from 4 s the arm stays up in the air and never places it; still held at the end
+clip_07,never lifted,yes,"grab failed, not gripped; ends lying against the edge of the tray"
+clip_08,never lifted,no,"never gripped; arm pinned the can against the tray edge, can flew up and landed on the arm; ends resting on the arm"
+clip_09,never lifted,yes,"arm never reached the can, got stuck behind the tray's wooden edge; can never moved"
+clip_10,never lifted,yes,"several grab attempts, none gripped; ends on its side by the tray edge"
+clip_11,"lifted, not placed",yes,"grabbed and lifted, carried to directly above the target; arm shakes as if trying to place but never releases; ends still held above the target"
+clip_12,never lifted,yes,"arm repositioned, tried to grab once and failed; can fell on its side, still on the tray"
+clip_13,"lifted, not placed",yes,"grabbed and lifted, carried to directly above the target; arm shakes but never places it; ends still held above the target"
+clip_14,"lifted, not placed",yes,"grabbed and lifted, carried to directly above the target; arm shakes, moving backwards, never places it; ends still held above the target"
+clip_15,"lifted, not placed",yes,"grabbed and lifted; hand moved back towards the arm's elbow; ends still held, near the elbow, not placed anywhere"
+clip_16,"lifted, not placed",yes,"grabbed and lifted, lowered very close to the target surface but never released; ends still held"
+clip_17,never lifted,yes,"several grab attempts, never a proper grip; ends on its side on the edge of the tray"
+clip_18,never lifted,no,"never gripped; arm pressed the can into the tray corner, can flew up into the air; ends on the ground, outside the tray"
+clip_19,"lifted, not placed",yes,"grabbed with a poor grip but never dropped; carried towards the target but never reached it; ends held in the air, short of the target"
+clip_20,never lifted,yes,"tried to grab and failed, pushed it slightly; never gripped; ends on its side, still on the tray"
+clip_21,never lifted,yes,"grab failed; arm pushed the can, still standing, closer to the tray edge; never gripped"
+clip_22,never lifted,no,"several failed grabs; one poor grip raised it barely at all, then dropped it; ends on its side on the tray "
+clip_23,"lifted, not placed",yes,"grabbed and lifted, carried above the target; ends still held above the target"
+clip_24,never lifted,yes,one failed grab; can tipped over on its side in its starting spot on the tray
+clip_25,lifted then dropped,no,"several attempts, one lifted it and dropped it instantly; finally lifted with a poor grip and threw it into the wrong compartment (for another object); ends resting in that compartment, not held"
+clip_26,lifted then dropped,no,"several grab attempts, dragged the can to the tray edge nearest the robot; at ~3.5 s gripped it and lifted it over that edge; dropped at ~4 s; ends on the ground by the robot's base (checked frames with Claude)"
+clip_27,"lifted, not placed",yes,"grabbed and lifted, carried above the target near its corner; ends still held above the target"
+clip_28,"lifted, not placed",yes,"several attempts, cornered the can against the tray edge, then grabbed and lifted it, carried towards the target; ends still held, not placed"
+clip_29,lifted then dropped,no,"grabbed with a poor grip, lifted slightly, then it fell into the wrong compartment (for another object); ends there, not held"
+clip_30,"lifted, not placed",yes,"grabbed and lifted, held above the target near its edge; ends still held above the target"
