@@ -26,6 +26,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
+CAN_FILE = RAW / "robomimic" / "v1.5" / "can" / "mg" / "low_dim_sparse_v15.hdf5"
 PROC = ROOT / "data" / "processed"
 OUT = ROOT / "reports" / "eda"
 PROC.mkdir(parents=True, exist_ok=True)
@@ -78,7 +79,7 @@ def band_plot(ax, t, arrays_by_label: dict, title: str, ylabel: str, xlabel: str
 def load_robomimic() -> dict:
     import h5py
 
-    path = next((RAW / "robomimic").rglob("*.hdf5"))
+    path = CAN_FILE   # by exact path: the folder can also hold Lift and Can-PH files, and rglob order differs by OS
     out = {k: [] for k in ["demo", "obj", "eef_pos", "eef_quat", "eef_quat_site", "grip", "grip_vel",
                            "joint_pos", "joint_vel", "actions", "rewards", "dones"]}
     with h5py.File(path, "r") as f:
@@ -129,8 +130,8 @@ def failure_type(can_z: np.ndarray, success: bool, rest_z: float) -> str:
 
 
 def robomimic_section() -> pd.DataFrame | None:
-    if not any((RAW / "robomimic").rglob("*.hdf5")):
-        print("RoboMimic file missing; skipping.")
+    if not CAN_FILE.exists():
+        print(f"RoboMimic Can file missing ({CAN_FILE}); skipping.")
         return None
     D = load_robomimic()
     n = len(D["demo"])
@@ -194,7 +195,7 @@ def robomimic_section() -> pd.DataFrame | None:
     for s in SIM_PREFIX_STEPS:
         log_step(ds, f"attempts still running at step {s} (eligible for a prediction there)",
                  n, int((df[f'done_by_step_{s}'] == 0).sum()), "already-successful attempts are excluded at that step")
-    df.to_csv(PROC / "robomimic_attempts_clean.csv", index=False)
+    df.to_csv(PROC / "robomimic_attempts_clean.csv", index=False, lineterminator="\n")   # LF on every OS, so the bytes match the repo
 
     # ---------- figures
     by = df.groupby("checkpoint").success.mean() * 100
@@ -326,7 +327,7 @@ def armnetbench_section() -> pd.DataFrame | None:
         keep[f"running_at_{s}s"] = (keep.length > s * REAL_HZ).astype(int)
         log_step(ds, f"attempts still running at {s} s (eligible for a prediction there)",
                  len(keep), int(keep[f"running_at_{s}s"].sum()), "attempts that already ended are dropped at that time")
-    keep.to_csv(PROC / "armnetbench_episodes_clean.csv", index=False)
+    keep.to_csv(PROC / "armnetbench_episodes_clean.csv", index=False, lineterminator="\n")   # LF on every OS, so the bytes match the repo
 
     # ---------- figures
     piv = keep.groupby("policy_type").success.agg(["mean", "size"]).sort_values("mean")
@@ -415,8 +416,8 @@ def armnetbench_section() -> pd.DataFrame | None:
 if __name__ == "__main__":
     sim = robomimic_section()
     real = armnetbench_section()
-    pd.DataFrame(checks).to_csv(OUT / "quality_checks.csv", index=False)
-    pd.DataFrame(cleaning).to_csv(OUT / "cleaning_log.csv", index=False)
+    pd.DataFrame(checks).to_csv(OUT / "quality_checks.csv", index=False, lineterminator="\n")   # LF on every OS, so the bytes match the repo
+    pd.DataFrame(cleaning).to_csv(OUT / "cleaning_log.csv", index=False, lineterminator="\n")   # LF on every OS, so the bytes match the repo
 
     flagged = [c for c in checks if not c["passed"]]
     head = ["# Task 01: data cleaning and EDA summary\n",
