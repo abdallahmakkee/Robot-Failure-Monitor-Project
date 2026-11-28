@@ -1,6 +1,6 @@
 {
-  "frozen_on": "2026-11-28 14:40",
-  "git_commit": "caa5c5083fdb3c1f3678eba2eadea57180c50f5c",
+  "frozen_on": "2026-11-28 19:49",
+  "git_commit": "f91581177a4669a4af4d3c0d376039db657370e2",
   "models": {
     "armnetbench/cheap": {
       "model_name": "M3_gbt_grip",
@@ -28,7 +28,7 @@
       "n_training_failures": 985,
       "prefix_steps": 100,
       "frozen_by": "scripts/freeze_gbt_grip.py",
-      "frozen_on": "2026-11-28 14:37"
+      "frozen_on": "2026-11-28 19:47"
     },
     "robomimic/cheap": {
       "deployed": "R11",
@@ -36,11 +36,22 @@
       "chosen_ml": "M5_sequence",
       "chosen_ml_frozen": false,
       "owner": "Rasha",
-      "todo": "TODO Rasha: record R11's setting and 5% threshold chosen on all development data (serving/loop_monitors.py freeze_rule), then rerun --freeze --force"
+      "setting": {
+        "part": "arm",
+        "order": 1,
+        "last": 20
+      },
+      "direction": "as defined",
+      "threshold": 0.4082353886255684,
+      "check_step": 45,
+      "false_alarm_target": 0.05,
+      "validation_detection": 0.3251,
+      "chosen_on": "all development data: setting by leave-one-checkpoint-out detection (task 03 criterion), threshold at 5% false alarms on the left-out scores of the successes, rule then fitted on all development data",
+      "frozen_by": "Rasha (serving/loop_monitors.py freeze_rule)"
     },
     "robomimic/full": {
       "file": "models/final_robomimic_full.joblib",
-      "sha256": "4789d3992fa6ce7a80de9a64ad2006cc2ff3e74d641e93bce600bb3fcfbab6d9",
+      "sha256": "dc89689dad2768f9db816206fec39ced549bfaebb53e46f5b09cd8f513540016",
       "params": {
         "n_estimators": 300,
         "max_depth": 4,
@@ -50,10 +61,10 @@
       "balance": "undersample",
       "calibration": "platt",
       "thresholds": {
-        "fa05": 0.8141583881315333,
-        "fa10": 0.7257067674338209,
-        "fa20": 0.5610871583015345,
-        "bar": 0.8809301177458908
+        "fa05": 0.8141583881315334,
+        "fa10": 0.7257067674338207,
+        "fa20": 0.5610871583015344,
+        "bar": 0.8809301177458911
       },
       "n_training_attempts": 960
     }
