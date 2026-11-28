@@ -55,6 +55,11 @@ python serving/loop_monitors.py     # once: frozen model + rule R11 -> serving/a
 uvicorn serving.api:app --port 8000
 ```
 
+**R11 is the frozen rule.** The selection memo deploys R11 for the simulator's cheap sensors (R5), so
+`scripts/select_and_freeze.py --freeze` records its setting, direction and 5% threshold through `freeze_rule` in
+`serving/loop_monitors.py` (chosen on all development data, nothing from new simulator data). After that freeze,
+`python serving/loop_monitors.py` refuses to build an R11 that differs from `configs/frozen_model.json`.
+
 **Terminal 2: the loop (simulator environment `sim-env`).**
 
 ```bash

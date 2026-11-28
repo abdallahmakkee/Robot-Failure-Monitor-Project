@@ -64,7 +64,7 @@ class FakePolicy:
 
 class DriftMonitor:
     """Alarms at step 45 when the gripper has drifted more than 50 cm along x."""
-    checks = {45: 45}
+    check_steps = {45: 45}
     info = {"model": "drift (test)"}
 
     def check(self, readings, label):
