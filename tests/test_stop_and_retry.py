@@ -270,3 +270,37 @@ def test_every_attempt_resets_to_its_own_state_as_robomimic_does():
     env.restored = False
     L.begin(env, FakePolicy(env), 7, 0, L.Disturbance({}))
     assert env.restored
+
+
+def test_summary_joins_parts_of_one_run_only(tmp_path, monkeypatch):
+    import json
+
+    import stop_and_retry_summary as S
+
+    monkeypatch.setattr(S, "RUNS", tmp_path)
+
+    def part(tag, first, n=2, **over):
+        rows = ["setup,seed,picked"] + [f"{s},{first + k},True" for s in ("none", "timeout") for k in range(n)]
+        (tmp_path / f"attempts_{tag}.csv").write_text("\n".join(rows) + "\n")
+        info = {"first_seed": first, "attempts": n, "policy": "a/p.pth", "setups": ["none", "timeout"], "minutes": 1.0,
+                "api_calls": 10, "api_latency_ms": {"median": float(first), "p99": 2.0, "max": 3.0}, **over}
+        (tmp_path / f"run_info_{tag}.json").write_text(json.dumps(info))
+
+    part("a", 3003)
+    part("b", 3005, policy="/other/machine/p.pth")
+    att, st, info = S.load_parts(["b", "a"])                       # any order
+    assert len(att) == 8 and st.empty and info["first_seed"] == 3003 and info["attempts"] == 4
+    assert info["parts"] == ["a", "b"] and info["api_calls"] == 20 and info["api_latency_ms"]["median"] == 3005
+    part("overlap", 3004)
+    part("gap", 3006)
+    part("policy", 3005, policy="q.pth")
+    part("settings", 3005, timeout_step=99)
+    for bad in ("overlap", "gap", "policy", "settings"):
+        with pytest.raises(SystemExit):
+            S.load_parts(["a", bad])
+
+
+def test_the_default_seed_is_a_tuning_seed():
+    """Forgetting --seed must never touch the comparison seeds (3003-3202), as a guide example once did."""
+    text = (ROOT / "sim" / "stop_and_retry.py").read_text(encoding="utf-8")
+    assert '"--seed", type=int, default=9000' in text

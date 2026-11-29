@@ -68,15 +68,18 @@ source ~/sim-env/bin/activate
 export PYTHONPATH= MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
 CK=experiments/results/bc_rnn_can_ph/bc_rnn_can_ph/20261125092839/models/model_epoch_350_low_dim_v15_success_0.68.pth
 
-# 1. pipeline check (tuning seeds 9000+ only, never 3000-3199; about a minute): it must print picks and an API latency
+# 1. pipeline check (tuning seeds 9000+ only, never 3000-3202; about a minute): it must print picks and an API latency
 python sim/stop_and_retry.py --policy "$CK" --attempts 2 --seed 9000 --tag check
 
-# 2. the run: 200 fresh attempts x 4 setups, seeds 3000-3199 (only after the final freeze)
-python sim/stop_and_retry.py --policy "$CK" --attempts 200 --seed 3000 --tag s3000_n200
+# 2. the run: 200 fresh attempts x 4 setups, seeds 3003-3202 (only after the final freeze and the memo is signed;
+#    3000-3002 were used in pipeline checks: E3 fourth dated note)
+python sim/stop_and_retry.py --policy "$CK" --attempts 200 --seed 3003 --tag s3003_n200
 ```
 
 For more speed, run several seed ranges in parallel, each with its own tag. For example, 4 runs of 50 attempts
-with `--seed 3000`, `3050`, `3100` and `3150`. One API serves them all.
+(`--attempts 50`) with `--seed 3003`, `3053`, `3103` and `3153`. One API serves them all. Then give the summary all the
+tags: `python sim/stop_and_retry_summary.py --tag a b c d --out s3003_n200`. It refuses parts that overlap, leave a gap
+or used different settings.
 
 **To show the API really answers 20 times per second**, add `--realtime` to a short run. Without it the simulator
 runs as fast as it can, but it still asks the API at every step. For example:
@@ -86,10 +89,10 @@ It records the API's round-trip time per call.
 **Then the summary (project environment):**
 
 ```bash
-python sim/stop_and_retry_summary.py --tag s3000_n200
+python sim/stop_and_retry_summary.py --tag s3003_n200
 ```
 
-This writes `reports/closed_loop/stop_and_retry_s3000_n200.md` and `.csv`. Raw rows are in
+This writes `reports/closed_loop/stop_and_retry_s3003_n200.md` and `.csv`. Raw rows are in
 `experiments/results/stop_and_retry/`, which is git-ignored.
 
 ## What it measures

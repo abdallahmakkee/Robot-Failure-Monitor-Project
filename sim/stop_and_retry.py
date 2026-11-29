@@ -29,7 +29,7 @@ Nothing is trained or tuned on these attempts: the monitors are frozen (analysis
 Run (step by step, WSL/Linux: sim/STOP_AND_RETRY.md), from the project folder:
     1. API, project environment:   python serving/loop_monitors.py; uvicorn serving.api:app --port 8000
     2. loop, simulator environment:
-       python sim/stop_and_retry.py --policy <checkpoint.pth> --attempts 200 --seed 3000
+       python sim/stop_and_retry.py --policy <checkpoint.pth> --attempts 200 --seed 3003
        python sim/stop_and_retry.py --replay 5        stand-in policy: replays recorded Can attempts from their
                                                       saved start states (pipeline check only, no checkpoint)
 Outputs: experiments/results/stop_and_retry/attempts_<tag>.csv (one row per attempt and setup) and
@@ -400,7 +400,8 @@ def main():
     ap.add_argument("--policy", help="trained policy checkpoint (.pth)")
     ap.add_argument("--replay", type=int, help="stand-in: replay this many recorded Can attempts (pipeline check)")
     ap.add_argument("--attempts", type=int, default=100)
-    ap.add_argument("--seed", type=int, default=3000, help="first seed; attempt i uses seed + i (same for every setup)")
+    ap.add_argument("--seed", type=int, default=9000, help="first seed; attempt i uses seed + i (same for every setup). "
+                    "9000 and up: pipeline checks (the default); 3003-3202: the comparison run only")
     ap.add_argument("--setups", nargs="*", default=list(SETUPS), choices=SETUPS)
     ap.add_argument("--api", default="http://127.0.0.1:8000")
     ap.add_argument("--tag", default=None)
