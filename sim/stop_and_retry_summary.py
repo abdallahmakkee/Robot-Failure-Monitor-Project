@@ -55,7 +55,7 @@ def plot_time(tb: pd.DataFrame, path: Path, tag: str) -> None:
         left += tb[c].to_numpy()
     ax.set_xlabel("hours")
     ax.set_title(f"Where the time went, stop-and-retry run {tag}")
-    ax.legend(fontsize=8, loc="lower right")
+    ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2)   # below: never over a bar
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=130)

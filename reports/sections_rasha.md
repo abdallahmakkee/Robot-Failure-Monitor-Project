@@ -68,13 +68,59 @@ Source: `sim/STOP_AND_RETRY.md`, `configs/frozen_model.json`, E3 third note in `
 - **Two faults found and fixed before any comparison:** reading the sensors changed the policy's next observation, so the
   same seed gave different runs; and driving the gripper straight home left the arm stuck at the elbow's joint limit in 3
   to 4 of 18 test stops. The return is now a joint move, which reached home in all 18.
-- **Pipeline check (Nov 29, seeds 9000-9019, tuning seeds, compares nothing), with Abdallah's reset fix:** our policy
-  picks 16 of 20 with no monitor (6 of 20 before the fix). 13 stops on 5 seeds (all timeout stops), all reached home, no
-  time limit hit; stop time median 2.9 s (1.4 to 3.85 s); API 4.7 ms median, 23.1 ms at the 99th percentile (limit 50 ms).
-  **Provisional, and it replaces the earlier 2.1 s**, which was measured before the fix.
+- **Pipeline check before the run (Nov 29, seeds 9000-9019, tuning seeds, compares nothing), with Abdallah's reset fix:**
+  our policy picks 16 of 20 with no monitor (6 of 20 before the fix).
 
-*TODO after the Task 08 run:* picks per hour per setup with paired intervals, false alarms with every detection, the
-final median stop time, the case studies. The setup with the most picks per hour is stated first, whichever it is.
+### Results (Task 08 run)
+
+Source: `reports/closed_loop/stop_and_retry_s3003_n200.md` and `.csv`; plot `stop_and_retry_s3003_n200_time.png`. Run once
+on Nov 29: fresh seeds 3003-3202, 200 attempts per setup, no disturbance. Windows 11, Python 3.12, same simulator package
+versions as the team's (theirs: WSL, Python 3.10). Seeds 3000-3002 were dropped before the run: pipeline checks had used them.
+
+- **No monitor, R11 and M2_rf tie for the most picks per hour, because neither monitor ever raised an alarm.** This is not
+  a win for the monitors: without an alarm they are the same as no monitor.
+
+| Setup | Picks | Picks per hour (95% interval) | Minus no monitor (95% interval) | Failures stopped | False alarms |
+|---|---|---|---|---|---|
+| No monitor | 177 of 200 | 180.0 (134.9 to 257.4) | - | - | - |
+| R11 (headline) | 177 of 200 | 180.0 (134.9 to 257.4) | 0.0 (0.0 to 0.0) | 0 of 23 | 0 of 177 |
+| M2_rf, full sensors | 177 of 200 | 180.0 (134.9 to 257.4) | 0.0 (0.0 to 0.0) | 0 of 23 | 0 of 177 |
+| Timeout, step 131 | 177 of 200 | 171.9 (125.7 to 245.1) | -8.1 (-27.8 to +10.0) | 23 of 23 | 12 of 177 (6.8%) |
+
+- **The timeout is not clearly different.** It stopped every failure, but a retry rescued only 1 of the 23, and one
+  attempt that would have picked was lost after three stops. Retries start from the scene as it is (the can is not put
+  back), and 22 of the 23 failures failed all three tries.
+- **The earlier extra (`reports/closed_loop/RESULT.md`) is a different test:** there the monitors were re-fitted on our
+  policy, and an alarm started the next attempt with a new scene.
+- **Stop time, measured:** median 1.9 s (95th percentile 3.35 s, longest 3.75 s) over 81 stops, no time limit hit. It
+  replaces the provisional 2.9 s and the earlier 2.1 s. All 81 are timeout stops at step 131; a stop at step 45 was
+  not measured in this run.
+- **API:** 58,784 calls, median 4.2 ms, 99th percentile 19.8 ms, longest 170.7 ms (20 steps per second leave 50 ms, so the
+  longest call was too slow). The run was not paced in real time.
+
+### Why no alarm? (checks made after the run, on development recordings and tuning seeds only)
+
+Source: `reports/closed_loop/why_no_alarm.md` and `.csv`; code `sim/why_no_alarm.py`. These checks explain the result and
+change nothing in it.
+
+- **The loop can raise alarms.** 32 development recordings (16 per monitor, half of which should alarm) were replayed
+  through the live loop and the API: all 32 decisions equal the offline ones. A replay is not exact (M2_rf risks moved by
+  up to 0.12), likely because the arm controller's inner state is not recorded. R11 reads only commands, matching to three
+  decimals.
+- **Sensors.** With the recorded state restored, the simulator's sensors reproduce the recorded readings; the can-to-gripper
+  offset, which a restored state does not hold, follows one formula in the recordings and in the loop. During a run
+  the loop reads slightly older values than the recordings hold; on seeds 9000-9019, fresh values change the M2_rf risk
+  by at most 0.0024 and no decision.
+- **Our policy moves unlike the training data.** On seeds 9000-9019 R11's score is 0.01 to 0.08 (threshold 0.41), while 95%
+  of the 960 development recordings score above 0.13: our policy's commands are much smoother.
+- **M2_rf does not separate these failures.** Its first-try risks are 0.59 to 0.82 (threshold 0.81): no alarm on the 4
+  failures (0.63 to 0.79), one false alarm among the 16 successes.
+- **Reading.** The frozen monitors did not transfer from the dataset's policies to ours, as a development-data monitor
+  already had not on Nov 27 (analysis plan, E3 first note). It does not show that early warning fails on the policies the
+  monitors were built for. No threshold is changed after seeing this.
+
+*TODO:* Christia's rerun of seeds 3003-3022 on WSL; E16 with the final stop time; the imperfect-sensor runs; the case
+studies. The run had no monitor alarms, so lead time can only come from the development recordings.
 
 ## Dashboard
 
