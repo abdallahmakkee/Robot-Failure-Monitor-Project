@@ -15,7 +15,7 @@ What it answers (E15):
        random forest (the memo's choice with full sensors) at 2.25 s; LR and GBT are reported too.
     3. Case studies: the 5 most confident missed failures and the 5 most confident false alarms of the chosen
        full-sensor model at 2.25 s, with their risk at every prediction time (risk curves). The sensors behind
-       each alarm are a TODO (needs per-attempt explanations).
+       each alarm are in scripts/e15_case_explanations.py (reports/e15/case_explanations.md).
 Gate (E15): the automatic types are trusted only if Rasha's replay check agrees on at least 27 of 30. Until her
 check is in, every number here is labelled provisional.
 

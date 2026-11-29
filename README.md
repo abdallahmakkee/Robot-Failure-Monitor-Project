@@ -171,8 +171,17 @@ Source: `reports/e15/RESULT.md`.
 - **Case studies** (RF, full sensors, 2.25 s; `reports/e15/cases.csv`). The 5 most confident missed failures are all drops:
   their risk falls from about 0.6 at 0.75 s to about 0.03 at 2.25 s, as the can is lifted and the attempt looks fine. The
   5 most confident false alarms are successes that looked like failures from early on (risk 0.9 or more by 2.25 s).
+- **The sensors behind each case** (`scripts/e15_case_explanations.py`, `reports/e15/case_explanations.md`). Each case
+  was rescored by its own held-out fold model, rebuilt from task 02's saved settings (all 10 scores match `cases.csv`),
+  and the score was split into per-feature path contributions (base rate + contributions = score). In all 10 cases the
+  camera's can position carries most of the decision (0.29 to 0.41 of the 0.40 to 0.48 move away from the base rate),
+  almost all of it the can's height. The 5 missed drops: the can was already 0.19 to 0.33 m up at 2.25 s, so the model
+  saw a lifted can and said "fine"; the drop came later. The 5 false alarms: the can had not moved at 2.25 s (height
+  change under 0.01 m), the hand was still 5 to 17 cm from it and the gripper command was still "open"; these were slow
+  successes that grasped late. So at 2.25 s the full-sensor monitor works mainly as a "has the can been lifted yet"
+  check: it misses drops that happen after a good lift and flags slow but correct grasps.
 
-*TODO:* the sensors behind each case-study alarm; whether warnings come early enough to stop in
+*TODO:* whether warnings come early enough to stop in
 time with the stop time from the Task 08 run (E16 with Rasha's 2.1 s: R11 stops 56% of the drops it catches, about
 1 in 10 of all drops, see section 6); the same analysis on the lockbox.
 
@@ -200,7 +209,7 @@ time with the stop time from the Task 08 run (E16 with Rasha's 2.1 s: R11 stops 
    A false alarm costs about 11 s, a missed failure about 109 s, and too many alarms get ignored, so the operating point
    is set by false alarms per hour, not by accuracy. *TODO:* the deployment-bar verdict and what it means for a real cell.
 4. **Explainability.** Each alarm shows the sensors that drove it (per-feature contributions), so an operator or integrator
-   can check whether the reason makes physical sense. *TODO:* case studies from section 7.
+   can check whether the reason makes physical sense. The section 7 case studies show the reasons do make physical sense but also show the monitor's limit: every confident miss and false alarm comes down to whether the can was off the table at 2.25 s (`reports/e15/case_explanations.md`). An operator seeing "can not lifted yet" as the reason can tell a slow grasp from a real failure, which is the point of showing it.
 5. **Checking our own results.** Two scripts that should agree are checked against each other on every run. On Nov 26 this
    caught a bug: the adaptive monitor (task 03) set its alarm threshold on differently calibrated risks than the ones it was
    applied to, so its cheap-sensor monitor raised false alarms on 1.5% of successes instead of about 7%. That inflated the
