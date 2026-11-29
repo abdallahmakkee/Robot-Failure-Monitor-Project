@@ -8,9 +8,10 @@ Run (project environment, from the project folder):
 What it shows for a real-arm attempt (development data until the lockbox opens on Dec 1):
     - the top and front camera videos, played together;
     - the ML risk at each check (the frozen model: one check at 5 s; the held-out scores: 2, 4, 5, 6 and 8 s) with
-      its alarm threshold (10% false alarms), filling in as the video plays; the best rule's alarms (R1, given the task) on the same timeline;
+      its alarm threshold (10% false alarms), filling in as the video plays; the best rule's alarms
+      (R1, given the task) on the same timeline;
     - the alarm moment for each, and the true outcome when the video ends;
-    - the sensors behind the ML alarm (the features that raised the risk most, from the model itself).
+    - the sensors that raised the ML risk most (from the model itself); the heading says whether there was an alarm.
 ML risk source: the deployed model through the API (readings streamed step by step, as the robot would), or the
 evaluation's held-out scores (the model had never seen the attempt's policy). See dashboard/README.md.
 """
@@ -48,6 +49,7 @@ def player_html(info: dict, top: bytes | None, front: bytes | None) -> str:
     return """
 <style>
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1f2328}
+  #wrap{max-width:1200px}                          /* bounds the videos' and the chart's height: see HEIGHT */
   .row{display:flex;gap:10px}.v{flex:1;position:relative}.cap{font-size:12px;color:#57606a;margin:2px 0}
   video{width:100%;border-radius:6px;background:#000}
   .novid{height:200px;border:1px dashed #bbb;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#888}
@@ -59,13 +61,14 @@ def player_html(info: dict, top: bytes | None, front: bytes | None) -> str:
   #ruleban{background:#fff8c5;color:#7d4e00;border:1px solid #d4a72c66}
   #outban{font-size:15px}
   .ok{background:#dafbe1;color:#116329;border:1px solid #4ac26b66}.bad{background:#ffebe9;color:#a40e26;border:1px solid #ff818266}
+  #chart{display:block;width:100%;max-height:320px}
   svg text{font-size:13px;fill:#57606a}
 </style>
-<div class="row">""" + videos + """</div>
+<div id="wrap"><div class="row">""" + videos + """</div>
 <div class="bar"><button id="play">&#9654; Play</button><button id="restart">&#8634; Restart</button>
   <span id="clock">0.0 s</span>
   <span id="mlban" class="ban"></span><span id="ruleban" class="ban"></span><span id="outban" class="ban"></span></div>
-<svg id="chart" viewBox="0 0 700 255" width="100%"></svg>
+<svg id="chart" viewBox="0 0 700 255" preserveAspectRatio="xMinYMin meet"></svg></div>
 <script>
 const I = """ + payload + """;
 const vTop = document.getElementById('top'), vFront = document.getElementById('front');
@@ -137,6 +140,20 @@ requestAnimationFrame(draw);
 </script>"""
 
 
+HEIGHT = {"video": 760, "none": 620}               # px: the player at its full width; narrower needs less
+
+
+def sensors_heading(t_show: int | None, t_exp: int | None, alarmed: bool) -> str:
+    """Says whether there was an alarm, and the check the table explains."""
+    if t_show is None:
+        return "Sensors behind the ML risk"
+    if not alarmed:
+        return f"Sensors that raised the risk most at {t_show} s (no alarm)"
+    if t_show == t_exp:
+        return f"Sensors behind the ML alarm at {t_show} s"
+    return f"Sensors that raised the risk most at {t_show} s"
+
+
 # ================================================================ page
 st.title("Robot failure monitor")
 st.caption("Early failure warnings for robot pick-and-place: the risk rises, the alarm fires, the robot can stop "
@@ -150,7 +167,7 @@ if source == "Made-up example":
     info = D.made_up()
     info.update(ml_label="ML risk (made-up numbers)", rule_label="Best rule's alarms (made-up)")
     st.info("Made-up numbers to check the page. No data or API is used.")
-    components.html(player_html(info, None, None), height=520)
+    components.html(player_html(info, None, None), height=HEIGHT["none"], scrolling=True)
     st.subheader("Sensors behind the ML alarm (made-up)")
     st.dataframe(info["sensors"].rename(columns={"plain": "sensor", "push": "raised the risk by"}),
                  hide_index=True, use_container_width=True)
@@ -204,12 +221,14 @@ info = {"ml": ml, "rule": ho["rule"], "ml_first_alarm": ml_first, "rule_first_al
 with st.spinner("Preparing the videos..."):
     top, front = (D.clip(ep, v) for v in ("top", "front"))
 components.html(player_html(info, top.read_bytes() if top else None, front.read_bytes() if front else None),
-                height=620 if top else 520)
+                height=HEIGHT["video" if top else "none"], scrolling=True)
 
-st.subheader("Sensors behind the ML alarm")
 t_exp = int(ml_first) if ml_first is not None else max(c["t"] for c in ml) if ml else None
 t_show = D.deployed_check(t_exp) if t_exp is not None else None
-if t_show is None or row.seconds < t_show:
+if t_show is not None and row.seconds < t_show:
+    t_show = None
+st.subheader(sensors_heading(t_show, t_exp, ml_first is not None))
+if t_show is None:
     st.write("The attempt ended before the deployed model's check, so there is no risk to explain.")
 else:
     t_exp = int(t_exp)

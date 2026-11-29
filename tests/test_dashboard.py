@@ -18,13 +18,13 @@ HAVE_MODEL = (ROOT / "serving" / "artifacts" / "armnetbench.joblib").exists() or
     (ROOT / "models" / "final_armnetbench_cheap.joblib").exists()       # the frozen model (serving.monitor.load_frozen)
 
 
-def player():
-    """Import the page's player without running the Streamlit page."""
+def player(name: str = "player_html"):
+    """Import one of the page's functions without running the Streamlit page."""
     src = (ROOT / "dashboard" / "app.py").read_text(encoding="utf-8")
     body = src[src.index("def player_html"):src.index("# ================================================================ page")]
     ns = {"base64": __import__("base64"), "json": json}
     exec("from __future__ import annotations\n" + body, ns)   # noqa: S102
-    return ns["player_html"]
+    return ns[name]
 
 
 def test_made_up_attempt_is_consistent():
@@ -121,3 +121,11 @@ def test_top_sensors_add_up_with_the_model_risk():
     assert abs(1 / (1 + np.exp(-contrib.sum())) - p) < 1e-6
     top = D.top_sensors(ep, t)
     assert len(top) == 5 and (top.push.diff().dropna() <= 0).all()
+
+
+def test_the_sensors_heading_never_claims_an_alarm_that_did_not_happen():
+    h = player("sensors_heading")
+    assert h(5, 5, True) == "Sensors behind the ML alarm at 5 s"
+    assert h(5, 5, False) == h(5, 8, False) == "Sensors that raised the risk most at 5 s (no alarm)"
+    assert h(5, 6, True) == "Sensors that raised the risk most at 5 s"     # held-out alarm at 6 s, model checked at 5 s
+    assert "alarm" not in h(None, None, False)

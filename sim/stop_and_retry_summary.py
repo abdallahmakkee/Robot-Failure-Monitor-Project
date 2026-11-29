@@ -11,6 +11,7 @@ reports/closed_loop/stop_and_retry_<tag>.csv and .md:
     - measured stop time: hold until still + return home, in simulated seconds (median, 95th percentile, max), and
       the API's round trip per step.
 Usage: python sim/stop_and_retry_summary.py --tag <tag>
+       python sim/stop_and_retry_summary.py --tag <tag> <tag> ... --out <name>      # one run made in several parts
 """
 from __future__ import annotations
 
@@ -61,13 +62,51 @@ def plot_time(tb: pd.DataFrame, path: Path, tag: str) -> None:
     plt.close(fig)
 
 
+SAME = ("setups", "timeout_step", "reset_seconds", "hz", "horizon", "max_retries", "realtime",
+        "disturbances_sha256", "disturbances_frozen")
+
+
+def load_parts(tags: list[str]) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """The attempts, stops and run info of a run made in one or several parts (tags). Parts must have the same settings
+    and cover consecutive seeds without overlap. Over several parts the API times cannot be pooled (only their
+    quantiles are saved), so the slowest part's are given; minutes are summed."""
+    infos = [json.loads((RUNS / f"run_info_{t}.json").read_text(encoding="utf-8")) for t in tags]
+    order = np.argsort([i["first_seed"] for i in infos])
+    tags, infos = [tags[k] for k in order], [infos[k] for k in order]
+    for t, a, b in zip(tags[1:], infos, infos[1:]):
+        if a["first_seed"] + a["attempts"] != b["first_seed"]:
+            raise SystemExit(f"{t}: seeds must follow the part before without a gap or overlap")
+    for t, i in zip(tags, infos):
+        bad = [k for k in SAME if i.get(k) != infos[0].get(k)]
+        if Path(i["policy"]).name != Path(infos[0]["policy"]).name:
+            bad.append("policy")
+        if bad:
+            raise SystemExit(f"{t}: different {', '.join(bad)} from {tags[0]}; not one run")
+    att = pd.concat([pd.read_csv(RUNS / f"attempts_{t}.csv") for t in tags], ignore_index=True)
+    for s, d in att.groupby("setup"):
+        want = sum(i["attempts"] for i in infos)
+        if len(d) != want or d.seed.nunique() != want:
+            raise SystemExit(f"{s}: {d.seed.nunique()} seeds in {len(d)} rows, expected {want} of each")
+    files = [RUNS / f"stops_{t}.csv" for t in tags]
+    stops = [pd.read_csv(f) for f in files if f.exists()]
+    st = pd.concat(stops, ignore_index=True) if stops else pd.DataFrame()
+    lat = [i["api_latency_ms"] for i in infos if i.get("api_latency_ms")]
+    info = {**infos[0], "attempts": sum(i["attempts"] for i in infos),
+            "api_calls": sum(i.get("api_calls", 0) for i in infos),
+            "minutes": round(sum(i["minutes"] for i in infos), 1), "parts": tags,
+            "api_latency_ms": {k: max(x[k] for x in lat) for k in lat[0]} if lat else None}
+    return att, st, info
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", required=True)
-    tag = ap.parse_args().tag
-    att = pd.read_csv(RUNS / f"attempts_{tag}.csv")
-    st = pd.read_csv(RUNS / f"stops_{tag}.csv") if (RUNS / f"stops_{tag}.csv").exists() else pd.DataFrame()
-    info = json.loads((RUNS / f"run_info_{tag}.json").read_text(encoding="utf-8"))
+    ap.add_argument("--tag", required=True, nargs="+", help="one tag, or the tags of a run made in several parts")
+    ap.add_argument("--out", help="name of the summary (needed with several tags)")
+    a = ap.parse_args()
+    if len(a.tag) > 1 and not a.out:
+        ap.error("several tags need --out")
+    tag = a.out or a.tag[0]
+    att, st, info = load_parts(a.tag)
     seeds = np.sort(att.seed.unique())
     rng = np.random.default_rng(SEED)
     boots = [rng.choice(seeds, len(seeds)) for _ in range(N_BOOT)]
@@ -136,7 +175,8 @@ def main():
     if info.get("api_latency_ms"):
         lat = info["api_latency_ms"]
         text.append(f"\n\nAPI round trip per step ({info['api_calls']} calls): median {lat['median']:.1f} ms, "
-                    f"99th percentile {lat['p99']:.1f} ms, max {lat['max']:.1f} ms (20 Hz leaves 50 ms per step).")
+                    f"99th percentile {lat['p99']:.1f} ms, max {lat['max']:.1f} ms (20 Hz leaves 50 ms per step)."
+                    + (" Each is the slowest part's." if len(info["parts"]) > 1 else ""))
     OUT.mkdir(parents=True, exist_ok=True)
     table.to_csv(OUT / f"stop_and_retry_{tag}.csv", index=False, float_format="%.3f")
     (OUT / f"stop_and_retry_{tag}.md").write_text("\n".join(text) + "\n", encoding="utf-8")

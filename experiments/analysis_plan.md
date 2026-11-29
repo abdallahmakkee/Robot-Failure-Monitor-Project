@@ -140,6 +140,19 @@ change it after that experiment has produced numbers. Cost weights and the deplo
   - Everything else as in the second note: outcome, reporting rule (false alarms with every detection; the setup
     with the most picks per hour stated first and plainly).
 
+- **Fourth dated note, Nov 29 (Rasha; agreed by Christia, Abdallah to confirm by approving the PR that adds this note),
+  changes only the third note's seeds. Written before any comparison run.**
+  - *Attempts:* seeds **3003-3202** (200 attempts per setup, the same seeds for every setup) instead of 3000-3199.
+  - *Why:* seeds 3000-3002 are no longer fresh. `sim/STOP_AND_RETRY.md` gave seed 3000 as the pipeline-check example,
+    so Abdallah's checks of Nov 28 ran all four setups on 3000-3001 (tag `check`) and 3000-3002 (tag `realtime`), with
+    picks per hour (commit 09f1489, branch `abdallah/loop-reset-fix`, not on main). They used the cheap logistic
+    regression, which is no longer a setup. They are dropped and not reported; that
+    commit's before/after picks for the reset fix are on the tuning seeds 9000-9019.
+  - *Correction to the third note:* it says the only earlier runs were "pipeline checks on seeds below 3000". Besides
+    3000-3002 above, the pipeline checks Rasha reports are on 9000-9019.
+  - *From now on:* pipeline checks use seeds 9000 and up only (the guide and the script's default seed are changed).
+  - Setups, settings, number of attempts, outcome and reporting rule are unchanged.
+
 ## Secondary experiments
 
 ### E4. Within-policy upper bound
