@@ -1,0 +1,1578 @@
+{
+ "mode": "dry_run",
+ "run_on": "2026-11-29 22:06",
+ "git_commit": "2dc619d13944eac0ac32071e67f5feb848e75db9",
+ "branch": "main",
+ "uncommitted_changes": false,
+ "preflight_problems": [],
+ "rules": {
+  "armnetbench/cheap": {
+   "rule": "R1",
+   "dataset": "armnetbench",
+   "tier": "cheap",
+   "params": {
+    "stat": "min_last_0.5s"
+   },
+   "thresholds": {
+    "pooled": {
+     "fa05": -0.9036144316196442,
+     "fa10": -1.1044176816940308,
+     "fa20": -1.3721553087234497,
+     "bar": -0.7767769694328308
+    },
+    "Insert the colourful ring into the central wooden peg": {
+     "fa05": -1.2278308272361755,
+     "fa10": -3.4788541197776794,
+     "fa20": -5.4911322593688965,
+     "bar": -0.8185539245605469
+    },
+    "Insert the missing tool into the empty slot on the toolbox": {
+     "fa05": -3.649385988712311,
+     "fa10": -5.798089981079102,
+     "fa20": -5.798089981079102,
+     "bar": 0.24965894222259521
+    },
+    "Put the eye drops into the basket": {
+     "fa05": -0.7697456777095795,
+     "fa10": -0.7697456777095795,
+     "fa20": -1.1713520884513855,
+     "bar": 0.2637215256690979
+    },
+    "Put the eye drops on the shelf": {
+     "fa05": -1.0040160715579987,
+     "fa10": -1.1713520884513855,
+     "fa20": -3.3467202186584473,
+     "bar": 0.06291836500167847
+    },
+    "Remove the power cable from cable holder": {
+     "fa05": 0.06291836500167847,
+     "fa10": -0.9705488383769989,
+     "fa20": -1.070950448513031,
+     "bar": 0.06291836500167847
+    },
+    "Remove the small middle tool (3/8 Extension Bar 75mm) from the toolbox": {
+     "fa05": -3.0927696228027344,
+     "fa10": -4.126875877380371,
+     "fa20": -4.195088624954224,
+     "bar": -3.0927696228027344
+    },
+    "Stack the colouful blocks on top of each other": {
+     "fa05": -6.855388641357422,
+     "fa10": -11.80081844329834,
+     "fa20": -12.58526611328125,
+     "bar": -1.4556617736816406
+    }
+   },
+   "direction": "as defined",
+   "validation_detection": 0.383756345177665,
+   "per_task": true,
+   "n_dev": 1345
+  },
+  "robomimic/cheap": {
+   "rule": "R11",
+   "dataset": "robomimic",
+   "tier": "cheap",
+   "params": {
+    "part": "arm",
+    "order": 1,
+    "last": 20
+   },
+   "thresholds": {
+    "pooled": {
+     "fa05": 0.4082353886255684,
+     "fa10": 0.35250763267589114,
+     "fa20": 0.2929567510727793,
+     "bar": 0.4882486316530654
+    }
+   },
+   "direction": "as defined",
+   "validation_detection": 0.3251318101933216,
+   "per_task": false,
+   "n_dev": 960,
+   "matches_frozen_entry": true
+  },
+  "robomimic/full": {
+   "rule": "R5",
+   "dataset": "robomimic",
+   "tier": "full",
+   "params": {
+    "stat": "last"
+   },
+   "thresholds": {
+    "pooled": {
+     "fa05": 0.07264206194848827,
+     "fa10": 0.056699310988514454,
+     "fa20": 0.04769316966136408,
+     "bar": 0.1050757227277822
+    }
+   },
+   "direction": "as defined",
+   "validation_detection": 0.37609841827768015,
+   "per_task": false,
+   "n_dev": 960
+  }
+ },
+ "E1": {
+  "policies": [
+   "act",
+   "diffusion",
+   "pi0",
+   "pi0.5",
+   "smolvla"
+  ],
+  "n_attempts_before_5s_filter": 1346,
+  "monitors": [
+   {
+    "monitor": "M3_gbt_grip",
+    "n": 1345,
+    "n_failures": 985,
+    "n_successes": 360,
+    "roc_auc": 0.9663959390862944,
+    "tracking_share": 0.0,
+    "operating_point": "fa10",
+    "detection": 0.6791878172588832,
+    "detection_ci": [
+     0.6506614757807062,
+     0.7093504651620683
+    ],
+    "false_alarm_rate": 0.005555555555555556,
+    "false_alarm_ci": [
+     0.0,
+     0.01408550171082995
+    ],
+    "detection_fa05": 0.5370558375634518,
+    "false_alarm_rate_fa05": 0.002777777777777778,
+    "detection_fa10": 0.6791878172588832,
+    "false_alarm_rate_fa10": 0.005555555555555556,
+    "detection_fa20": 0.766497461928934,
+    "false_alarm_rate_fa20": 0.011111111111111112,
+    "detection_bar": 0.32588832487309644,
+    "false_alarm_rate_bar": 0.0,
+    "precision_at_5pct": 0.8654903510978547,
+    "precision_at_10pct": 0.9314305603898363,
+    "precision_at_20pct": 0.9683177870697973
+   },
+   {
+    "monitor": "R1",
+    "n": 1345,
+    "n_failures": 985,
+    "n_successes": 360,
+    "roc_auc": 0.6204117315284828,
+    "tracking_share": 0.0,
+    "operating_point": "fa10",
+    "detection": 0.383756345177665,
+    "detection_ci": [
+     0.35446391612452816,
+     0.41514961162200426
+    ],
+    "false_alarm_rate": 0.06944444444444445,
+    "false_alarm_ci": [
+     0.04494159675076339,
+     0.09472747331851897
+    ],
+    "detection_fa05": 0.2781725888324873,
+    "false_alarm_rate_fa05": 0.025,
+    "detection_fa10": 0.383756345177665,
+    "false_alarm_rate_fa10": 0.06944444444444445,
+    "detection_fa20": 0.5126903553299492,
+    "false_alarm_rate_fa20": 0.15833333333333333,
+    "detection_bar": 0.027411167512690356,
+    "false_alarm_rate_bar": 0.002777777777777778,
+    "precision_at_5pct": 0.2253147999437044,
+    "precision_at_10pct": 0.38042521071832935,
+    "precision_at_20pct": 0.5801006053371984
+   }
+  ],
+  "paired": {
+   "comparison": "M3_gbt_grip - R1",
+   "difference": 0.2954314720812182,
+   "ci": [
+    0.26246850765070057,
+    0.3243526340176789
+   ],
+   "verdict": "M3_gbt_grip clearly beats R1"
+  },
+  "delong": {
+   "auc_a": 0.9663959390862944,
+   "auc_b": 0.6204117315284828,
+   "difference": 0.34598420755781156,
+   "z": 21.416488116929994,
+   "p": 9.379973380677325e-102
+  },
+  "per_policy": [
+   {
+    "policy": "act",
+    "monitor": "M3_gbt_grip",
+    "n": 320,
+    "n_failures": 254,
+    "detection": 0.7401574803149606,
+    "false_alarm_rate": 0.0
+   },
+   {
+    "policy": "act",
+    "monitor": "R1",
+    "n": 320,
+    "n_failures": 254,
+    "detection": 0.4094488188976378,
+    "false_alarm_rate": 0.045454545454545456
+   },
+   {
+    "policy": "diffusion",
+    "monitor": "M3_gbt_grip",
+    "n": 237,
+    "n_failures": 184,
+    "detection": 0.717391304347826,
+    "false_alarm_rate": 0.0
+   },
+   {
+    "policy": "diffusion",
+    "monitor": "R1",
+    "n": 237,
+    "n_failures": 184,
+    "detection": 0.3695652173913043,
+    "false_alarm_rate": 0.09433962264150944
+   },
+   {
+    "policy": "pi0",
+    "monitor": "M3_gbt_grip",
+    "n": 234,
+    "n_failures": 147,
+    "detection": 0.564625850340136,
+    "false_alarm_rate": 0.011494252873563218
+   },
+   {
+    "policy": "pi0",
+    "monitor": "R1",
+    "n": 234,
+    "n_failures": 147,
+    "detection": 0.21768707482993196,
+    "false_alarm_rate": 0.08045977011494253
+   },
+   {
+    "policy": "pi0.5",
+    "monitor": "M3_gbt_grip",
+    "n": 235,
+    "n_failures": 126,
+    "detection": 0.47619047619047616,
+    "false_alarm_rate": 0.0
+   },
+   {
+    "policy": "pi0.5",
+    "monitor": "R1",
+    "n": 235,
+    "n_failures": 126,
+    "detection": 0.21428571428571427,
+    "false_alarm_rate": 0.08256880733944955
+   },
+   {
+    "policy": "smolvla",
+    "monitor": "M3_gbt_grip",
+    "n": 319,
+    "n_failures": 274,
+    "detection": 0.7518248175182481,
+    "false_alarm_rate": 0.022222222222222223
+   },
+   {
+    "policy": "smolvla",
+    "monitor": "R1",
+    "n": 319,
+    "n_failures": 274,
+    "detection": 0.5364963503649635,
+    "false_alarm_rate": 0.022222222222222223
+   }
+  ],
+  "not_reported": "the plan's secondary panel at 2, 4, 6 and 8 s: the frozen model checks at 5 s only, so other times would need models that were never frozen"
+ },
+ "E2": {
+  "A": {
+   "checkpoints": [
+    7,
+    9
+   ],
+   "label": "dry-run stand-in, dev checkpoints (7, 9)",
+   "n_attempts_before_2.25s_filter": 480,
+   "monitors": [
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "n": 480,
+     "n_failures": 357,
+     "n_successes": 123,
+     "roc_auc": 0.7779599644735943,
+     "tracking_share": 0.0,
+     "operating_point": "fa05",
+     "detection": 0.27450980392156865,
+     "detection_ci": [
+      0.23033149259448418,
+      0.319212006836633
+     ],
+     "false_alarm_rate": 0.07317073170731707,
+     "false_alarm_ci": [
+      0.028566362715298884,
+      0.11965811965811966
+     ],
+     "detection_fa05": 0.27450980392156865,
+     "false_alarm_rate_fa05": 0.07317073170731707,
+     "detection_fa10": 0.4649859943977591,
+     "false_alarm_rate_fa10": 0.12195121951219512,
+     "detection_fa20": 0.6582633053221288,
+     "false_alarm_rate_fa20": 0.25203252032520324,
+     "detection_bar": 0.09243697478991597,
+     "false_alarm_rate_bar": 0.024390243902439025,
+     "precision_at_5pct": 0.16489514507325484,
+     "precision_at_10pct": 0.29420809841107126,
+     "precision_at_20pct": 0.48397976391231035
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "n": 480,
+     "n_failures": 357,
+     "n_successes": 123,
+     "roc_auc": 0.9178793468606955,
+     "tracking_share": 1.0,
+     "operating_point": "fa05",
+     "detection": 0.4789915966386555,
+     "detection_ci": [
+      0.42935835351089585,
+      0.5285714285714286
+     ],
+     "false_alarm_rate": 0.04065040650406504,
+     "false_alarm_ci": [
+      0.00892659608091024,
+      0.078125
+     ],
+     "detection_fa05": 0.4789915966386555,
+     "false_alarm_rate_fa05": 0.04065040650406504,
+     "detection_fa10": 0.6974789915966386,
+     "false_alarm_rate_fa10": 0.07317073170731707,
+     "detection_fa20": 0.9131652661064426,
+     "false_alarm_rate_fa20": 0.24390243902439024,
+     "detection_bar": 0.20168067226890757,
+     "false_alarm_rate_bar": 0.0,
+     "precision_at_5pct": 0.3827800829875519,
+     "precision_at_10pct": 0.566957787481805,
+     "precision_at_20pct": 0.7465658609306783
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "n": 480,
+     "n_failures": 357,
+     "n_successes": 123,
+     "roc_auc": 0.6605406390198356,
+     "tracking_share": 1.0,
+     "operating_point": "fa05",
+     "detection": 0.33613445378151263,
+     "detection_ci": [
+      0.29031803725579286,
+      0.38270911973425936
+     ],
+     "false_alarm_rate": 0.08130081300813008,
+     "false_alarm_ci": [
+      0.03359955552468921,
+      0.13640983000739093
+     ],
+     "detection_fa05": 0.33613445378151263,
+     "false_alarm_rate_fa05": 0.08130081300813008,
+     "detection_fa10": 0.4425770308123249,
+     "false_alarm_rate_fa10": 0.15447154471544716,
+     "detection_fa20": 0.5490196078431373,
+     "false_alarm_rate_fa20": 0.2764227642276423,
+     "detection_bar": 0.24089635854341737,
+     "false_alarm_rate_bar": 0.024390243902439025,
+     "precision_at_5pct": 0.17871413003995645,
+     "precision_at_10pct": 0.31477927063339733,
+     "precision_at_20pct": 0.5082644628099174
+    }
+   ],
+   "paired_ml_vs_rule": {
+    "comparison": "M2_rf (full, deployed) - R5 (full, best rule)",
+    "difference": 0.14285714285714285,
+    "ci": [
+     0.0952348602484472,
+     0.1904895666131621
+    ],
+    "verdict": "M2_rf (full, deployed) clearly beats R5 (full, best rule)"
+   },
+   "delong_ml_vs_rule": {
+    "auc_a": 0.9178793468606955,
+    "auc_b": 0.6605406390198356,
+    "difference": 0.2573387078408599,
+    "z": 10.77093908037181,
+    "p": 4.721604733604705e-27
+   },
+   "not_reported": "the cheap-sensor ML model and the adaptive monitor A5: the memo deploys R11 there and the chosen cheap ML model (M5_sequence) was not frozen (team decision, Nov 28); the chosen A5 budget was 0, i.e. cheap sensors only"
+  },
+  "B": {
+   "checkpoints": [
+    10,
+    12
+   ],
+   "label": "dry-run stand-in, dev checkpoints (10, 12)",
+   "n_attempts_before_2.25s_filter": 480,
+   "monitors": [
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "n": 480,
+     "n_failures": 212,
+     "n_successes": 268,
+     "roc_auc": 0.8434067868206139,
+     "tracking_share": 0.0,
+     "operating_point": "fa05",
+     "detection": 0.41037735849056606,
+     "detection_ci": [
+      0.34232649735162296,
+      0.4770694328607173
+     ],
+     "false_alarm_rate": 0.03731343283582089,
+     "false_alarm_ci": [
+      0.018047306652174477,
+      0.05983709273182957
+     ],
+     "detection_fa05": 0.41037735849056606,
+     "false_alarm_rate_fa05": 0.03731343283582089,
+     "detection_fa10": 0.5660377358490566,
+     "false_alarm_rate_fa10": 0.08955223880597014,
+     "detection_fa20": 0.7405660377358491,
+     "false_alarm_rate_fa20": 0.17537313432835822,
+     "detection_bar": 0.16981132075471697,
+     "false_alarm_rate_bar": 0.018656716417910446,
+     "precision_at_5pct": 0.3666268318762187,
+     "precision_at_10pct": 0.5499575431644496,
+     "precision_at_20pct": 0.733299786136621
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "n": 480,
+     "n_failures": 212,
+     "n_successes": 268,
+     "roc_auc": 0.9497676710785694,
+     "tracking_share": 1.0,
+     "operating_point": "fa05",
+     "detection": 0.5518867924528302,
+     "detection_ci": [
+      0.4838633954263214,
+      0.6150507309258394
+     ],
+     "false_alarm_rate": 0.011194029850746268,
+     "false_alarm_ci": [
+      0.0,
+      0.025737668222270454
+     ],
+     "detection_fa05": 0.5518867924528302,
+     "false_alarm_rate_fa05": 0.011194029850746268,
+     "detection_fa10": 0.6981132075471698,
+     "false_alarm_rate_fa10": 0.029850746268656716,
+     "detection_fa20": 0.8679245283018868,
+     "false_alarm_rate_fa20": 0.11194029850746269,
+     "detection_bar": 0.33490566037735847,
+     "false_alarm_rate_bar": 0.0,
+     "precision_at_5pct": 0.7218232044198897,
+     "precision_at_10pct": 0.845631067961165,
+     "precision_at_20pct": 0.9249557522123895
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "n": 480,
+     "n_failures": 212,
+     "n_successes": 268,
+     "roc_auc": 0.8028724303013236,
+     "tracking_share": 1.0,
+     "operating_point": "fa05",
+     "detection": 0.44339622641509435,
+     "detection_ci": [
+      0.3796175618746709,
+      0.5126058865757358
+     ],
+     "false_alarm_rate": 0.033582089552238806,
+     "false_alarm_ci": [
+      0.014434032311749495,
+      0.054748461428366965
+     ],
+     "detection_fa05": 0.44339622641509435,
+     "false_alarm_rate_fa05": 0.033582089552238806,
+     "detection_fa10": 0.5471698113207547,
+     "false_alarm_rate_fa10": 0.07462686567164178,
+     "detection_fa20": 0.6509433962264151,
+     "false_alarm_rate_fa20": 0.16417910447761194,
+     "detection_bar": 0.32075471698113206,
+     "false_alarm_rate_bar": 0.018656716417910446,
+     "precision_at_5pct": 0.40999934900071616,
+     "precision_at_10pct": 0.5946558398640355,
+     "precision_at_20pct": 0.7674872044845236
+    }
+   ],
+   "paired_ml_vs_rule": {
+    "comparison": "M2_rf (full, deployed) - R5 (full, best rule)",
+    "difference": 0.10849056603773588,
+    "ci": [
+     0.05580749354005173,
+     0.16216512565196772
+    ],
+    "verdict": "M2_rf (full, deployed) clearly beats R5 (full, best rule)"
+   },
+   "delong_ml_vs_rule": {
+    "auc_a": 0.9497676710785694,
+    "auc_b": 0.8028724303013236,
+    "difference": 0.1468952407772458,
+    "z": 7.518958943480696,
+    "p": 5.5214119123752967e-14
+   },
+   "not_reported": "the cheap-sensor ML model and the adaptive monitor A5: the memo deploys R11 there and the chosen cheap ML model (M5_sequence) was not frozen (team decision, Nov 28); the chosen A5 budget was 0, i.e. cheap sensors only"
+  }
+ },
+ "E17": {
+  "real_arm": {
+   "table": [
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.6686322617033277
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.1,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.6741878172588832
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.2,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.676965595036661
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.05,
+     "saving": 0.644002632073698
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.1,
+     "saving": 0.644002632073698
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.2,
+     "saving": 0.644002632073698
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.5,
+     "saving": 0.644002632073698
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 1.0,
+     "saving": 0.644002632073698
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.05,
+     "saving": 0.6580767061477721
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.1,
+     "saving": 0.6580767061477721
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.2,
+     "saving": 0.6580767061477721
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.5,
+     "saving": 0.6580767061477721
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 1.0,
+     "saving": 0.6580767061477721
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.05,
+     "saving": 0.6686322617033277
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.1,
+     "saving": 0.6686322617033277
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.5,
+     "saving": 0.6686322617033277
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 1.0,
+     "saving": 0.6686322617033277
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.05,
+     "saving": 0.6739100394811055
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.1,
+     "saving": 0.6739100394811055
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.2,
+     "saving": 0.6739100394811055
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.5,
+     "saving": 0.6739100394811055
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 1.0,
+     "saving": 0.6739100394811055
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.05,
+     "saving": 0.677076706147772
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.1,
+     "saving": 0.677076706147772
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.2,
+     "saving": 0.677076706147772
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.5,
+     "saving": 0.677076706147772
+    },
+    {
+     "monitor": "M3_gbt_grip",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 1.0,
+     "saving": 0.677076706147772
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.2518119007332206
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.1,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.321256345177665
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.2,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.3559785673998872
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.05,
+     "saving": -0.05605846963714978
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.1,
+     "saving": -0.05605846963714978
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.2,
+     "saving": -0.05605846963714978
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.5,
+     "saving": -0.05605846963714978
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 1.0,
+     "saving": -0.05605846963714978
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.05,
+     "saving": 0.11986745628877604
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.1,
+     "saving": 0.11986745628877604
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.2,
+     "saving": 0.11986745628877604
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.5,
+     "saving": 0.11986745628877604
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 1.0,
+     "saving": 0.11986745628877604
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.05,
+     "saving": 0.2518119007332206
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.1,
+     "saving": 0.2518119007332206
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.5,
+     "saving": 0.2518119007332206
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 1.0,
+     "saving": 0.2518119007332206
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.05,
+     "saving": 0.3177841229554428
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.1,
+     "saving": 0.3177841229554428
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.2,
+     "saving": 0.3177841229554428
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.5,
+     "saving": 0.3177841229554428
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 1.0,
+     "saving": 0.3177841229554428
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.05,
+     "saving": 0.3573674562887761
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.1,
+     "saving": 0.3573674562887761
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.2,
+     "saving": 0.3573674562887761
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.5,
+     "saving": 0.3573674562887761
+    },
+    {
+     "monitor": "R1",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 1.0,
+     "saving": 0.3573674562887761
+    }
+   ],
+   "ranking": {
+    "3": [
+     "M3_gbt_grip",
+     "R1"
+    ],
+    "5": [
+     "M3_gbt_grip",
+     "R1"
+    ],
+    "10": [
+     "M3_gbt_grip",
+     "R1"
+    ],
+    "20": [
+     "M3_gbt_grip",
+     "R1"
+    ],
+    "50": [
+     "M3_gbt_grip",
+     "R1"
+    ]
+   },
+   "robust": true
+  },
+  "simulator_panel_A": {
+   "table": [
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.1354854136776662
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.1,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.20865614538498334
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.2,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.2452415112386418
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.05,
+     "saving": -0.18890483022477267
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.1,
+     "saving": -0.18890483022477267
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.2,
+     "saving": -0.18890483022477267
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.5,
+     "saving": -0.18890483022477267
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 1.0,
+     "saving": -0.18890483022477267
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.05,
+     "saving": -0.0035389765662361405
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.1,
+     "saving": -0.0035389765662361405
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.2,
+     "saving": -0.0035389765662361405
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.5,
+     "saving": -0.0035389765662361405
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 1.0,
+     "saving": -0.0035389765662361405
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.05,
+     "saving": 0.1354854136776662
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.1,
+     "saving": 0.1354854136776662
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.5,
+     "saving": 0.1354854136776662
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 1.0,
+     "saving": 0.1354854136776662
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.05,
+     "saving": 0.20499760879961748
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.1,
+     "saving": 0.20499760879961748
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.2,
+     "saving": 0.20499760879961748
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.5,
+     "saving": 0.20499760879961748
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 1.0,
+     "saving": 0.20499760879961748
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.05,
+     "saving": 0.24670492587278814
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.1,
+     "saving": 0.24670492587278814
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.2,
+     "saving": 0.24670492587278814
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.5,
+     "saving": 0.24670492587278814
+    },
+    {
+     "monitor": "R11 (cheap, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 1.0,
+     "saving": 0.24670492587278814
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.0017558242809319058
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.1,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.242406230784997
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.2,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.36273143403702957
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.05,
+     "saving": -0.11179431122042294
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.1,
+     "saving": -0.4451276445537562
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.2,
+     "saving": -1.1117943112204225
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.5,
+     "saving": -3.1117943112204225
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 1.0,
+     "saving": -6.445127644553755
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.05,
+     "saving": 0.12452005192320836
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.1,
+     "saving": -0.07547994807679159
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.2,
+     "saving": -0.4754799480767917
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.5,
+     "saving": -1.6754799480767915
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 1.0,
+     "saving": -3.6754799480767915
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.05,
+     "saving": 0.30175582428093195
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.1,
+     "saving": 0.20175582428093186
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.5,
+     "saving": -0.598244175719068
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 1.0,
+     "saving": -1.598244175719068
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.05,
+     "saving": 0.39037371045979374
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.1,
+     "saving": 0.3403737104597938
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.2,
+     "saving": 0.24037371045979383
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.5,
+     "saving": -0.05962628954020621
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 1.0,
+     "saving": -0.5596262895402062
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.05,
+     "saving": 0.44354444216711086
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.1,
+     "saving": 0.42354444216711085
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.2,
+     "saving": 0.3835444421671108
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.5,
+     "saving": 0.2635444421671108
+    },
+    {
+     "monitor": "M2_rf (full, deployed)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 1.0,
+     "saving": 0.06354444216711086
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": -0.2183370909339346
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.1,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.06296372207419565
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.2,
+     "missed_failure": 10.0,
+     "tracking_request": 0.2,
+     "saving": 0.20361412857826067
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.05,
+     "saving": -0.512104028603311
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.1,
+     "saving": -0.8454373619366442
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.2,
+     "saving": -1.5121040286033112
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 0.5,
+     "saving": -3.5121040286033107
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 3.0,
+     "tracking_request": 1.0,
+     "saving": -6.845437361936644
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.05,
+     "saving": -0.17280863564938165
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.1,
+     "saving": -0.3728086356493816
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.2,
+     "saving": -0.7728086356493817
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 0.5,
+     "saving": -1.9728086356493817
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 5.0,
+     "tracking_request": 1.0,
+     "saving": -3.9728086356493817
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.05,
+     "saving": 0.08166290906606555
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.1,
+     "saving": -0.01833709093393443
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 0.5,
+     "saving": -0.8183370909339345
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 10.0,
+     "tracking_request": 1.0,
+     "saving": -1.8183370909339347
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.05,
+     "saving": 0.20889868142378898
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.1,
+     "saving": 0.15889868142378905
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.2,
+     "saving": 0.05889868142378907
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 0.5,
+     "saving": -0.24110131857621098
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 20.0,
+     "tracking_request": 1.0,
+     "saving": -0.741101318576211
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.05,
+     "saving": 0.2852401448384232
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.1,
+     "saving": 0.2652401448384232
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.2,
+     "saving": 0.22524014483842325
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 0.5,
+     "saving": 0.10524014483842326
+    },
+    {
+     "monitor": "R5 (full, best rule)",
+     "failure_rate": 0.05,
+     "missed_failure": 50.0,
+     "tracking_request": 1.0,
+     "saving": -0.0947598551615767
+    }
+   ],
+   "ranking": {
+    "3": [
+     "R11 (cheap, deployed)",
+     "M2_rf (full, deployed)",
+     "R5 (full, best rule)"
+    ],
+    "5": [
+     "R11 (cheap, deployed)",
+     "M2_rf (full, deployed)",
+     "R5 (full, best rule)"
+    ],
+    "10": [
+     "R11 (cheap, deployed)",
+     "M2_rf (full, deployed)",
+     "R5 (full, best rule)"
+    ],
+    "20": [
+     "M2_rf (full, deployed)",
+     "R11 (cheap, deployed)",
+     "R5 (full, best rule)"
+    ],
+    "50": [
+     "M2_rf (full, deployed)",
+     "R11 (cheap, deployed)",
+     "R5 (full, best rule)"
+    ]
+   },
+   "robust": false
+  }
+ },
+ "E18": [
+  {
+   "monitor": "M3_gbt_grip",
+   "saved_share": 0.9977827050997784,
+   "saved_share_source": "E16 M3_gbt_grip, all failures, abort 2.1 s: 0.998 (upper bound)",
+   "resets_prevented_per_shift": 81.32182290904589,
+   "resets_ci": [
+    78.03977624455526,
+    84.84698414127658
+   ],
+   "false_alarms_per_hour": 1.5833333333333335,
+   "false_alarms_ci": [
+    0.0,
+    3.958333333333333
+   ],
+   "verdict": "clear pass"
+  },
+  {
+   "monitor": "R11 (simulator, panel A)",
+   "saved_share": 0.9242424242424242,
+   "saved_share_source": "E16 R11, all failures, abort 2.1 s: 0.924 (upper bound)",
+   "resets_prevented_per_shift": 30.44563279857398,
+   "resets_ci": [
+    25.474917239623117,
+    35.1056786350904
+   ],
+   "false_alarms_per_hour": 20.853658536585364,
+   "false_alarms_ci": [
+    9.26829268292683,
+    34.75609756097561
+   ],
+   "verdict": "fail"
+  },
+  {
+   "monitor": "M2_rf (simulator, panel A)",
+   "saved_share": 0.946768060836502,
+   "saved_share_source": "E16 M2_rf, all failures, abort 2.1 s: 0.947 (upper bound)",
+   "resets_prevented_per_shift": 54.41927341278718,
+   "resets_ci": [
+    48.372687478033036,
+    60.465859347541304
+   ],
+   "false_alarms_per_hour": 11.585365853658537,
+   "false_alarms_ci": [
+    2.3170731707317076,
+    20.853658536585364
+   ],
+   "verdict": "fail"
+  }
+ ]
+}
