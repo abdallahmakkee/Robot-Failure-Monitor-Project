@@ -205,4 +205,4 @@ After signing, nothing changes before the lockbox is opened on Dec 1.
 
 - Christia: Christia Daoud ✓ date 2026-11-28
 - Abdallah: Abdallah Makke ✓ date 2026-11-29
-- Rasha: ________ date ____
+- Rasha: Racha Massoud ✓ date 2026-11-29
