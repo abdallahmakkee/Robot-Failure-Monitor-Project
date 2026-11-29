@@ -92,3 +92,48 @@ threshold: 1 of 56 caught on eye drops shelf, 1 of 28 on small tool removal.
   different models and folds; the comparison is indicative.)
 - These are development results on 5 policies, 8 tasks and 5 to 60 attempts per robot and task. The task-level
   numbers (for example 5 of 5 on eye drops shelf) are small and indicative only.
+
+## Part 2: adding some of the new robot's own attempts (`scripts/e25_own_data.py`)
+
+Added Nov 29, exploratory, development data only. For each robot, its attempts are split in half (stratified by task
+and outcome, 10 random splits). The test half is never trained on. Every setup is scored on the same test half with
+task 07's saved settings for that robot's fold (nothing tuned). "Caught" = failures caught when the threshold gives
+10% false alarms on the test half's successes. This is the same yardstick for every setup and for the rule, but the
+threshold is set on the test attempts themselves, so it is an "if the threshold were set right" number. It is not
+comparable to the headline's held-out thresholds.
+
+**Failures caught at 10% false alarms** (mean of 10 splits; spread across splits about ±3 to ±14 points)
+
+| Robot | Other 4 robots only (new robot) | + 25% of this robot | + 50% of this robot | This robot's 50% only | Rule R1 |
+|---|---|---|---|---|---|
+| ACT | 56% | 69% | **70%** | 63% | 26% |
+| **Diffusion** | 19% | 44% | **63%** | 35% | 29% |
+| pi0 | 43% | 43% | 44% | cannot train* | 10% |
+| pi0.5 | 46% | 41% | 42% | 46% | 13% |
+| **SmolVLA** | 31% | 60% | **67%** | cannot train* | 33% |
+
+**ROC-AUC**
+
+| Robot | Other 4 only | + 25% | + 50% | This robot's 50% only | Rule R1 |
+|---|---|---|---|---|---|
+| ACT | 0.81 | 0.88 | 0.89 | 0.86 | 0.57 |
+| Diffusion | 0.67 | 0.80 | 0.85 | 0.78 | 0.63 |
+| pi0 | 0.77 | 0.79 | 0.79 | cannot train* | 0.50 |
+| pi0.5 | 0.76 | 0.75 | 0.76 | 0.74 | 0.53 |
+| SmolVLA | 0.72 | 0.84 | 0.85 | cannot train* | 0.70 |
+
+\* The saved settings need at least 49 (pi0) or 27 (SmolVLA) attempts per tree leaf. Half of one robot is too little
+for that after balancing (SmolVLA's half has 22 successes), so the model cannot make a single split and gives every
+attempt the same score. These runs are shown as missing, not as 0. The same limit may partly explain pi0's lower
+own-data result in E4.
+
+What it shows:
+- **Combining is best.** The other robots' data plus some of the new robot's gives the highest result on every
+  robot except pi0.5, which stays about the same.
+- **It fixes the two problem robots.** Diffusion goes from catching 19% to 63% (ROC-AUC 0.67 to 0.85), and SmolVLA
+  from 31% to 67% (0.72 to 0.85). Both end up far above the rule (29% and 33%).
+- **A quarter of the robot's attempts already gives most of the gain on SmolVLA** (31% to 60%). Diffusion
+  keeps improving up to the half (44% to 63%). That is about 30 to 80 labelled attempts per robot here (8 tasks).
+- **Own data alone is worse than combined.** Diffusion gets 35% alone vs 63% combined, and ACT 63% vs 70%. The other robots'
+  data is still useful.
+- pi0 and pi0.5 gain little: the model already transfers well to them (pi0 and pi0.5 are similar policies).

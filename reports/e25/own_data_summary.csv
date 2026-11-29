@@ -1,0 +1,28 @@
+,,auc,auc,caught_at_10fa,caught_at_10fa
+,,mean,std,mean,std
+robot,setup,,,,
+act,other 4 + 25% of this robot,0.884,0.018,0.685,0.069
+act,other 4 + 50% of this robot,0.892,0.02,0.695,0.038
+act,other 4 robots only,0.805,0.017,0.561,0.069
+act,rule R1,0.567,0.032,0.26,0.07
+act,this robot's 50% only,0.86,0.038,0.634,0.13
+diffusion,other 4 + 25% of this robot,0.799,0.029,0.443,0.117
+diffusion,other 4 + 50% of this robot,0.845,0.029,0.632,0.09
+diffusion,other 4 robots only,0.67,0.016,0.195,0.031
+diffusion,rule R1,0.626,0.022,0.295,0.138
+diffusion,this robot's 50% only,0.785,0.024,0.354,0.094
+pi0,other 4 + 25% of this robot,0.786,0.021,0.433,0.068
+pi0,other 4 + 50% of this robot,0.792,0.022,0.44,0.079
+pi0,other 4 robots only,0.775,0.016,0.432,0.043
+pi0,rule R1,0.499,0.029,0.101,0.035
+pi0,this robot's 50% only,,,,
+pi0.5,other 4 + 25% of this robot,0.75,0.037,0.406,0.09
+pi0.5,other 4 + 50% of this robot,0.757,0.024,0.418,0.079
+pi0.5,other 4 robots only,0.762,0.018,0.465,0.035
+pi0.5,rule R1,0.532,0.027,0.128,0.036
+pi0.5,this robot's 50% only,0.743,0.026,0.458,0.099
+smolvla,other 4 + 25% of this robot,0.835,0.032,0.6,0.093
+smolvla,other 4 + 50% of this robot,0.852,0.018,0.667,0.066
+smolvla,other 4 robots only,0.722,0.024,0.309,0.094
+smolvla,rule R1,0.704,0.021,0.328,0.034
+smolvla,this robot's 50% only,,,,
