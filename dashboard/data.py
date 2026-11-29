@@ -4,7 +4,9 @@ Real arm (ArmNetBench SO-101), development attempts only until the lockbox opens
     attempts()            the attempts with task, policy, outcome, length and whether their videos are downloaded
     readings(ep)          what the robot sends per step: 6 joint readings + 6 joint commands (the API's inputs)
     api_risk(ep, url)     streams those readings to the API one step at a time (20 Hz) and collects every check:
-                          the deployed model's risk and alarm (serving/monitor.py: M3_gbt_grip, 10% false alarms)
+                          the deployed model's risk and alarm (serving/monitor.py: the frozen M3_gbt_grip, one check at
+                          5 s, 10% false alarms)
+    deployed_check(t)     the deployed model's check closest to t (the frozen model has only the one at 5 s)
     heldout(ep)           the same model's and the best rule's (R1) scores from the evaluation files, where the
                           attempt's policy was held out of training (unseen-policy folds), with their thresholds
     top_sensors(ep, t)    the features that pushed the deployed model's risk up at check t (LightGBM SHAP values,
@@ -31,7 +33,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 REAL = ROOT / "data" / "raw" / "armnetbench"
 CLIPS = ROOT / "dashboard" / "clips"
 HZ = 20
-CHECKS = [2, 4, 5, 6, 8]                       # seconds (serving.monitor.CHECKS["armnetbench"])
+CHECKS = [2, 4, 5, 6, 8]                       # seconds the evaluation scores; the frozen API model checks at 5 s only
 ML_FILE = ROOT / "reports" / "task07" / "grip" / "armnetbench_M3_gbt_grip.csv"
 RULE_FILE = ROOT / "reports" / "predictions" / "armnetbench_R1.csv"
 FA_KEY = "thr_fa10"                            # the real arm's operating point: 10% false alarms
@@ -63,6 +65,11 @@ def video_path(ep: int, view: str) -> Path:
     return REAL / "videos" / f"observation.images.{view}" / f"chunk-{c:03d}" / f"file-{f:03d}.mp4"
 
 
+def clip_path(ep: int, view: str) -> Path:
+    """The attempt's ready clip (a clips folder copied from a teammate needs no dataset videos)."""
+    return CLIPS / f"episode_{ep}_{view}.mp4"
+
+
 @lru_cache(maxsize=1)
 def _attempts() -> pd.DataFrame:
     sp = pd.read_csv(ROOT / "data" / "splits" / "armnetbench_splits.csv")
@@ -77,7 +84,8 @@ def attempts() -> pd.DataFrame:
     """Development attempts (lockbox never listed) with what the dashboard shows about them. Whether the videos
     are downloaded is checked on every call, so files downloaded while the dashboard runs show up."""
     a = _attempts().copy()
-    a["videos"] = [video_path(e, "top").exists() and video_path(e, "front").exists() for e in a.episode]
+    a["videos"] = [all(video_path(e, v).exists() or clip_path(e, v).exists() for v in ("top", "front"))
+                   for e in a.episode]
     return a
 
 
@@ -120,7 +128,7 @@ def api_risk(ep: int, url: str = "http://127.0.0.1:8000", realtime: bool = False
             if r["checked_now"]:
                 c = r["latest_check"]
                 checks.append({"t": float(c["time_s"]), "risk": float(c["risk"]), "threshold": float(c["threshold"]),
-                               "alarm": bool(c["alarm"])})
+                               "alarm": bool(c["alarm"]), "probability": c.get("probability")})
             if realtime:
                 tick += 1 / HZ
                 time.sleep(max(0.0, tick - time.perf_counter()))
@@ -174,11 +182,24 @@ def plain(name: str) -> str:
     return f"{JOINTS[int(ch[-1])]} {kind}: {STAT_WORDS[st]}"
 
 
+@lru_cache(maxsize=1)
+def deployed():
+    from serving.monitor import load_monitor
+
+    return load_monitor("armnetbench")
+
+
+def deployed_check(t: float) -> int:
+    """The deployed model's check closest to t. Once frozen it has one check (5 s), so a held-out alarm at another
+    time is explained by the model that is actually deployed, at its own check; the page says which time it shows."""
+    return min(deployed().check_steps, key=lambda c: abs(c - t))
+
+
 def top_sensors(ep: int, t: int, n: int = 5) -> pd.DataFrame:
     """The n features that raised the deployed model's risk most at check t (SHAP, log-odds units)."""
-    from serving.monitor import featurize, load_monitor, to_channels
+    from serving.monitor import featurize, to_channels
 
-    m = load_monitor("armnetbench")
+    m = deployed()
     R = readings(ep)[: t * HZ][None]
     if R.shape[1] < t * HZ:
         raise ValueError(f"episode {ep} ended before {t} s")
@@ -202,7 +223,7 @@ def ffmpeg() -> str:
 
 def clip(ep: int, view: str) -> Path | None:
     """The attempt's camera video as H.264 (cut and re-encoded once, then cached). None if not downloaded."""
-    out = CLIPS / f"episode_{ep}_{view}.mp4"
+    out = clip_path(ep, view)
     if out.exists():
         return out
     src = video_path(ep, view)

@@ -90,7 +90,7 @@ def main():
         rows.append(row)
     table = pd.DataFrame(rows)
     diffs = []
-    pairs = [(m, "none") for m in by if m != "none"] + [("frozen_model", "rule_R11"), ("frozen_model", "timeout"),
+    pairs = [(m, "none") for m in by if m != "none"] + [("M2_rf_full", "rule_R11"), ("M2_rf_full", "timeout"),
                                                          ("rule_R11", "timeout")]
     for a, b in pairs:
         if a in by and b in by:

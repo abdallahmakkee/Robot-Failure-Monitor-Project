@@ -11,8 +11,10 @@ pyarrow==18.1.0
 # so the separate shap package is not needed.
 optuna==4.1.0
 # M5 sequence model (task 04). CPU build is enough:
-#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-torch==2.5.1
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu      (2.6.0 on Python 3.13)
+# The M5 results were made with 2.5.1 (Python 3.12). 2.5.1 has no Windows build for Python 3.13, so 3.13 gets 2.6.0.
+torch==2.5.1 ; python_version < "3.13"
+torch==2.6.0 ; python_version >= "3.13"
 matplotlib==3.9.2
 fastapi==0.115.5
 uvicorn==0.32.1
