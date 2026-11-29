@@ -1,0 +1,5 @@
+setup,attempts,picks,picks_per_hour,ci_low,ci_high,stops,retries_that_picked,person_called_after_3_stops,manual_resets,stopped_would_fail_alone,stopped_would_succeed_alone,failures_alone_rescued
+M2_rf_full,200,177,180.020,134.875,257.396,0,0,0,23,0,0,0
+none,200,177,180.020,134.875,257.396,0,0,0,23,0,0,0
+rule_R11,200,177,180.020,134.875,257.396,0,0,0,23,0,0,0
+timeout,200,177,171.928,125.694,245.113,81,12,23,23,23,12,1
