@@ -8,7 +8,7 @@ Endpoints
     GET  /health                   status, and for each dataset: the inputs to send per step, check times, model
     POST /session                  start an attempt: {"dataset": "armnetbench" | "robomimic"} -> {"session_id": ...}
                                    optional "monitor": "default" (the model below), or for the simulator's
-                                   stop-and-retry loop (task 05) "rule_R11" or "M2_rf_full"
+                                   stop-and-retry loop (task 05) "frozen_model" or "rule_R11"
                                    (serving/loop_monitors.py), checked at step 45 only
     POST /session/{id}/step        send ONE step (20 Hz): {"readings": [...]} in the order given by /health.
                                    When a check time is reached the risk is computed; the reply always carries the
@@ -21,8 +21,6 @@ Endpoints
 Inputs per step
     armnetbench (real SO-101 arm): joint_pos0..5 then joint_cmd0..5 (12 numbers)
     robomimic   (simulated Panda): eef_pos(3), gripper_qpos(2), joint_pos(7), joint_vel(7), action(7) (26 numbers)
-                with monitor "M2_rf_full": the same 26, then the can's position(3), can-to-gripper offset(3) and its
-                distance(1) (33 numbers). POST /session lists the inputs of the chosen monitor.
 
 Model served: the selection memo's frozen model when configs/frozen_model.json has it (real arm: M3_gbt_grip,
 checked once at 5 s, reply also carries its calibrated "probability"); otherwise the task 05 placeholder built by
@@ -46,8 +44,8 @@ app = FastAPI(title="Robot failure monitor", version="0.1.0",
               description="Early failure warnings for robot pick-and-place from cheap joint sensors.")
 
 MONITORS: dict[str, Monitor] = {}      # loaded on first use; tests put small stand-in monitors here
-LOOP_MONITORS: dict[str, object] = {}  # task 05: frozen M2_rf and rule R11 for the simulator (serving/loop_monitors.py)
-MonitorName = Literal["default", "rule_R11", "M2_rf_full"]
+LOOP_MONITORS: dict[str, object] = {}  # task 05: frozen model and rule R11 for the simulator (serving/loop_monitors.py)
+MonitorName = Literal["default", "frozen_model", "rule_R11"]
 SESSIONS: dict[str, dict] = {}
 
 
@@ -59,7 +57,7 @@ def get_monitor(dataset: str, name: str = "default") -> Monitor:
             from serving.loop_monitors import load
             try:
                 LOOP_MONITORS[name] = load(name)
-            except (FileNotFoundError, RuntimeError) as e:      # not built, or not the frozen file
+            except FileNotFoundError as e:
                 raise HTTPException(503, str(e)) from e
         return LOOP_MONITORS[name]
     if dataset not in MONITORS:
@@ -85,16 +83,10 @@ class Prefix(BaseModel):
     readings: list[list[float]]
 
 
-def _inputs(dataset: str, name: str = "default") -> list[str]:
-    """The readings per step, in order: the dataset's own, unless the chosen monitor needs more (M2_rf_full)."""
-    return list(getattr(get_monitor(dataset, name), "inputs", INPUTS[dataset])) if name != "default" else INPUTS[dataset]
-
-
-def _check_row(dataset: str, row: list[float], name: str = "default") -> None:
-    inputs = _inputs(dataset, name)
-    if len(row) != len(inputs):
-        raise HTTPException(422, f"{dataset} needs {len(inputs)} readings per step "
-                                 f"({', '.join(inputs)}), got {len(row)}")
+def _check_row(dataset: str, row: list[float]) -> None:
+    if len(row) != len(INPUTS[dataset]):
+        raise HTTPException(422, f"{dataset} needs {len(INPUTS[dataset])} readings per step "
+                                 f"({', '.join(INPUTS[dataset])}), got {len(row)}")
     if not np.isfinite(row).all():
         raise HTTPException(422, "readings must be finite numbers")
 
@@ -116,8 +108,7 @@ def new_session(body: NewSession) -> dict:
     sid = uuid.uuid4().hex[:12]
     SESSIONS[sid] = {"dataset": body.dataset, "note": body.note, "monitor": body.monitor, "rows": [], "checks": [],
                      "alarm": False}
-    return {"session_id": sid, "dataset": body.dataset, "monitor": body.monitor,
-            "inputs": _inputs(body.dataset, body.monitor),
+    return {"session_id": sid, "dataset": body.dataset, "monitor": body.monitor, "inputs": INPUTS[body.dataset],
             "check_steps": list(m.check_steps.values()), "model": m.info.get("model"),
             "frozen": bool(m.info.get("frozen"))}
 
@@ -131,7 +122,7 @@ def _session(sid: str) -> dict:
 @app.post("/session/{sid}/step")
 def step(sid: str, body: Step) -> dict:
     s = _session(sid)
-    _check_row(s["dataset"], body.readings, s.get("monitor", "default"))
+    _check_row(s["dataset"], body.readings)
     s["rows"].append(body.readings)
     n = len(s["rows"])
     checked = None

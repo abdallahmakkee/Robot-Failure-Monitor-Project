@@ -7,8 +7,8 @@ Run (project environment, from the project folder):
 
 What it shows for a real-arm attempt (development data until the lockbox opens on Dec 1):
     - the top and front camera videos, played together;
-    - the ML risk at each check (the frozen model: one check at 5 s; the held-out scores: 2, 4, 5, 6 and 8 s) with
-      its alarm threshold (10% false alarms), filling in as the video plays; the best rule's alarms (R1, given the task) on the same timeline;
+    - the ML risk at each check (2, 4, 5, 6, 8 s) with its alarm threshold (10% false alarms), filling in as the
+      video plays; the best rule's alarms (R1, given the task) on the same timeline;
     - the alarm moment for each, and the true outcome when the video ends;
     - the sensors behind the ML alarm (the features that raised the risk most, from the model itself).
 ML risk source: the deployed model through the API (readings streamed step by step, as the robot would), or the
@@ -185,9 +185,7 @@ if ml_source.startswith("The API"):
         r = st.session_state.get(("api", ep, api_url)) or D.api_risk(ep, api_url)
         st.session_state[("api", ep, api_url)] = r
     ml, ml_first = r["checks"], r["first_alarm"]
-    times = ", ".join(f"{c['t']:g}" for c in ml)
-    ml_label = (f"ML risk, API (M3_gbt_grip, deployed; checked at {times} s)" if ml else
-                "ML risk, API: the attempt ended before the model's check")
+    ml_label = "ML risk from the API (M3_gbt_grip, the deployed model)"
     st.caption(f"Sent {r['steps_sent']} steps to the API (20 per second of robot time); median round trip "
                f"{r['latency_ms_median']:.1f} ms. This is a development attempt: the deployed model was trained on "
                "development data that includes it, so its risk here is optimistic. The held-out scores are what "
@@ -208,19 +206,15 @@ components.html(player_html(info, top.read_bytes() if top else None, front.read_
 
 st.subheader("Sensors behind the ML alarm")
 t_exp = int(ml_first) if ml_first is not None else max(c["t"] for c in ml) if ml else None
-t_show = D.deployed_check(t_exp) if t_exp is not None else None
-if t_show is None or row.seconds < t_show:
-    st.write("The attempt ended before the deployed model's check, so there is no risk to explain.")
+if t_exp is None:
+    st.write("The attempt ended before the first check (2 s), so there is no risk to explain.")
 else:
     t_exp = int(t_exp)
-    if t_show != t_exp:
-        why = f"at its own check ({t_show} s; the deployed model has no check at {t_exp} s)"
-    else:
-        why = f"at the alarm ({t_exp} s)" if ml_first is not None else f"at the last check ({t_exp} s; no alarm)"
-    top_s = D.top_sensors(ep, t_show)
+    why = f"at the alarm ({t_exp} s)" if ml_first is not None else f"at the last check ({t_exp} s; no alarm)"
+    top_s = D.top_sensors(ep, t_exp)
     note = "" if ml_source.startswith("The API") else (
-        " The held-out fold models are not saved, so this explains the deployed model; "
-        "its numbers can differ from the held-out risk above.")
+        " The held-out fold models are not saved, so this explains the deployed model at the held-out alarm "
+        "time; its numbers can differ from the held-out risk above.")
     st.caption(f"The features that raised the deployed model's risk most {why}, from the model's own SHAP values "
                "(log-odds; larger = pushed harder towards 'failure')." + note)
     st.dataframe(top_s[["plain", "push", "value"]].rename(columns={"plain": "sensor", "push": "raised the risk by",
@@ -229,12 +223,8 @@ else:
 
 with st.expander("All checks for this attempt"):
     st.dataframe(pd.DataFrame([{"time (s)": c["t"], "ML risk": round(c["risk"], 3),
-                                "ML threshold": round(c["threshold"], 3), "ML alarm": c["alarm"],
-                                **({"calibrated probability": round(c["probability"], 3)}
-                                   if c.get("probability") is not None else {})} for c in ml]), hide_index=True)
-    if any(c.get("probability") is not None for c in ml):
-        st.caption("The probability is calibrated on these robot policies, most of whose attempts fail; a factory "
-                   "cell fails far less often.")
+                                "ML threshold": round(c["threshold"], 3), "ML alarm": c["alarm"]} for c in ml]),
+                 hide_index=True)
     st.dataframe(pd.DataFrame([{"time (s)": c["t"], "rule score": round(c["risk"], 3),
                                 "rule threshold": round(c["threshold"], 3), "rule alarm": c["alarm"]}
                                for c in ho["rule"]]), hide_index=True)

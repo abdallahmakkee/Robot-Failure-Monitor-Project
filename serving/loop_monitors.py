@@ -1,20 +1,16 @@
 """Extra monitors the API can serve for the stop-and-retry loop (task 05, Rasha). Frozen: nothing here is fitted
 on new simulator data (analysis plan, E3 second dated note of Nov 27).
 
-    M2_rf_full     the memo's frozen full-sensor model (models/final_robomimic_full.joblib), its own 5% threshold,
-                   checked at step 45 (2.25 s) only. Its 33 readings per step are the 26 cheap ones plus the can's
-                   position (E3 third note). The file must match the SHA-256 in configs/frozen_model.json. (The frozen
-                   cheap logistic regression is not served: the memo deploys R11 there and the note drops it.)
+    frozen_model   the memo's frozen simulator model (models/final_robomimic_<tier>.joblib: M1_logreg cheap,
+                   M2_rf full), its own 5% threshold, checked at step 45 (2.25 s) only
     rule_R11       the best simulator cheap rule (task 03, memo recommendation): command jitter. Its setting and
                    direction are chosen on development data by leave-one-checkpoint-out (the same detection
                    criterion as task 03), its 5% threshold is set on those left-out scores of the development
                    successes, and it is then fitted on all development data. Checked at step 45 only.
 
-Both have the API monitor's interface (check(readings, label) -> dict; info; check_steps; inputs), so the API's
-session/step endpoints serve them unchanged. Build R11 once (about 10 s), then the API loads it:
-    python serving/loop_monitors.py      writes serving/artifacts/robomimic_rule_R11.joblib (git-ignored)
-M2_rf_full is always read from models/, so it is checked against the freeze every time the API loads it. R11 is checked
-too: the API refuses an R11 artifact whose setting, direction or threshold is not the frozen one.
+Both have the API monitor's interface (check(readings, label) -> dict; info; check_steps), so the API's
+session/step endpoints serve them unchanged. Build once (about 10 s), then the API loads them:
+    python serving/loop_monitors.py      writes serving/artifacts/robomimic_<name>.joblib (git-ignored)
 
 Freezing R11 (selection memo, team decision of Nov 28: R5 says deploy R11 for the simulator's cheap sensors, so
 R11's one setting and threshold are frozen instead of the ML model):
@@ -25,7 +21,6 @@ R11's one setting and threshold are frozen instead of the ML model):
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
 from dataclasses import dataclass, field
@@ -42,9 +37,7 @@ ARTIFACTS = ROOT / "serving" / "artifacts"
 FROZEN = ROOT / "configs" / "frozen_model.json"
 HZ, STEP, FA = 20, 45, 0.05
 RULE_KEY = "robomimic/cheap"                 # the only setup where the memo deploys a rule (R5)
-FULL_KEY = "robomimic/full"
-NAMES = ("M2_rf_full", "rule_R11")
-REL = slice(len(CAN_CHEAP) + 3, len(CAN_FULL))   # can_to_eef (3) and its distance: junk at step 0 (team rule)
+NAMES = ("frozen_model", "rule_R11")
 
 
 @dataclass
@@ -54,21 +47,13 @@ class FrozenModelMonitor:
     info: dict = field(default_factory=dict)
 
     @property
-    def inputs(self) -> list[str]:
-        return list(CAN_CHEAP if self.bundle["tier"] == "cheap" else CAN_FULL)
-
-    @property
     def check_steps(self) -> dict:
         return {self.bundle["prefix_steps"]: self.bundle["prefix_steps"]}
 
     def check(self, readings: np.ndarray, label) -> dict:
         steps = self.bundle["prefix_steps"]
-        ch = self.inputs
-        R = np.array(readings, dtype=float)[None, :steps]
-        if R.shape[1:] != (steps, len(ch)):
-            raise ValueError(f"{self.info.get('model')} needs {steps} steps of {len(ch)} readings, got {R.shape[1:]}")
-        if self.bundle["tier"] == "full":
-            R[:, 0, REL] = R[:, 1, REL]                  # features.build: step 0 copies step 1 for these channels
+        ch = list(CAN_CHEAP if self.bundle["tier"] == "cheap" else CAN_FULL)
+        R = np.asarray(readings, dtype=float)[None, :steps, :len(ch)]
         s = float(self.bundle["model"].predict_proba(summarise(R, ch).to_numpy(dtype=float))[0, 1])
         thr = self.bundle["thresholds"][self.bundle["operating_point"]]
         return {"check": label, "unit": "steps", "time_s": steps / HZ, "risk": s, "threshold": thr,
@@ -82,7 +67,6 @@ class RuleMonitor:
     dataset: str = "robomimic"
     info: dict = field(default_factory=dict)
     check_steps: dict = field(default_factory=lambda: {STEP: STEP})
-    inputs: list = field(default_factory=lambda: list(CAN_CHEAP))
 
     def check(self, readings: np.ndarray, label) -> dict:
         from models.rules import RULES, Prefix
@@ -162,49 +146,23 @@ def build_rule() -> RuleMonitor:
                                          "frozen": frozen is not None, **desc})
 
 
-def build_full() -> FrozenModelMonitor:
-    """The frozen M2_rf with full sensors, refused if the freeze has no entry for it or the file does not match."""
-    entry = json.loads(FROZEN.read_text(encoding="utf-8")).get("models", {}).get(FULL_KEY, {}) if FROZEN.exists() else {}
-    if "sha256" not in entry:
-        raise RuntimeError(f"{FROZEN.name} has no frozen {FULL_KEY} model: refusing to serve one")
-    path = ROOT / entry["file"]
-    if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
-        raise RuntimeError(f"{path.name} does not match the SHA-256 in {FROZEN.name}: refusing to serve it")
-    b = joblib.load(path)
-    if (b["dataset"], b["tier"], b["model_name"], b["prefix_steps"]) != ("robomimic", "full", "M2_rf", STEP):
-        raise RuntimeError(f"{path.name} is not the M2_rf full-sensor model at step {STEP}: refusing to serve it")
-    return FrozenModelMonitor(b, info={"model": "M2_rf (full, frozen)", "tier": "full", "frozen": True,
-                                       "file": entry["file"], "sha256": entry["sha256"],
+def build_frozen(tier: str = "cheap") -> FrozenModelMonitor:
+    b = joblib.load(ROOT / "models" / f"final_robomimic_{tier}.joblib")
+    return FrozenModelMonitor(b, info={"model": f"{b['model_name']} ({tier}, frozen)", "tier": tier,
                                        "threshold_key": b["operating_point"], "trained_on": "development data only"})
 
 
-def check_rule(m: RuleMonitor) -> None:
-    """Once R11 is frozen, an artifact built before or from anything else is refused."""
-    frozen = frozen_rule_entry()
-    if frozen is not None and (frozen["setting"] != m.info["params"] or frozen["direction"] != m.info["direction"]
-                               or abs(frozen["threshold"] - m.threshold) > 1e-12 or not m.info.get("frozen")):
-        raise RuntimeError("serving/artifacts/robomimic_rule_R11.joblib is not the frozen R11: refusing to serve it. "
-                           "Rebuild it with  python serving/loop_monitors.py")
-
-
 def load(name: str):
-    if name == "M2_rf_full":
-        return build_full()
     path = ARTIFACTS / f"robomimic_{name}.joblib"
     if not path.exists():
         raise FileNotFoundError(f"{path} not found: run  python serving/loop_monitors.py  first")
-    m = joblib.load(path)
-    check_rule(m)
-    if not hasattr(m, "inputs"):
-        m.inputs = list(CAN_CHEAP)
-    return m
+    return joblib.load(path)
 
 
 if __name__ == "__main__":
     import serving.loop_monitors as lm      # pickle the classes under their module name, not __main__
 
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
-    m = lm.build_rule()
-    joblib.dump(m, ARTIFACTS / "robomimic_rule_R11.joblib")
-    print("rule_R11", m.info)
-    print("M2_rf_full (read from models/, nothing to build)", lm.build_full().info)
+    for name, m in (("frozen_model", lm.build_frozen("cheap")), ("rule_R11", lm.build_rule())):
+        joblib.dump(m, ARTIFACTS / f"robomimic_{name}.joblib")
+        print(name, m.info)

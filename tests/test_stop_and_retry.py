@@ -32,22 +32,13 @@ class FakeEnv:
         self.bad = bool(np.random.randint(0, 2))
         return self.get_observation()
 
-    def get_state(self):                            # robomimic's rollout resets, then resets to the same state
-        return {"pos": self.pos.copy(), "can": self.can.copy(), "bad": self.bad}
-
-    def reset_to(self, state):
-        self.pos, self.can, self.bad = state["pos"].copy(), state["can"].copy(), state["bad"]
-        self.restored = True
-        return self.get_observation()
-
     def get_observation(self):
         return {"pos": self.pos.copy(), "can": self.can.copy()}
 
     def _get_observations(self, force_update=True):
         return {"robot0_eef_pos": self.pos.copy(), "robot0_eef_quat": np.array([0.0, 0.0, 0.0, 1.0]),
                 "robot0_gripper_qpos": np.array([0.02, -0.02]), "robot0_joint_pos": np.zeros(7),
-                "robot0_joint_vel": np.zeros(7),
-                "object-state": np.r_[self.can - self.pos, 0, 0, 0, 1.0, self.can, 0, 0, 0, 1.0]}
+                "robot0_joint_vel": np.zeros(7)}
 
     def step(self, a):
         self.pos = self.pos + np.clip(np.asarray(a[:3]), -1, 1) * 0.05
@@ -75,7 +66,6 @@ class DriftMonitor:
     """Alarms at step 45 when the gripper has drifted more than 50 cm along x."""
     check_steps = {45: 45}
     info = {"model": "drift (test)"}
-    inputs = api_mod.INPUTS["robomimic"] + [f"object{i}" for i in range(7)]      # M2_rf_full: 33 readings per step
 
     def check(self, readings, label):
         r = float(readings[44][0] - readings[0][0])
@@ -83,8 +73,6 @@ class DriftMonitor:
 
 
 class AlwaysMonitor(DriftMonitor):
-    inputs = api_mod.INPUTS["robomimic"]             # rule_R11: the 26 cheap ones
-
     def check(self, readings, label):
         return {"check": label, "unit": "steps", "time_s": 2.25, "risk": 1.0, "threshold": 0.0, "alarm": True}
 
@@ -102,7 +90,7 @@ class ApiViaTestClient(L.Api):
 
 @pytest.fixture()
 def setup(monkeypatch):
-    monkeypatch.setitem(api_mod.LOOP_MONITORS, "M2_rf_full", DriftMonitor())
+    monkeypatch.setitem(api_mod.LOOP_MONITORS, "frozen_model", DriftMonitor())
     monkeypatch.setitem(api_mod.LOOP_MONITORS, "rule_R11", AlwaysMonitor())
     env = FakeEnv()
     return env, FakePolicy(env), ApiViaTestClient()
@@ -134,28 +122,6 @@ def test_readings_are_the_26_cheap_channels_in_api_order():
     assert r[:3] == list(env.pos) and r[-7:] == list(np.arange(7.0))
 
 
-def test_full_readings_add_the_can_in_the_feature_modules_order():
-    from features.build import CAN_FULL
-    env = FakeEnv()
-    np.random.seed(0)
-    env.reset()
-    o = env._get_observations()
-    r = L.readings(o, np.arange(7.0), full=True)
-    assert len(r) == len(CAN_FULL) == 33 and r[:26] == L.readings(o, np.arange(7.0))
-    assert CAN_FULL[26:] == ["can_pos0", "can_pos1", "can_pos2", "can_to_eef0", "can_to_eef1", "can_to_eef2",
-                             "can_to_eef_dist"]
-    assert np.allclose(r[26:29], env.can) and np.allclose(r[29:32], env.can - env.pos)
-    assert r[32] == pytest.approx(np.linalg.norm(env.can - env.pos))
-
-
-def test_api_refuses_cheap_readings_for_the_full_sensor_monitor(setup):
-    _, _, api = setup
-    sid = api.start("M2_rf_full", "test")
-    r = api.client.post(f"/session/{sid}/step", json={"readings": [0.0] * 26})
-    assert r.status_code == 422 and "33 readings" in r.text
-    api.end(sid)
-
-
 def test_no_monitor_lets_a_failure_run_to_the_horizon_and_pays_a_reset(setup):
     good, bad = good_and_bad_seeds()
     row, stops = run(setup, "none", bad)
@@ -167,14 +133,14 @@ def test_no_monitor_lets_a_failure_run_to_the_horizon_and_pays_a_reset(setup):
 
 def test_alarm_stops_returns_home_and_the_retry_picks(setup):
     good, bad = good_and_bad_seeds()
-    row, stops = run(setup, "M2_rf_full", bad)
+    row, stops = run(setup, "frozen_model", bad)
     assert row["picked"] and row["tries"] == 2 and len(stops) == 1
     s = stops[0]
     assert s["alarm_step"] == 44                     # alarm arrives with the 45th reading, before that step moves
     assert s["stop_steps"] >= 1 and 0 < s["home_steps"] < L.MAX_HOME_STEPS and not s["home_capped"]
     assert row["steps"] >= 44 + s["stop_steps"] + s["home_steps"]
     assert not row["manual_reset"]
-    row, stops = run(setup, "M2_rf_full", good)
+    row, stops = run(setup, "frozen_model", good)
     assert row["picked"] and row["tries"] == 1 and stops == []
 
 
@@ -195,7 +161,7 @@ def test_at_most_two_retries_then_a_person_is_called(setup):
         def __call__(self, ob):
             return np.r_[0.4, 0.0, 0.0, 0, 0, 0, 1.0]
 
-    row, stops = L.attempt(env, Stuck(env), api, "M2_rf_full", 3, 0, 150)
+    row, stops = L.attempt(env, Stuck(env), api, "frozen_model", 3, 0, 150)
     assert row["tries"] == L.MAX_RETRIES + 1 == len(stops) == row["stops"]
     assert row["person_called_after_stops"] and row["manual_reset"] and not row["picked"]
     assert row["seconds"] > L.RESET_SECONDS
@@ -209,8 +175,8 @@ def test_timeout_stops_at_its_step(setup):
 
 def test_same_seed_same_outcome_and_sessions_are_closed(setup):
     _, bad = good_and_bad_seeds()
-    a, _ = run(setup, "M2_rf_full", bad)
-    b, _ = run(setup, "M2_rf_full", bad)
+    a, _ = run(setup, "frozen_model", bad)
+    b, _ = run(setup, "frozen_model", bad)
     assert a == b
     assert not api_mod.SESSIONS                      # every API session was ended
 
@@ -262,11 +228,3 @@ def test_offline_estimate_formula():
     assert picks == 0 and secs == pytest.approx((45 / L.HZ + 2.0) * 3 + L.RESET_SECONDS)
     picks, secs = O.estimate(np.array([1, 1, 1, 1]), np.full(4, -1), first, 2.0)  # every failure unnoticed
     assert picks == 0 and secs == pytest.approx(L.HORIZON / L.HZ + L.RESET_SECONDS)
-
-
-def test_every_attempt_resets_to_its_own_state_as_robomimic_does():
-    """Without the second reset our policy picked 6 of 20 instead of 16 of 20 (tuning seeds)."""
-    env = FakeEnv()
-    env.restored = False
-    L.begin(env, FakePolicy(env), 7, 0, L.Disturbance({}))
-    assert env.restored

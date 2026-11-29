@@ -7,8 +7,7 @@ fresh policy memory and a fresh API session. At most 2 retries; a third alarm st
 
     setups   none          no monitor
              rule_R11      the best simulator cheap rule (frozen on development data), served by the API
-             M2_rf_full    the memo's frozen full-sensor model, served by the API; it also gets the can's position
-                           from the simulator's object observations (E3 third note)
+             frozen_model  the memo's frozen simulator model (M1_logreg, cheap), served by the API
              timeout       R0: stop at the step 95% of development successes are done by (no API needed)
     stop     measured in the simulator: steps from the alarm until the arm is still (hold command), then until it
              is back at its start pose (gripper open, a joint-space move: see go_home). Stop time = both, in
@@ -24,7 +23,7 @@ configs/disturbances.json (Checklist task 06: tuned to about 10-20% failures wit
 before any monitor runs). They are drawn from the attempt's seed, so every setup meets the same disturbances.
 --realtime paces the loop to 20 steps per wall-clock second, so the API is really asked 20 times per second.
 
-Nothing is trained or tuned on these attempts: the monitors are frozen (analysis plan, E3 second and third notes).
+Nothing is trained or tuned on these attempts: the monitors are frozen (analysis plan, E3 second note of Nov 27).
 
 Run (step by step, WSL/Linux: sim/STOP_AND_RETRY.md), from the project folder:
     1. API, project environment:   python serving/loop_monitors.py; uvicorn serving.api:app --port 8000
@@ -56,8 +55,7 @@ STILL_SPEED = 0.01           # m/s: the arm counts as stopped below this end-eff
 HOME_POS_TOL, HOME_ROT_TOL = 0.01, 0.1       # m, rad: back at the start pose
 MAX_STOP_STEPS, MAX_HOME_STEPS = 40, 200     # 2 s and 10 s caps (a cap that is hit is recorded)
 HOME_DQ, HOME_KP, HOME_ZETA = 0.05, 150.0, 1.0   # joint-space return home: rad per 1/20 s, PD gain, damping
-SETUPS = ("none", "timeout", "rule_R11", "M2_rf_full")
-API_SETUPS = ("rule_R11", "M2_rf_full")      # the setups the API decides for
+SETUPS = ("none", "timeout", "rule_R11", "frozen_model")
 DISTURBANCES = ROOT / "configs" / "disturbances.json"
 LOW_DIM = ["robot0_eef_pos", "robot0_eef_quat", "robot0_gripper_qpos", "object"]
 
@@ -115,16 +113,11 @@ def raw_obs(env) -> dict:
     return env.env._get_observations(force_update=False)
 
 
-def readings(o: dict, action: np.ndarray, full: bool = False) -> list[float]:
-    """The 26 cheap channels in the API's order: eef_pos, gripper_qpos, joint_pos, joint_vel, the action. With
-    full=True also the 7 object channels of features.build: can position, can-to-gripper offset, its distance, from
-    the same object observation the recordings store (robosuite's object-state: [0:3] offset, [7:10] can position)."""
-    x = [o["robot0_eef_pos"], o["robot0_gripper_qpos"], o["robot0_joint_pos"], o["robot0_joint_vel"],
-         np.asarray(action, dtype=float)]
-    if full:
-        obj = np.asarray(o["object-state"], dtype=float)
-        x += [obj[7:10], obj[0:3], [np.linalg.norm(obj[0:3])]]
-    return [float(v) for v in np.concatenate(x)]
+def readings(o: dict, action: np.ndarray) -> list[float]:
+    """The 26 cheap channels in the API's order: eef_pos, gripper_qpos, joint_pos, joint_vel, the action."""
+    x = np.concatenate([o["robot0_eef_pos"], o["robot0_gripper_qpos"], o["robot0_joint_pos"], o["robot0_joint_vel"],
+                        np.asarray(action, dtype=float)])
+    return [float(v) for v in x]
 
 
 def success(env) -> bool:
@@ -336,12 +329,12 @@ def attempt(env, policy, api: Api, setup: str, seed: int, k: int, timeout_step: 
     while True:
         tries += 1
         policy.start_episode()
-        sid = api.start(setup, f"seed {seed} try {tries}") if setup in API_SETUPS else None
+        sid = api.start(setup, f"seed {seed} try {tries}") if setup in ("rule_R11", "frozen_model") else None
         alarm, t = False, 0
         while t < HORIZON:
             a = np.asarray(policy(ob=obs), dtype=float)
             if sid is not None:
-                alarm = api.step(sid, readings(raw_obs(env), a, setup == "M2_rf_full"))["alarm"]
+                alarm = api.step(sid, readings(raw_obs(env), a))["alarm"]
             elif setup == "timeout":
                 alarm = t >= timeout_step
             if alarm:

@@ -50,17 +50,16 @@ SEED, N_BOOT = CFG["bootstrap"]["seed"], CFG["bootstrap"]["resamples"]
 OUT = ROOT / "reports" / "closed_loop"
 CAN_DATA = ROOT / "data" / "raw" / "robomimic" / "v1.5" / "can" / "mg" / "low_dim_sparse_v15.hdf5"
 CHECK = 45
-SETUPS = ("none", "timeout", "rule_R11", "M2_rf_full")
+SETUPS = ("none", "timeout", "rule_R11", "frozen_model")
 
 
 def read(f, keys):
-    """Readings (first CHECK steps, 26 cheap + 7 object channels), first success step (-1 = none), length."""
+    """Readings (first CHECK steps, 26 cheap channels), first success step (-1 = none), length."""
     X, first, length = [], [], []
     for k in keys:
         g, o = f["data"][k], f["data"][k]["obs"]
         x = np.concatenate([o["robot0_eef_pos"][()], o["robot0_gripper_qpos"][()], o["robot0_joint_pos"][()],
-                            o["robot0_joint_vel"][()], g["actions"][()], o["object"][:, 7:10], o["object"][:, 0:3],
-                            np.linalg.norm(o["object"][:, 0:3], axis=1, keepdims=True)], axis=1)
+                            o["robot0_joint_vel"][()], g["actions"][()]], axis=1)
         r = g["rewards"][()]
         first.append(int(np.argmax(r > 0)) if r.max() > 0 else -1)
         length.append(len(x))
@@ -97,7 +96,7 @@ def endings(X, first, length, timeout_step) -> dict:
     stop_t = (~succ | (first >= timeout_step)) & (length > timeout_step)
     out["timeout"] = np.where(stop_t, 2, np.where(succ, 0, 1))
     out["timeout_step"] = np.where(stop_t, timeout_step, -1)
-    for name in ("rule_R11", "M2_rf_full"):
+    for name in ("rule_R11", "frozen_model"):
         m = load_monitor(name)
         alarm = np.zeros(n, bool)
         for i in np.flatnonzero(running):
