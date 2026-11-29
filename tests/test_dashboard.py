@@ -14,7 +14,8 @@ from dashboard import data as D  # noqa: E402
 
 HAVE_REAL = (ROOT / "data" / "raw" / "armnetbench" / "meta").exists() and \
     (ROOT / "data" / "splits" / "armnetbench_splits.csv").exists()
-HAVE_MODEL = (ROOT / "serving" / "artifacts" / "armnetbench.joblib").exists()
+HAVE_MODEL = (ROOT / "serving" / "artifacts" / "armnetbench.joblib").exists() or \
+    (ROOT / "models" / "final_armnetbench_cheap.joblib").exists()       # the frozen model (serving.monitor.load_frozen)
 
 
 def player():
@@ -49,12 +50,34 @@ def test_plain_names():
     assert D.plain("grip_grasp_time") == "when the gripper was told to close"
 
 
-@pytest.mark.skipif(not HAVE_MODEL, reason="API model not built (python serving/monitor.py)")
+@pytest.mark.skipif(not HAVE_MODEL, reason="no frozen model, and API model not built (python serving/monitor.py)")
+def test_every_alarm_time_can_be_explained():
+    """The frozen model checks at 5 s only; a held-out alarm at another time must not break the sensors panel."""
+    m = D.deployed()
+    assert all(D.deployed_check(t) in m.models for t in D.CHECKS)
+    if m.info.get("frozen"):
+        assert {D.deployed_check(t) for t in D.CHECKS} == {5}
+
+
+@pytest.mark.skipif(not HAVE_REAL, reason="real-arm data not downloaded")
+def test_ready_clips_count_as_videos(tmp_path, monkeypatch):
+    D._attempts(), D.episodes_meta()               # cached from the real folder first
+    monkeypatch.setattr(D, "CLIPS", tmp_path)
+    monkeypatch.setattr(D, "REAL", tmp_path)       # no dataset videos
+    ep = int(D._attempts().episode.iloc[0])
+    (tmp_path / f"episode_{ep}_top.mp4").write_bytes(b"x")
+    assert not D.attempts().videos.any()
+    (tmp_path / f"episode_{ep}_front.mp4").write_bytes(b"x")
+    a = D.attempts()
+    assert a[a.videos].episode.tolist() == [ep] and D.clip(ep, "top") == tmp_path / f"episode_{ep}_top.mp4"
+
+
+@pytest.mark.skipif(not HAVE_MODEL, reason="no frozen model, and API model not built (python serving/monitor.py)")
 def test_feature_names_match_the_deployed_model():
     from serving.monitor import load_monitor
 
     m = load_monitor("armnetbench")
-    for t in D.CHECKS:
+    for t in m.check_steps:                        # frozen: 5 s only; placeholder: every time in D.CHECKS
         assert m.models[t].n_features_in_ == len(D.feature_names())
     assert all(D.plain(n) for n in D.feature_names())
 
