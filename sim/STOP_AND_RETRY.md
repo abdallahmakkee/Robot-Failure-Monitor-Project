@@ -126,6 +126,10 @@ the API, 4 attempts × 4 setups:
 picks with no monitor. 13 stops on 5 seeds, all timeout stops: median 2.9 s (hold + return), 1.4 to 3.85 s, no caps; API
 4.7 ms median, 23.1 ms at the 99th percentile. This replaces the Nov 28 stop time (2.1 s), measured before the fix.
 
+**Task 08 run, Nov 29 (seeds 3003-3202, all four setups): the final stop time.** 81 stops, all timeout stops at step 131:
+median 1.9 s, 95th percentile 3.35 s, longest 3.75 s, no caps. It replaces both values above
+(`reports/closed_loop/stop_and_retry_s3003_n200.md`). Neither monitor alarmed, so a stop at step 45 was not measured.
+
 ## Rules of the run
 
 - **One attempt = one pick.** The scene comes from the seed. Every setup gets the same seeds, so the comparison is

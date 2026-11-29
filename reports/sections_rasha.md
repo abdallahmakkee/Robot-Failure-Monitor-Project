@@ -119,8 +119,35 @@ change nothing in it.
   already had not on Nov 27 (analysis plan, E3 first note). It does not show that early warning fails on the policies the
   monitors were built for. No threshold is changed after seeing this.
 
-*TODO:* Christia's rerun of seeds 3003-3022 on WSL; E16 with the final stop time; the imperfect-sensor runs; the case
-studies. The run had no monitor alarms, so lead time can only come from the development recordings.
+- **Lead time.** The run had no monitor alarm, so it gives no live lead time. Lead time can only come from the development
+  recordings (E16), and the 1.9 s was measured on timeout stops at step 131, not at step 45.
+
+*TODO:* Christia's rerun of seeds 3003-3022 on WSL; E16 with the final stop time.
+
+## Imperfect sensors
+
+Source: `reports/e13/RESULT.md` and `results.csv` (E13; wrapper `evaluation/IMPERFECT_SENSORS.md`). Christia ran E13; Rasha
+reran it on Nov 29 (Windows, Python 3.12): all 352 rows are identical.
+
+- **What it tests.** Camera noise (10 mm, 5 degrees), 200 ms delay, 15% lost frames and small joint noise are added to the
+  development attempts' test inputs only; the models are trained on clean data. Pass = at least 90% of the clean detection.
+  These are task 03's forests on unseen checkpoints at 2.25 s, not the frozen file itself.
+- **Passes, but with more false alarms.** Realistic setting, last frame held:
+
+| Monitor | Detection, clean | False alarms, clean | Detection, faults | False alarms, faults | Faults / clean (95% interval) |
+|---|---|---|---|---|---|
+| Full sensors, always on | 0.46 | 7.2% | 0.50 | 9.7% | 1.09 (1.02 to 1.16) |
+| Adaptive A1, 10% tracking | 0.42 | 7.4% | 0.42 | 8.2% | 1.00 (0.97 to 1.04) |
+| Cheap only | 0.37 | 7.4% | 0.37 | 7.4% | 1.00 |
+
+- **More detection is not better sensing.** Full sensors catch more with faults while they also alarm more often on
+  successes (9.7%, target 5%), so the faults probably raise the risk of both.
+- **The sweep (both fill modes).** Every setting passes. The lowest ratios are at 20 mm noise: 0.94 for A1 at 30% tracking
+  (0.88 to 1.00), 0.97 for full sensors (0.89 to 1.04) and 0.96 for A1 at 10% (0.93 to 1.00). Three monitors (A1 at 30% and
+  50%, full sensors) have an interval that reaches below 0.90 there, so the pass is not certain at 20 mm.
+- **R11 is not affected.** It reads only the arm commands, and the faults touch the can's pose and the joint positions.
+- **Not run in the closed loop.** M2_rf never alarmed there with perfect sensors, so faults could not show a loss, and the
+  comparison seeds were used once. The adaptive gate A5 at its validation-chosen budget (0%) never uses the camera.
 
 ## Dashboard
 
