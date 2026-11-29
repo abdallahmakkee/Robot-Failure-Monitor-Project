@@ -1,4 +1,4 @@
-# Task 06: label and shortcut checks (Rasha)
+# Task 06: label and shortcut checks (Rasha; the 30 label-check clips were watched blind by Christia)
 
 The task has two checks, both on development data only (the lockbox is not read):
 

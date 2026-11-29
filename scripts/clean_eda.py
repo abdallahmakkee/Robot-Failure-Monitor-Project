@@ -247,7 +247,7 @@ def robomimic_section() -> pd.DataFrame | None:
     summary.append(f"- Checkpoints usable for within-policy tests (>=15 of each outcome): {usable}. Checkpoints 0-5 have no successes.")
     summary.append(f"- {note}.")
     vc = df.failure_type_estimate.value_counts()
-    summary.append("- Estimated outcome types (from can height; to be checked against 30 replays by Rasha): "
+    summary.append("- Estimated outcome types (from can height; checked in task 06 on 30 replays, see reports/task06/label_check.md): "
                    + ", ".join(f"{k}: {v}" for k, v in vc.items()) + ".")
     summary.append("")
     return df
@@ -432,6 +432,6 @@ if __name__ == "__main__":
         head.append("")
     handoff = ["## Hand-offs\n",
                "- **Abdallah (splits, data card):** use the cleaned lists above. Within-policy tests only on the simulator checkpoints listed; real-arm leave-one-policy-out over the 7 policies; drop attempts that already ended before each prediction time.",
-               "- **Rasha (problem numbers):** failure rates per policy and task are in the figures and cleaned lists; estimated failure types need her 30-replay check.\n"]
+               "- **Rasha (problem numbers):** failure rates per policy and task are in the figures and cleaned lists; estimated failure types were checked in task 06 (Rasha's setup, clips watched by Christia).\n"]
     (OUT / "eda_summary.md").write_text("\n".join(head + summary + handoff), encoding="utf-8")
     print(f"\nDone. Summary: {OUT / 'eda_summary.md'}")

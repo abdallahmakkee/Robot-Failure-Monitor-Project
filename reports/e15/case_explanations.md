@@ -2,7 +2,7 @@
 
 Random forest, full sensors, 2.25 s (step 45), each case scored by its own held-out fold model (rebuilt from task 02's saved settings; every rebuilt score matches `cases.csv`). Contributions are path contributions of the forest: base rate + contributions = score. Positive = pushed towards failure. Threshold for 5% false alarms is about 0.78-0.80 depending on the fold.
 
-Failure types come from the can-height rule, which Christia's replay check found unreliable for drops (22/30 agree, `reports/task06/label_check.md`), so "lifted then dropped" below is the automatic label.
+Failure types come from the can-height rule, which the task 06 replay check (set up by Rasha, 30 clips watched blind by Christia) found unreliable for drops (22/30 agree, `reports/task06/label_check.md`), so "lifted then dropped" below is the automatic label.
 
 ## Per-sensor summary (sum of contributions)
 

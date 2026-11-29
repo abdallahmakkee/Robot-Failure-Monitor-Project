@@ -1,6 +1,6 @@
 # E15: error analysis by failure type (simulator, development data only)
 
-**PROVISIONAL:** the failure types are task 01's automatic estimates from the can's height. E15 trusts them only if Rasha's replay check (30 watched replays) agrees on at least 27 of 30; that check is still to come.
+**Label caveat:** the failure types are task 01's automatic estimates from the can's height. E15 trusts them only if the task 06 replay check (set up by Rasha, 30 clips watched blind by Christia) agrees on at least 27 of 30. It agreed on 22 of 30 (only 4 of 10 automatic 'lifted then dropped' were real drops; `reports/task06/label_check.md`), so the per-type numbers below use the automatic labels.
 
 Operating point: 5% false alarms, thresholds from validation folds only. Development attempts at 2.25 s per type (full sensors): {'never lifted': 362, 'lifted then dropped': 178, 'lifted, not placed': 29}.
 
@@ -57,4 +57,4 @@ The 5 most confident missed failures (lowest score) and the 5 most confident fal
 | false alarm (highest score) | demo_3717 | 12.0 | success | 0.918 | 0.791 | 0.657 | 0.876 | 0.982 | 0.991 |
 | false alarm (highest score) | demo_3610 | 12.0 | success | 0.905 | 0.791 | 0.739 | 0.948 | 0.978 | 0.948 |
 
-TODO: the sensors behind each alarm (per-attempt explanations), and Rasha's watched type for these attempts.
+The sensors behind each case: `reports/e15/case_explanations.md`.

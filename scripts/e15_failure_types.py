@@ -16,8 +16,8 @@ What it answers (E15):
     3. Case studies: the 5 most confident missed failures and the 5 most confident false alarms of the chosen
        full-sensor model at 2.25 s, with their risk at every prediction time (risk curves). The sensors behind
        each alarm are in scripts/e15_case_explanations.py (reports/e15/case_explanations.md).
-Gate (E15): the automatic types are trusted only if Rasha's replay check agrees on at least 27 of 30. Until her
-check is in, every number here is labelled provisional.
+Gate (E15): the automatic types are trusted only if the task 06 replay check (set up by Rasha, 30 clips watched
+blind by Christia) agrees on at least 27 of 30. It agreed on 22 of 30, so the per-type numbers use the automatic labels.
 
 Writes reports/e15/: detection_by_type.csv, prediction_test.csv, cases.csv, RESULT.md
 
@@ -151,8 +151,10 @@ def main() -> None:
     verdict = main_row.verdict.iloc[0] if len(main_row) else "not computed"
     (OUT / "RESULT.md").write_text(
         "# E15: error analysis by failure type (simulator, development data only)\n\n"
-        "**PROVISIONAL:** the failure types are task 01's automatic estimates from the can's height. E15 trusts them "
-        "only if Rasha's replay check (30 watched replays) agrees on at least 27 of 30; that check is still to come.\n\n"
+        "**Label caveat:** the failure types are task 01's automatic estimates from the can's height. E15 trusts them "
+        "only if the task 06 replay check (set up by Rasha, 30 clips watched blind by Christia) agrees on at least 27 of "
+        "30. It agreed on 22 of 30 (only 4 of 10 automatic 'lifted then dropped' were real drops; "
+        "`reports/task06/label_check.md`), so the per-type numbers below use the automatic labels.\n\n"
         f"Operating point: 5% false alarms, thresholds from validation folds only. Development attempts at "
         f"{head * STEP_S:.2f} s per type (full sensors): {n.drop('(false-alarm rate)', errors='ignore').to_dict()}.\n\n"
         f"## Detection per failure type at {head * STEP_S:.2f} s\n\n{tb.md_table(hd.reset_index())}\n\n"
@@ -166,7 +168,7 @@ def main() -> None:
         "The 5 most confident missed failures (lowest score) and the 5 most confident false alarms (highest score), "
         "with their calibrated risk at every prediction time.\n\n"
         f"{tb.md_table(cs.round(3))}\n\n"
-        "TODO: the sensors behind each alarm (per-attempt explanations), and Rasha's watched type for these attempts.\n",
+        "The sensors behind each case: `reports/e15/case_explanations.md`.\n",
         encoding="utf-8")
     print(f"Headline prediction test ({HEADLINE_MODEL}, {head * STEP_S:.2f} s): {verdict}")
     print(f"Result: {OUT / 'RESULT.md'}")
