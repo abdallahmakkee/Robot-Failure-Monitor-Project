@@ -26,7 +26,6 @@ from __future__ import annotations
 
 import argparse
 import platform
-import re
 import shutil
 import subprocess
 import sys
@@ -64,18 +63,26 @@ def check_python() -> None:
 
 
 def check_packages() -> None:
+    try:
+        from packaging.requirements import Requirement      # comes with the pinned packages (matplotlib)
+    except ImportError:
+        record("Pinned package versions", False, "packaging is missing: run  pip install -r requirements.txt")
+        return
     bad = []
     for line in (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^\s*([A-Za-z0-9_.\-]+)==([^\s#]+)", line)
-        if not m:
+        line = line.split("#")[0].strip()
+        if "==" not in line:
             continue
-        name, want = m.groups()
+        req = Requirement(line)
+        if req.marker and not req.marker.evaluate():       # a pin for another Python version (torch)
+            continue
+        name, want = req.name, next(iter(req.specifier)).version
         try:
             have = metadata.version(name)
         except metadata.PackageNotFoundError:
             bad.append(f"{name}: not installed (want {want})")
             continue
-        if have != want:
+        if have.split("+")[0] != want:                      # 2.5.1+cpu is 2.5.1 from PyTorch's CPU index
             bad.append(f"{name}: {have} installed, requirements.txt pins {want}")
     record("Pinned package versions", not bad, "all match requirements.txt" if not bad else "\n".join(bad))
 

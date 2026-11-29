@@ -8,9 +8,10 @@ retries, at most 2 times. The run compares four setups on the same seeds:
 | `none` | no monitor | — |
 | `timeout` | R0: stop at the step 95% of development successes are done by | the loop itself |
 | `rule_R11` | best simulator cheap rule, frozen on development data | the API |
-| `frozen_model` | the memo's frozen model (`models/final_robomimic_cheap.joblib`, M1_logreg) | the API |
+| `M2_rf_full` | the memo's frozen full-sensor model (`models/final_robomimic_full.joblib`, M2_rf): the 26 cheap readings plus the can's position | the API |
 
-Nothing is trained or tuned on the new attempts (E3 second dated note, Nov 27).
+Nothing is trained or tuned on the new attempts (E3 second and third dated notes). Both monitors are refused if they
+are not the frozen ones: M2_rf by its SHA-256, R11 by its setting, direction and threshold.
 
 ## Step 0: freeze the disturbances (Checklist task 06, before any monitor runs)
 
@@ -51,7 +52,7 @@ Two terminals, both in the project folder.
 ```bash
 source .venv/bin/activate
 python serving/monitor.py           # once: the API's default model (if serving/artifacts/ is empty)
-python serving/loop_monitors.py     # once: frozen model + rule R11 -> serving/artifacts/robomimic_*.joblib
+python serving/loop_monitors.py     # once: rule R11 -> serving/artifacts/; also checks the frozen M2_rf file
 uvicorn serving.api:app --port 8000
 ```
 
@@ -67,10 +68,10 @@ source ~/sim-env/bin/activate
 export PYTHONPATH= MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
 CK=experiments/results/bc_rnn_can_ph/bc_rnn_can_ph/20261125092839/models/model_epoch_350_low_dim_v15_success_0.68.pth
 
-# 1. pipeline check (2 attempts, about a minute): it must print picks and an API latency
-python sim/stop_and_retry.py --policy "$CK" --attempts 2 --seed 3000 --tag check
+# 1. pipeline check (tuning seeds 9000+ only, never 3000-3199; about a minute): it must print picks and an API latency
+python sim/stop_and_retry.py --policy "$CK" --attempts 2 --seed 9000 --tag check
 
-# 2. the run: 200 fresh attempts x 4 setups, seeds 3000-3199 (not used by anyone before)
+# 2. the run: 200 fresh attempts x 4 setups, seeds 3000-3199 (only after the final freeze)
 python sim/stop_and_retry.py --policy "$CK" --attempts 200 --seed 3000 --tag s3000_n200
 ```
 
@@ -79,7 +80,7 @@ with `--seed 3000`, `3050`, `3100` and `3150`. One API serves them all.
 
 **To show the API really answers 20 times per second**, add `--realtime` to a short run. Without it the simulator
 runs as fast as it can, but it still asks the API at every step. For example:
-`python sim/stop_and_retry.py --policy "$CK" --attempts 3 --seed 3000 --realtime --tag realtime`
+`python sim/stop_and_retry.py --policy "$CK" --attempts 3 --seed 9000 --realtime --tag realtime`
 It records the API's round-trip time per call.
 
 **Then the summary (project environment):**
@@ -117,6 +118,10 @@ the API, 4 attempts × 4 setups:
     - manual resets (any attempt that ends without a pick);
     - a person called after the third stop;
     - caught failures vs needless stops, judged by the unmonitored run on the same seed.
+
+**Pipeline check, Nov 29, after the reset fix (seeds 9000-9019, setups none, timeout, R11; compares nothing).** 16 of 20
+picks with no monitor. 13 stops on 5 seeds, all timeout stops: median 2.9 s (hold + return), 1.4 to 3.85 s, no caps; API
+4.7 ms median, 23.1 ms at the 99th percentile. This replaces the Nov 28 stop time (2.1 s), measured before the fix.
 
 ## Rules of the run
 
