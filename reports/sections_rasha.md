@@ -119,10 +119,36 @@ change nothing in it.
   already had not on Nov 27 (analysis plan, E3 first note). It does not show that early warning fails on the policies the
   monitors were built for. No threshold is changed after seeing this.
 
-- **Lead time.** The run had no monitor alarm, so it gives no live lead time. Lead time can only come from the development
-  recordings (E16), and the 1.9 s was measured on timeout stops at step 131, not at step 45.
+### Repeat on a second computer
 
-*TODO:* Christia's rerun of seeds 3003-3022 on WSL; E16 with the final stop time.
+Christia ran seeds 3003-3022 (20 of the 200, all four setups) once on their own computer, from main with the same settings.
+
+- **Same results.** All 80 attempt rows and all 3 stop rows are identical to the rows of the 200-seed run, and the API got
+  the 4,994 calls expected for these seeds. Only the timings differ (Christia's API: median 3.3 ms, longest 74 ms).
+- **What it shows.** 19 of 20 picks per setup; seed 3016 fails in all four (no alarm from R11 or M2_rf,
+  stopped three times by the timeout). It shows that the loop repeats exactly on another computer. It is not new evidence about the monitors, and
+  the other 180 seeds were not repeated.
+
+### Lead time (E16 with the final stop time)
+
+Source: `reports/e16/RESULT.md` and `saved.csv` (Christia's run; Rasha's rerun gives the same 18 result rows and 1,754 lead
+times). The closed-loop run had no monitor alarm, so it gives no live lead time. These are development recordings, unseen
+checkpoints, one check at 2.25 s. "In time" means at least 1.9 s between the alarm and the drop. False alarms are not in
+E16: they are the same alarms on the 391 successes, from the saved prediction files.
+
+| Monitor | Drops caught (of 178) | False alarms | In time, of the caught drops (95% interval) | In time, of all drops (95% interval) |
+|---|---|---|---|---|
+| R11, cheap (deployed) | 34 | 5.1% | 62% (44 to 76) | 11.8% (7.3 to 16.3) |
+| M5, cheap (best ML) | 39 | 4.9% | 33% (18 to 49) | 7.3% (3.9 to 11.2) |
+| M2_rf, full (deployed) | 29 | 7.2% | 55% (38 to 76) | 9.0% (5.1 to 14.0) |
+| R5, full (best rule) | 32 | 4.9% | 31% (16 to 47) | 5.6% (2.2 to 9.6) |
+
+- **The deployed monitors catch about 1 drop in 10 in time.** R11 and M2_rf are above the plan's 50% line, but
+  their intervals reach below it; M5 and R5 are below it. Most drops are missed: 16% to 22% are caught at all.
+- **Other failures.** "Never lifted" and "lifted, not placed" have no failure moment, so they leave 5.25 s to the attempt's
+  end (an upper bound); all of those caught count as in time.
+- **Two limits.** The 1.9 s was measured on timeout stops at step 131, not at step 45. The drop label is automatic: only 4
+  of 10 watched "lifted then dropped" attempts were real drops (task 06), so these rows mix drops with other failures.
 
 ## Imperfect sensors
 
