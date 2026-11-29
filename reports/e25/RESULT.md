@@ -78,5 +78,17 @@ threshold: 1 of 56 caught on eye drops shelf, 1 of 28 on small tool removal.
   known robot. (2) Gripper features measured relative to each robot's own empty-grasp behaviour, rather than the raw
   tracking error. (3) Fewer task and policy cues in the features (E6). (4) In deployment, compare the monitor with the
   rule on a new robot's first attempts and use whichever works better there.
+- **Fixes already tested (both pre-registered, run before this analysis).** ROC-AUC at 5 s, development data:
+
+  | Robot | Unseen robot (task 07) | Trained with the robot's own data (E4) | Per-robot rescaling, no labels (E20, GBT without gripper) | Rule R1 |
+  |---|---|---|---|---|
+  | Diffusion | 0.70 | **0.87** | 0.60 | 0.63 |
+  | SmolVLA | 0.72 | **0.83** | 0.61 | 0.70 |
+
+  Training with the robot's own attempts fixes both: the task shortcut and the gripper difference are learned. Rescaling
+  each robot's sensors to its own typical range does not help (it lowers ROC-AUC). So the problem is what these robots do,
+  not their sensor scale. For deployment: record and label some attempts on a new robot and retrain before relying on
+  the monitor; until then, use whichever of the monitor and the rule works better on that robot. (E4 and task 07 use
+  different models and folds; the comparison is indicative.)
 - These are development results on 5 policies, 8 tasks and 5 to 60 attempts per robot and task. The task-level
   numbers (for example 5 of 5 on eye drops shelf) are small and indicative only.
