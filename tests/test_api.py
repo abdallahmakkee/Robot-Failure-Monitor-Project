@@ -98,6 +98,44 @@ def test_bad_requests_are_refused(client):
     assert client.get(f"/session/{sid}").status_code == 404
 
 
+def test_sensor_dropout_is_refused_and_the_session_recovers(client):
+    """A lost reading mid-attempt (null in JSON) is refused with the reading's position, nothing is stored, and the
+    attempt goes on: holding the last good reading, the check comes at the same step as without the dropout."""
+    rows = readings("armnetbench", 45)
+    sid = client.post("/session", json={"dataset": "armnetbench"}).json()["session_id"]
+    for row in rows[:20]:
+        client.post(f"/session/{sid}/step", json={"readings": row})
+    bad = list(rows[20])
+    bad[2] = None
+    r = client.post(f"/session/{sid}/step", json={"readings": bad})
+    assert r.status_code == 422 and r.json()["detail"][0]["loc"] == ["body", "readings", 2]
+    assert client.get(f"/session/{sid}").json()["steps"] == 20                  # nothing stored
+    for row in [rows[19]] + rows[21:40]:                                          # hold the last value, then go on
+        out = client.post(f"/session/{sid}/step", json={"readings": row}).json()
+    assert out["step"] == 40 and out["checked_now"] and out["latest_check"]["time_s"] == 2.0
+
+
+@pytest.mark.skipif(not (ROOT / "models" / "final_armnetbench_cheap.joblib").exists(), reason="no frozen model")
+def test_reviewer_cases_give_the_recorded_lockbox_answers():
+    """examples/real_arm_cases.json (lockbox attempts) through the real API with the frozen model: same risk and alarm
+    as recorded in the one lockbox run. Needs no dataset (scripts/try_one_case.py runs the same check)."""
+    import json
+
+    api.MONITORS.clear()
+    api.SESSIONS.clear()
+    c = TestClient(api.app)
+    for case in json.loads((ROOT / "examples" / "real_arm_cases.json").read_text(encoding="utf-8"))["cases"]:
+        sid = c.post("/session", json={"dataset": "armnetbench"}).json()["session_id"]
+        for row in case["readings"]:
+            out = c.post(f"/session/{sid}/step", json={"readings": row}).json()
+        chk = out["latest_check"]
+        assert out["step"] == 100 and chk["time_s"] == 5.0
+        assert chk["risk"] == pytest.approx(case["expected"]["ml_risk"], abs=1e-6)
+        assert chk["alarm"] == case["expected"]["ml_alarm"]
+    api.MONITORS.clear()
+    api.SESSIONS.clear()
+
+
 def test_session_uses_the_monitors_own_check_times(client):
     """A frozen model has one check time (5 s = 100 steps); the session must check only there."""
     m = api.MONITORS["armnetbench"]
