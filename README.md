@@ -10,8 +10,7 @@ the monitor has never seen.
 EECE 490, Fall 2026-27, Path A (application-oriented ML system). Team: Abdallah Makke, Christia Daoud, Rasha Massoud.
 
 > **Status:** the lockbox was opened once on Nov 30 (moved from Dec 1 by a dated plan note) and its results are in
-> section 6 (`reports/lockbox/RESULT.md`). Section 6 also lists the development results. Sections still marked *TODO*
-> are being written.
+> section 6 (`reports/lockbox/RESULT.md`). Section 6 also lists the development results.
 
 ## Start here (for reviewers)
 
@@ -20,6 +19,12 @@ attempt failed when it is over: the doomed attempt keeps running (a median 19 s 
 is reset by hand. This monitor reads the robot's own joint sensors and, 5 s into the attempt, warns that it is likely
 to fail, so the operator (or the cell) can stop and retry early. The current practice it is compared with is the best
 hand-written rule a robot engineer would use (R1: "the gripper closed fully, so it holds nothing").
+
+![A failed attempt on a robot the model never saw: the ML monitor alarms at 5 s, the rule does not](reports/figures/episode170_alarm.gif)
+
+*Lockbox attempt 170 (grootn1.7, a robot policy the model never saw), front camera at 2x speed. The ring is never
+placed. The ML monitor alarms at 5 s (risk 0.62, threshold 0.598); the rule R1 does not. Without a monitor the attempt
+runs for about 22 s and then needs a manual reset.*
 
 **1. Try it (2 minutes, no dataset, no server).** After `pip install -r requirements.txt`:
 ```
@@ -85,6 +90,18 @@ setup: `reports/reproduction/checklist.md`.
 | **User** | The cell operator, who receives the alarm with a suggested action, and the integrator who sets the alarm threshold for the cell. |
 | **Cost** | A missed failure costs about 109 s of cell time (19 s running + 90 s reset); a false alarm costs about 11 s (one success cycle lost). So a missed failure costs about 10 false alarms. |
 | **Why ML might help** | Simple rules (timeouts, "gripper not closed in time", "arm not rising") each read one signal. A failing grasp can show up as a pattern across many joints, speeds and commands at once, which a learned model can combine. Whether that is worth the added complexity is the question this project answers, against the strongest rule we can build. |
+
+**One real attempt, today and with the monitor** (lockbox attempt 170, above; the cost figures are the project's cost
+model, `configs/costs_and_bar.json`):
+- *Today:* the robot misses the ring and keeps going. Nothing in the cell flags it, so the attempt runs to its end at
+  about 22 s, some 17 s after the monitor's check time, and then an operator clears and resets the cell (90 s). About 107 s
+  of cell time are lost on this one attempt. The rule R1 did not flag it at 5 s either.
+- *With the monitor:* at 5 s the API returns risk 0.62, above the 0.598 threshold, so the operator gets an alarm with a
+  suggested stop-and-retry. Stopping takes about 1.9 s (measured in the stop-and-retry runs), so most of those 107 s
+  are saved if the retry succeeds. The price is false alarms: in 700 unseen attempts, 11.7% of successes were also
+  flagged, about 11 s lost each.
+- *How often it matters:* in the reference cell (300 attempts per hour, 5% failures) that is 15 failed attempts and
+  about 27 minutes of lost cell time per hour without a monitor (15 x 109 s).
 
 Full evidence with sources: `reports/problem/problem_evidence.md`.
 
@@ -213,13 +230,27 @@ folds, and are not the headline numbers. Each figure is copied from the file nam
 | Fast enough for a 20 Hz loop? (E14) | Yes. Inside the Docker container the per-step round trip is 1.0 ms median and 3.0 ms at the 99th percentile; the step where the frozen real-arm model runs takes 3.3 ms median, 7.1 ms worst (target: under 10 ms). Called from Windows through Docker Desktop's port mapping each request takes about 44 ms whatever the model does, which is transport: run the caller next to the container (same Docker network, WSL or Linux) | `reports/e14/RESULT.md` |
 | Deployment bar (E18) | Not decided yet. At the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
 
+| Real arm, unseen policies: detection vs false alarms | Deployment bar (E18) |
+|---|---|
+| ![E1 lockbox curves](reports/lockbox/e1_curves.png) | ![E18 deployment bar](reports/lockbox/e18_bar.png) |
+
+*Left: the ML monitor's curve lies above the rule's (pooled over tasks) across the whole range; dots and boxes are each one's operating
+point with its 95% box. Right: resets prevented against false alarms per hour; the green region is the bar, and every
+deployed monitor lies to its right (too many false alarms).*
+
 **What the development results say so far.** Machine learning earns its place in two cases only: when it can see where
 the can is (simulator, full sensors), and on the real arm when gradient-boosted trees get gripper features. With the
 robot's own sensors alone, a well-built rule does as well. Both are pre-registered outcomes. The lockbox (above)
 confirmed both ML gains on unseen data, and the real-arm gain was larger there (+15.4 points) than on development data
 (+5.6).
 
-Still missing: the closed-loop test (E3). The one-class and sequence models (M4, M5) are in since Nov 28.
+**Closed loop (E3), simulator.** The frozen monitors were run inside a live stop-and-retry loop on a robot policy we
+trained ourselves (200 attempts per setup, same seeds, `reports/closed_loop/stop_and_retry_s3003_n200.md`). Neither the
+rule R11 nor the frozen RF raised a single alarm, so picks per hour equal the no-monitor setup (180 per hour); a
+timeout was not clearly different (-8 per hour, CI -28 to +10). The checks after the run (`reports/closed_loop/why_no_alarm.md`)
+show the loop can alarm (replayed development attempts did) and the sensors match the recordings: the monitors, trained
+on the dataset's policies, do not transfer to our policy, which moves differently (the same lesson as E25 on the real
+arm: a new policy needs some of its own data).
 
 ## 7. Error analysis and failure cases
 
@@ -427,8 +458,12 @@ Build it after the freeze: the image copies `models/` and `configs/`, so it serv
 takes about 10 minutes; give the container a few seconds to start before calling it. `tests/test_docker_files.py`
 checks that `requirements-api.txt` pins the same versions as `requirements.txt`.
 
-*TODO:* the dashboard replays held-out real-arm attempts with the risk curve, the alarm moment and the sensors
-behind it.
+**Dashboard.** With the API running, `streamlit run dashboard/app.py` replays a real-arm attempt with both camera
+videos, sends its readings to the API step by step, and shows the risk, the alarm moment, the rule's alarm and the
+sensors behind the alarm (from the model's own SHAP values); the true outcome is shown only when the video ends. A
+made-up example works without any data. Checked on a clean copy: `reports/reproduction/dashboard_check.md`.
+
+![Dashboard: a failed attempt, ML alarm at 5 s](reports/reproduction/dashboard_video_fail_ep0.png)
 
 ## 11. Setup
 
@@ -468,7 +503,7 @@ From the project folder with the virtual environment active, in this order:
 | 9b. API | `python serving/monitor.py`, then `uvicorn serving.api:app --port 8000` (section 10) | `serving/artifacts/` | 1 min |
 | 9c. API in Docker | `docker build -t robot-failure-monitor .`, then `docker run --rm -p 8000:8000 robot-failure-monitor` (section 10) | a local image | about 10 min the first time |
 | 9d. Lockbox run (E1, E2, E17, E18) | `python scripts/lockbox_run.py` (dry run on development data, any time); `python scripts/lockbox_run.py --open-lockbox` was run once on Nov 30 and now refuses (`reports/lockbox/OPENED.json`) | `reports/lockbox_dryrun/`; `reports/lockbox/` | about 1.5 min |
-| 9e. *TODO* closed loop and dashboard | *to be added* | | |
+| 9e. Closed loop (WSL or Linux) and dashboard | see `sim/STOP_AND_RETRY.md` (`python sim/stop_and_retry.py ... --seed 3003 --tag s3003_n200`); `streamlit run dashboard/app.py` with the API running | `reports/closed_loop/`; the dashboard page | about 2 h; seconds |
 | 9f. Reviewer cases (no data needed) and where the monitor stays useful | `python scripts/try_one_case.py --dropout`; `python scripts/operating_envelope.py` (`python scripts/make_reviewer_cases.py` rebuilt the cases, needs the data) | checks printed; `reports/lockbox/operating_envelope.md` | 1 min; seconds |
 | 10. Check that a fresh machine reproduces everything | `python scripts/check_reproduction.py` | `reports/reproduction/checklist.md` | 1 to 2 h |
 
