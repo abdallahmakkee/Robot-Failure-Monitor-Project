@@ -13,6 +13,60 @@ EECE 490, Fall 2026-27, Path A (application-oriented ML system). Team: Abdallah 
 > section 6 (`reports/lockbox/RESULT.md`). Section 6 also lists the development results. Sections still marked *TODO*
 > are being written.
 
+## Start here (for reviewers)
+
+**Who has the problem and what this lets them do.** A robot cell operator today only learns that a pick-and-place
+attempt failed when it is over: the doomed attempt keeps running (a median 19 s more on the real arm) and then the cell
+is reset by hand. This monitor reads the robot's own joint sensors and, 5 s into the attempt, warns that it is likely
+to fail, so the operator (or the cell) can stop and retry early. The current practice it is compared with is the best
+hand-written rule a robot engineer would use (R1: "the gripper closed fully, so it holds nothing").
+
+**1. Try it (2 minutes, no dataset, no server).** After `pip install -r requirements.txt`:
+```
+python scripts/try_one_case.py --dropout
+```
+It streams 8 real-arm attempts step by step through the API, as a robot controller would, and checks every answer.
+The attempts are from the lockbox: 2 robot policies the model never saw. They were picked by a fixed rule (per policy,
+the first attempt of each outcome), so they include the model's mistakes. Expected output, also in
+`examples/real_arm_cases.json`:
+
+| Attempt (episode) | True outcome | ML risk at 5 s (alarm if > 0.598) | ML | Rule R1 |
+|---|---|---|---|---|
+| grootn1.7 (170) | failed | 0.621 | **alarm** | no alarm |
+| grootn1.7 (176) | failed | 0.418 | no alarm (missed) | no alarm |
+| grootn1.7 (165) | succeeded | 0.427 | no alarm | no alarm |
+| grootn1.7 (171) | succeeded | 0.645 | false alarm | no alarm |
+| molmoact2 (115) | failed | 0.649 | **alarm** | alarm |
+| molmoact2 (105) | failed | 0.543 | no alarm (missed) | no alarm |
+| molmoact2 (107) | succeeded | 0.531 | no alarm | no alarm |
+| molmoact2 (1051) | succeeded | 0.605 | false alarm | no alarm |
+
+`--dropout` repeats each attempt with one joint reading lost at 2.5 s (a dropped sensor message): the API refuses that
+step with HTTP 422 naming the bad reading, stores nothing, and the controller resends its last good reading. Every
+attempt still gets its check at 5 s, the risk moves by at most 0.015 and no alarm decision changes. The same
+checks run in `python -m pytest tests/test_api.py`. Against a running server or Docker: add `--url http://127.0.0.1:8000`
+(section 10).
+
+**2. The evidence behind the main claim.** On the 2 unseen real-arm policies (700 attempts, opened once, Nov 30) the ML
+monitor catches **48.9%** of failures at 5 s against the best rule's **33.5%**: +15.4 points (95% CI +11.0 to +20.2),
+with more false alarms (11.7% against 6.5% of successes). Files: `reports/lockbox/RESULT.md` (all four lockbox
+experiments), `reports/lockbox/scores.csv` (every attempt's score), `reports/lockbox/OPENED.json` (the one opening),
+`experiments/analysis_plan.md` (written before any result). The acceptance condition (deployment bar, section 2) is
+**not** met: 33 false alarms per hour against 6 allowed, so the recommendation is a warning that an operator confirms,
+not an automatic abort (section 9).
+
+**3. A difficult case.** Two of the five development robots are where the monitor struggles: on Diffusion it raises 32%
+false alarms and on SmolVLA it catches only 28% of failures. Cause found, fix tested and the remaining gap measured in
+`reports/e25/RESULT.md` (section 7).
+
+**4. Check a result independently.** `python scripts/download_data.py`, then
+`python scripts/task07_gbt.py --dataset armnetbench --gripper` (about 25 min) rebuilds the development headline: the
+model's held-out scores (`reports/task07/grip/armnetbench_M3_gbt_grip.csv`) and 45.8% of failures caught at 5 s against
+R1's 40.2% (+5.6 points). The run is seeded, so the scores come back equal to the saved file to 1e-9
+(`scripts/e25_robot_gaps.py` checks exactly this). `python scripts/lockbox_run.py` runs the full lockbox pipeline on
+development data (dry run, about 2 min; two team members got identical results). A clean-machine check of the whole
+setup: `reports/reproduction/checklist.md`.
+
 **Contents:** [Problem](#1-the-problem) · [What good enough means](#2-what-good-enough-means) ·
 [Baselines and models](#3-baselines-and-ml-approach) · [Constraints](#4-real-world-constraints) ·
 [How we test](#5-how-we-test-and-what-we-do-against-leakage) · [Results](#6-results) ·
@@ -74,6 +128,22 @@ threshold; A3 tracks at random (control). All three are compared at the same tra
 statistically matches the best one is chosen, and if it does not beat the best rule, we recommend the rule.
 
 ## 4. Real-world constraints
+
+**Approved operating constraint: false alarms per hour.** A monitor that alarms too often is ignored or switched off,
+so the false-alarm rate is fixed first and capped by the deployment bar (at most 6 false alarms per hour, section 2).
+The constraints below were set with the topic, approved on Nov 24.
+
+**What the lockbox measured under it.** At the headline threshold (10% of successes) the frozen model raises 33 false
+alarms per hour in the reference cell (300 attempts per hour, 5% failures), so it fails the bar there (E18). Using the
+observed trade-off (`reports/lockbox/operating_envelope.md`, the same cell model as E18 applied to the lockbox rates,
+point estimates):
+- **Where it stays useful.** With its stricter 5%-target threshold (24.7% of failures caught, 3.2% false alarms) it
+  meets the bar in cells of about 45 to 180 attempts per hour when 10-20% of attempts fail. At the headline threshold it
+  meets it only in slow cells (20-60 per hour) with 20% failures. It never meets it in the reference cell.
+- **Where the rule is the better choice.** In the same cells the rule R1 at its own headline threshold meets the bar as
+  often or more (for example 90 attempts per hour at 5% failures, where the ML model does not), because it alarms less.
+  If the bar is the deciding criterion, keep the rule. The ML monitor's advantage is catching more failures (+15.4
+  points) where an operator confirms each alarm.
 
 | Constraint | How it is tested |
 |---|---|
@@ -238,7 +308,26 @@ this analysis is not repeated there; the deployment bar (E18) uses these develop
   clearly beats). With the robot's own sensors only, the rule R11 stays deployed.
 - **Not as an automatic abort yet.** Every deployed monitor fails the deployment bar on false alarms (24 to 33 per hour,
   bar 6) while passing on resets prevented. Run it as a warning that an operator confirms, or in a slower cell, or with
-  a stricter threshold set on that cell's own successes.
+  a stricter threshold set on that cell's own successes. Where the bar must be met on its own, R1 meets it in more
+  cells than the ML model (section 4, `reports/lockbox/operating_envelope.md`): keep the rule there.
+- **When we would withdraw the recommendation.** If, on a new robot's first labelled attempts, the monitor does not
+  catch more failures than R1 at the same false-alarm rate (as happened on SmolVLA in development, E25); if its false
+  alarms in the cell run above the rate the operator accepts; or if the cell's failures happen mostly after the 5 s
+  check (drops after a good lift, section 7), where an early warning cannot help.
+
+**How one decision was made and kept (initial finding, follow-up test, effect on the recommendation).**
+1. *Initial finding:* on the real arm, no model beat the best rule R1 with the shared features: LR 36.8%, RF 34.6%,
+   GBT alone tied LR, against R1's 40.2% (development, unseen policies). Per-robot rescaling of the sensors (E20) did not
+   help either.
+2. *Follow-up 1 (E21):* 8 gripper features (when the gripper was told to close, how far it closed, its tracking error).
+   GBT with them catches 45.8%, +5.6 points over R1 (CI +1.8 to +9.4): the first model to beat the rule.
+3. *Follow-up 2, controlled (E24):* was it the features or the model? Given the same 8 features, LR and RF gain
+   nothing (-3.8 and -1.3 points), and GBT + gripper beats both by about 12.5 points. The gain needs both, so the simpler
+   models were not enough and GBT + gripper was frozen (signed memo, Nov 29), with its higher false-alarm rate stated.
+4. *Test on unseen data (lockbox, Nov 30):* +15.4 points over R1 on two new robots, so the choice was kept. Because
+   these features were designed after looking at development results, the lockbox was the honest check, and it held.
+5. *Effect on the recommendation:* use the ML monitor on the real arm as an operator-confirmed warning; its extra
+   false alarms (11.7% against 6.5%) are why it is not an automatic abort and why the rule stays where the bar decides.
 - **On a new robot policy, collect some labelled attempts first.** The lockbox policies worked, but on development data
   two of five policies (Diffusion, SmolVLA) did not (E25: `reports/e25/RESULT.md`); adding some of the new policy's own
   attempts fixed both. Until then, compare the monitor with the rule on that robot's first attempts.
@@ -286,10 +375,11 @@ uvicorn serving.api:app --port 8000
 ```
 Open http://127.0.0.1:8000/docs to try every endpoint in the browser.
 
-Once the real-arm model is frozen (`python scripts/freeze_gbt_grip.py`, step 8a below), the API serves that file
-instead of the placeholder: M3_gbt_grip from `configs/frozen_model.json`, refused if its SHA-256 does not match,
-checked once at 5 s, and each check also returns the calibrated failure `probability`. `/health` says which model is
-served (`"frozen": true`).
+For the real arm the API serves the frozen model, M3_gbt_grip (`models/final_armnetbench_cheap.joblib`, committed),
+and refuses the file if its SHA-256 differs from `configs/frozen_model.json`. It is checked once, at 5 s, and each check
+also returns the calibrated failure `probability`. `/health` says which model is served (`"frozen": true`). No dataset
+is needed to serve it: `python scripts/try_one_case.py --url http://127.0.0.1:8000` runs 8 recorded attempts against the
+server and checks every answer (start here, at the top).
 
 | Endpoint | What it does |
 |---|---|
@@ -299,12 +389,20 @@ served (`"frozen": true`).
 | `GET /session/{id}`, `DELETE /session/{id}` | what the attempt has seen so far; end it |
 | `POST /predict` | a whole prefix at once: `{"dataset": ..., "readings": [[...], ...]}`; the result at every check time it reaches |
 
-Readings per step: real arm (`armnetbench`) `joint_pos0..5` then `joint_cmd0..5` (12 numbers), checked at 2, 4, 5, 6
-and 8 s; simulator (`robomimic`) end-effector position (3), gripper (2), joint positions (7), joint velocities (7) and the
-commanded action (7), 26 numbers, checked at steps 15, 30, 45 and 60. The real arm is the product: from Abdallah's PR #14 the API serves
-the selection memo's frozen model (M3_gbt_grip) from `configs/frozen_model.json` and refuses the file if its SHA-256 does
-not match. On the simulator it will serve only the memo's choices, R11 and the frozen RF (team decision, Nov 28; with
-Rasha's monitor option, after which the old placeholder GBT is dropped). The API makes exactly the features the evaluation used (checked in `tests/test_api.py`).
+Readings per step: real arm (`armnetbench`) `joint_pos0..5` then `joint_cmd0..5` (12 numbers), checked once at 5 s;
+simulator (`robomimic`) end-effector position (3), gripper (2), joint positions (7), joint velocities (7) and the
+commanded action (7), 26 numbers. On the simulator the memo's deployed monitors are chosen per session with
+`"monitor": "rule_R11"` (cheap sensors) or `"M2_rf_full"` (the frozen RF; 33 numbers, adding the can's position and its
+offset and distance to the gripper), both checked once at step 45 (2.25 s). The default simulator monitor is a
+development placeholder built by `python serving/monitor.py` (needs the data). The API makes exactly the features the
+evaluation used (checked in `tests/test_api.py`).
+
+**When a reading is missing or wrong.** A step with a missing reading (`null`), a non-number or the wrong count is
+refused with HTTP 422 and a reason naming the bad reading, and nothing is stored, so the attempt can continue: the
+controller resends its last good reading. On the 8 recorded attempts this left every alarm decision unchanged (risk
+moved by at most 0.015; `python scripts/try_one_case.py --dropout`, `tests/test_api.py`). An unknown session gets 404.
+If the API does not answer at all, the cell has no warning for that attempt and falls back to what it does today (the
+attempt runs to the end or to its timeout); the operator is not told that an attempt is fine when it was not checked.
 
 Example (Python):
 ```python
@@ -371,6 +469,7 @@ From the project folder with the virtual environment active, in this order:
 | 9c. API in Docker | `docker build -t robot-failure-monitor .`, then `docker run --rm -p 8000:8000 robot-failure-monitor` (section 10) | a local image | about 10 min the first time |
 | 9d. Lockbox run (E1, E2, E17, E18) | `python scripts/lockbox_run.py` (dry run on development data, any time); `python scripts/lockbox_run.py --open-lockbox` was run once on Nov 30 and now refuses (`reports/lockbox/OPENED.json`) | `reports/lockbox_dryrun/`; `reports/lockbox/` | about 1.5 min |
 | 9e. *TODO* closed loop and dashboard | *Rasha adds the commands* | | |
+| 9f. Reviewer cases (no data needed) and where the monitor stays useful | `python scripts/try_one_case.py --dropout`; `python scripts/operating_envelope.py` (`python scripts/make_reviewer_cases.py` rebuilt the cases, needs the data) | checks printed; `reports/lockbox/operating_envelope.md` | 1 min; seconds |
 | 10. Check that a fresh machine reproduces everything | `python scripts/check_reproduction.py` | `reports/reproduction/checklist.md` | 1 to 2 h |
 
 Add `--quick` to steps 4 and 7 for a few-minute smoke test. `python -m pytest -q` runs the unit and leakage tests.
@@ -383,7 +482,8 @@ The frozen models are in `models/`, with their checksums in `configs/frozen_mode
 | `configs/` | Frozen settings: costs and deployment bar, imperfect-sensor settings, frozen-model record |
 | `data/processed/`, `data/splits/` | Cleaned attempt lists and frozen splits (raw data is downloaded, never committed) |
 | `features/` | Shared feature module (`build.py`: summaries of the first T steps; `predictions.py`: the shared prediction-file format) |
-| `models/` | Frozen final models |
+| `models/` | Frozen final models (committed; SHA-256 in `configs/frozen_model.json`) |
+| `examples/` | 8 recorded real-arm attempts (lockbox) with their expected answers, for `scripts/try_one_case.py` |
 | `evaluation/` | Cost model and deployment bar, imperfect-sensor wrapper |
 | `experiments/` | `analysis_plan.md`: every experiment, written before it ran |
 | `scripts/` | Download, cleaning, splits, models, adaptive monitor, selection, reproduction check |
@@ -411,7 +511,7 @@ closed-loop stop-and-retry test. Cleaning steps with counts: `reports/eda/cleani
 
 | Person | Parts |
 |---|---|
-| Abdallah | Repository and environment, simulator and our robot policy, gradient-boosted trees, real-arm evaluation, API, lockbox run, review of the splits |
+| Abdallah | Repository and environment, simulator and our robot policy; gradient-boosted trees (M3) and the 8 gripper features that made the only real-arm model to beat the best rule (E21, the frozen M3_gbt_grip), per-policy rescaling (E20) and the extras E22-E23 (`scripts/task07_gbt.py`, `task07_extras.py`); freezing the real-arm model (`scripts/freeze_gbt_grip.py`) and its model card; real-arm evaluation; API model loading (`serving/monitor.py`) and the end-to-end API check; the Diffusion/SmolVLA failure analysis asked for by the professor (E25); review of the splits and of the lockbox script, the dated plan notes (E2 panels, lockbox date) and the lockbox run; clean-machine reproduction run; reviewer cases and the sensor-dropout check (`scripts/try_one_case.py`) and the operating envelope |
 | Christia | Data cleaning and EDA, frozen splits and data card, shared feature module and leakage tests, logistic regression and random forest, comparison table, adaptive monitor and cost curves, model selection and freeze, Docker image, clean-machine reproduction, watching the 30 label-check clips (task 06), README |
 | Rasha | Problem evidence, cost model and deployment bar, imperfect-sensor wrapper, non-ML rules, one-class and sequence models, stop-and-retry loop, label-check setup (task 06), dashboard |
 

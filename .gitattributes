@@ -6,3 +6,4 @@
 *.hdf5 binary
 *.parquet binary
 *.png binary
+*.joblib binary
