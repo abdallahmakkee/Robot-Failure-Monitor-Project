@@ -512,7 +512,8 @@ closed-loop stop-and-retry test. Cleaning steps with counts: `reports/eda/cleani
 All three members contributed throughout the project and reviewed each other's work; commits and pull requests show
 who wrote each file.
 
-Every decision with its reason is logged in the team plan: https://claude.ai/artifact/FKC1vh93dHNzqLzd8ssw7R.
+Decisions and their reasons are recorded in the repository: `experiments/analysis_plan.md` (with dated notes) and
+`reports/selection_memo.md`.
 
 ## 16. Sources
 
