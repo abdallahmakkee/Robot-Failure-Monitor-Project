@@ -135,10 +135,10 @@ folds, and are not the headline numbers. Each figure is copied from the file nam
 | Simulator, full sensors (object state) | RF 46.2% clearly beats the best rule R5 (gripper-to-can distance) 39.2%: +7.0 (CI +3.3 to +10.7). M5 (40.4%) and M4 (30.4%) are below RF | `reports/selection_memo.md` |
 | Does each ML step earn its place? (E10) | Simulator: RF over LR only with full sensors (LR does not match RF there); GBT is below both (27% cheap, 38% full). Real arm: GBT alone ties LR at 5 s; GBT earns its place only with the gripper features. The one-class model (M4) is below every supervised model on both robots; the sequence model (M5) earns its place only with the simulator's cheap sensors | `reports/selection_memo.md`, `reports/task07/`, `reports/task04/summary.md` |
 | Is the camera worth it? (E12, E17) | Object state adds +9.7 points of detection (95% CI +5.9 to +13.5). The cost-based gate A5 is no better than random tracking, so the adaptive-monitor hypothesis is not supported. By cost, cheap sensors alone are cheapest in the reference cell (missed-failure weights 5 to 20) | `reports/task03/decision_robomimic_t45.md` |
-| Does the camera survive real-world faults? (E13) | Yes. At the realistic setting (10 mm and 5 deg noise, 200 ms delay, 15% lost frames) and everywhere in the sweep, no detection is lost (always-on tracking keeps 1.09 of its clean detection, the 10% uncertainty band 1.00). False alarms rise from 7.2% to 9.7% for always-on tracking | `reports/e13/RESULT.md` |
+| Does the camera survive real-world faults? (E13) | Yes. At the realistic setting (10 mm and 5 deg noise, 200 ms delay, 15% lost frames) no detection is lost (always-on tracking keeps 1.09 of its clean detection, the 10% uncertainty band 1.00). Across the sweep every setting keeps at least 90% of its clean detection, but at 20 mm camera noise the ratio falls to 0.94-0.99 for A1 at 10-50% tracking and for full sensors. False alarms rise from 7.2% to 9.7% for always-on tracking | `reports/e13/RESULT.md` |
 | More training policies? (E7) | 27%, 24% and 31% detection with 1, 2 and 3 training checkpoints, with a wide spread: no evidence that more help | `reports/task03/learning_curve_robomimic.csv` |
 | Within one policy vs a new one (E4) | Gain of GBT over the best rule in ROC-AUC, inside one policy against on an unseen policy, same attempts. Can: similar (cheap +0.036 vs +0.057, full +0.105 vs +0.129), so the monitor transfers between checkpoints. Real arm at 5 s: much larger within a policy (+0.239 vs +0.167, difference +0.072, CI +0.036 to +0.108), so a new policy costs about a third of ML's advantage, and the plan recommends retraining or re-tuning per policy | `reports/e4/RESULT.md` |
-| Is the warning early enough? (E16, with Rasha's measured stop time 2.1 s: hold + return home, 7 stops, longest 3.05 s) | Can, dropped cans, single check at 2.25 s: 16-22% of the 178 automatic 'drops' are caught. With a 2.1 s stop, R11 (deployed, cheap) stops 56% of the drops it catches in time, 10.7% of all drops; RF (full) 52%, 8.4% of all; M5 only 23%, 5.1% of all, because it catches drops later. So about 1 in 10 drops is stopped in time: the headline limitation. Caveat (task 06): only 4 of 10 watched 'lifted then dropped' attempts were real drops, so these numbers mix real drops with held, lowered cans. Never-lifted and not-placed failures always leave 5.25 s; on the real arm 19-24 s remain until the attempt's end (an upper bound) | `reports/e16/RESULT.md` |
+| Is the warning early enough? (E16, with the stop time measured in the Task 08 run: median 1.9 s, 95th percentile 3.35 s, longest 3.75 s, hold + return home, 81 stops, all from the timeout at step 131; a stop at step 45 was not measured) | Can, dropped cans, single check at 2.25 s: 16-22% of the 178 automatic 'drops' are caught. With a 1.9 s stop, R11 (deployed, cheap) stops 62% of the drops it catches in time, 11.8% of all drops; RF (full) 55%, 9.0% of all; M5 only 33%, 7.3% of all, because it catches drops later. So about 1 in 10 drops is stopped in time: the headline limitation. Caveat (task 06): only 4 of 10 watched 'lifted then dropped' attempts were real drops, so these numbers mix real drops with held, lowered cans. Never-lifted and not-placed failures always leave 5.25 s; on the real arm 19-24 s remain until the attempt's end (an upper bound) | `reports/e16/RESULT.md` |
 | Fast enough for a 20 Hz loop? (E14) | Yes. Inside the Docker container the per-step round trip is 1.0 ms median and 3.0 ms at the 99th percentile; the step where the frozen real-arm model runs takes 3.3 ms median, 7.1 ms worst (target: under 10 ms). Called from Windows through Docker Desktop's port mapping each request takes about 44 ms whatever the model does, which is transport: run the caller next to the container (same Docker network, WSL or Linux) | `reports/e14/RESULT.md` |
 | Deployment bar (E18) | Not decided yet. At the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
 
@@ -175,15 +175,16 @@ Source: `reports/e15/RESULT.md`.
   was rescored by its own held-out fold model, rebuilt from task 02's saved settings (all 10 scores match `cases.csv`),
   and the score was split into per-feature path contributions (base rate + contributions = score). In all 10 cases the
   camera's can position carries most of the decision (0.29 to 0.41 of the 0.40 to 0.48 move away from the base rate),
-  almost all of it the can's height. The 5 missed drops: the can was already 0.19 to 0.33 m up at 2.25 s, so the model
-  saw a lifted can and said "fine"; the drop came later. The 5 false alarms: the can had not moved at 2.25 s (height
-  change under 0.01 m), the hand was still 5 to 17 cm from it and the gripper command was still "open"; these were slow
-  successes that grasped late. So at 2.25 s the full-sensor monitor works mainly as a "has the can been lifted yet"
-  check: it misses drops that happen after a good lift and flags slow but correct grasps.
+  mostly the can's height (95-100% of the camera's part for the missed drops, 76-93% for the false alarms). The 5 missed
+  drops: the can was already 0.19 to 0.33 m up at 2.25 s, so the model saw a lifted can and said "fine"; by the
+  automatic labels the drop came later, and the task 06 check confirmed only 4 of 10 such labels as real drops. The 5
+  false alarms: at 2.25 s the can was at its starting height (three never moved; demo_2842 and demo_2986 had risen about
+  3 and 2 cm and come back down), the hand was 4 to 17 cm from it and the gripper command was still "open"; these were
+  slow successes that grasped late. So at 2.25 s the full-sensor monitor works mainly as an "is the can up yet?" check: it
+  misses failures that come after a good lift and flags slow but correct grasps.
 
-*TODO:* whether warnings come early enough to stop in
-time with the stop time from the Task 08 run (E16 with Rasha's 2.1 s: R11 stops 56% of the drops it catches, about
-1 in 10 of all drops, see section 6); the same analysis on the lockbox.
+Early enough to stop in time, with the stop time from the Task 08 run (E16, median 1.9 s): R11 stops 62% of the drops
+it catches, 11.8% of all drops; RF 55%, 9.0% (section 6). *TODO:* the same analysis on the lockbox.
 
 ## 8. Responsible ML
 
@@ -200,7 +201,8 @@ time with the stop time from the Task 08 run (E16 with Rasha's 2.1 s: R11 stops 
    threshold set for 5% false alarms on the training policies gives 1% to 18% on a held-out simulator checkpoint, and 2%
    to 40% on a held-out real-arm policy (`diffusion`), even though the average lands near the target. So a deployed
    monitor needs its threshold reset on a few successful attempts of each new policy before it is trusted.
-   Imperfect sensors (E13): with camera noise, delay and lost frames, the monitor keeps all its detection, but always-on
+   Imperfect sensors (E13): with camera noise, delay and lost frames at the realistic setting the monitor keeps all its
+   detection (at least 90% everywhere in the sweep; 0.94-0.99 at 20 mm noise for A1 and full sensors), but always-on
    tracking raises false alarms from 7.2% to 9.7%, so faults cost alarms rather than catches (`reports/e13/RESULT.md`).
    Within one policy against a new one (E4): on Can the gain over the rule is the same, but on the real arm a new
    policy costs about a third of it (ROC-AUC gain +0.24 within a policy, +0.17 on an unseen one), so the monitor should
@@ -209,7 +211,7 @@ time with the stop time from the Task 08 run (E16 with Rasha's 2.1 s: R11 stops 
    A false alarm costs about 11 s, a missed failure about 109 s, and too many alarms get ignored, so the operating point
    is set by false alarms per hour, not by accuracy. *TODO:* the deployment-bar verdict and what it means for a real cell.
 4. **Explainability.** Each alarm shows the sensors that drove it (per-feature contributions), so an operator or integrator
-   can check whether the reason makes physical sense. The section 7 case studies show the reasons do make physical sense but also show the monitor's limit: every confident miss and false alarm comes down to whether the can was off the table at 2.25 s (`reports/e15/case_explanations.md`). An operator seeing "can not lifted yet" as the reason can tell a slow grasp from a real failure, which is the point of showing it.
+   can check whether the reason makes physical sense. The section 7 case studies show the reasons do make physical sense but also show the monitor's limit: every confident miss and false alarm comes down mainly to the can's height at 2.25 s (`reports/e15/case_explanations.md`). An operator seeing "can not lifted yet" as the reason can tell a slow grasp from a real failure, which is the point of showing it.
 5. **Checking our own results.** Two scripts that should agree are checked against each other on every run. On Nov 26 this
    caught a bug: the adaptive monitor (task 03) set its alarm threshold on differently calibrated risks than the ones it was
    applied to, so its cheap-sensor monitor raised false alarms on 1.5% of successes instead of about 7%. That inflated the
@@ -389,8 +391,8 @@ closed-loop stop-and-retry test. Cleaning steps with counts: `reports/eda/cleani
 | Person | Parts |
 |---|---|
 | Abdallah | Repository and environment, simulator and our robot policy, gradient-boosted trees, real-arm evaluation, API, lockbox run, review of the splits |
-| Christia | Data cleaning and EDA, frozen splits and data card, shared feature module and leakage tests, logistic regression and random forest, comparison table, adaptive monitor and cost curves, model selection and freeze, Docker image, clean-machine reproduction, README |
-| Rasha | Problem evidence, cost model and deployment bar, imperfect-sensor wrapper, non-ML rules, one-class and sequence models, stop-and-retry loop, label checks, dashboard |
+| Christia | Data cleaning and EDA, frozen splits and data card, shared feature module and leakage tests, logistic regression and random forest, comparison table, adaptive monitor and cost curves, model selection and freeze, Docker image, clean-machine reproduction, watching the 30 label-check clips (task 06), README |
+| Rasha | Problem evidence, cost model and deployment bar, imperfect-sensor wrapper, non-ML rules, one-class and sequence models, stop-and-retry loop, label-check setup (task 06), dashboard |
 
 Every decision with its reason is logged in the team plan (one "Explainable" tab per member):
 https://claude.ai/artifact/FKC1vh93dHNzqLzd8ssw7R. Commits and pull requests show who wrote each file.
