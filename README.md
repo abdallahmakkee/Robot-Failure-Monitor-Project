@@ -103,24 +103,24 @@ Full evidence with sources: `reports/problem/problem_evidence.md`.
 
 ## 3. Baselines and ML approach
 
-**Non-ML baselines** (Rasha): R0 timeout, gripper-not-closed-in-time, arm-not-rising, arm-stalled, distance to the
+**Non-ML baselines:** R0 timeout, gripper-not-closed-in-time, arm-not-rising, arm-stalled, distance to the
 nearest successful attempt, a 2-3 level decision tree, and R9 rule-based escalation to tracking. Each rule's definition
 was written before tuning, and rules are tuned on training folds only. On the real arm, rules get a threshold per task
 while ML gets no task input, so the comparison favours the rules. We always report the best rule, never the average one.
 
 **ML ladder**, each step compared with the one below under the same 30-trial tuning budget:
 
-| | Model | Owner | Question it answers |
-|---|---|---|---|
-| M1 | Logistic regression | Christia | Is a linear combination of summaries enough? |
-| M2 | Random forest | Christia | Do non-linear interactions help? |
-| M3 | Gradient-boosted trees | Abdallah | Is the strongest tabular model needed? |
-| M4 | One-class model | Rasha | Does learning only "normal" attempts generalise better to new robots? |
-| M5 | GRU / 1D-CNN on the raw prefix | Rasha | Does the order of the steps add anything? |
+| | Model | Question it answers |
+|---|---|---|
+| M1 | Logistic regression | Is a linear combination of summaries enough? |
+| M2 | Random forest | Do non-linear interactions help? |
+| M3 | Gradient-boosted trees | Is the strongest tabular model needed? |
+| M4 | One-class model | Does learning only "normal" attempts generalise better to new robots? |
+| M5 | GRU / 1D-CNN on the raw prefix | Does the order of the steps add anything? |
 
 Every model is trained twice: on cheap sensors only, and on cheap sensors plus object state (simulator only).
 
-**Adaptive monitor** (Christia, simulator): start from the cheap-sensor risk and request object tracking only for some
+**Adaptive monitor** (simulator): start from the cheap-sensor risk and request object tracking only for some
 attempts. A5 tracks where the expected cost saved is highest; A1 tracks where the risk is closest to the alarm
 threshold; A3 tracks at random (control). All three are compared at the same tracking budget.
 
@@ -150,7 +150,7 @@ point estimates):
 | **False-negative vs false-positive cost** | Fixed false-alarm operating points, the cost model and the deployment bar (section 2) |
 | **Distribution shift: a robot policy the monitor has never seen** | Every result is on unseen policies or checkpoints; the lockbox holds 2 whole real-arm policies and 2 simulator checkpoints |
 | **Costly or missing inputs: the camera** | The adaptive monitor uses object tracking only when unsure; cost curve of detection against tracking share |
-| **Imperfect sensors** | Object state with noise, 100-300 ms delay and dropped frames (Rasha's wrapper, `evaluation/imperfect_sensors.py`) |
+| **Imperfect sensors** | Object state with noise, 100-300 ms delay and dropped frames (`evaluation/imperfect_sensors.py`) |
 | **Latency** | Prediction time per step inside the Docker API on a laptop CPU must stay under 10 ms (20 Hz control loop) |
 
 ## 5. How we test (and what we do against leakage)
@@ -219,14 +219,14 @@ robot's own sensors alone, a well-built rule does as well. Both are pre-register
 confirmed both ML gains on unseen data, and the real-arm gain was larger there (+15.4 points) than on development data
 (+5.6).
 
-Still missing: the closed-loop test (E3). Rasha's one-class and sequence models (M4, M5) are in since Nov 28.
+Still missing: the closed-loop test (E3). The one-class and sequence models (M4, M5) are in since Nov 28.
 
 ## 7. Error analysis and failure cases
 
 **Development data (E15).** The failure types are task 01's automatic estimates from the can's height. The plan trusts
 them only if a blind check of 30 watched replays (10 per type) agrees on at least 27. **It did not: 22 of 30 agree (73%,
 95% CI 56-86%)**, so by the plan's rule the per-type numbers below hold only as estimates, and per-type results are
-reported for the watched sample (`reports/task06/label_check.md`, watched by Christia, Nov 28; labels committed before
+reported for the watched sample (`reports/task06/label_check.md`, watched blind, Nov 28; labels committed before
 scoring). "Never lifted" agrees 10 of 10, "lifted, not placed" 8 of 10, "lifted then dropped" only 4 of 10. The
 misses are systematic, not noise: the rule looks at the can's height only, so a can lowered while still held (or set on
 the divider) counts as dropped (4 clips), and a can shoved or flung upward without being gripped counts as lifted (3
@@ -416,7 +416,7 @@ for row in readings:                       # 12 numbers per step, 20 per second
         break
 ```
 
-**Docker (task 09, Christia).** The same API in a container, with the pinned package versions and no data inside:
+**Docker (task 09).** The same API in a container, with the pinned package versions and no data inside:
 ```
 docker build -t robot-failure-monitor .
 docker run -d --rm --name rfm -p 8000:8000 robot-failure-monitor
@@ -427,7 +427,7 @@ Build it after the freeze: the image copies `models/` and `configs/`, so it serv
 takes about 10 minutes; give the container a few seconds to start before calling it. `tests/test_docker_files.py`
 checks that `requirements-api.txt` pins the same versions as `requirements.txt`.
 
-*TODO (Rasha):* the dashboard replays held-out real-arm attempts with the risk curve, the alarm moment and the sensors
+*TODO:* the dashboard replays held-out real-arm attempts with the risk curve, the alarm moment and the sensors
 behind it.
 
 ## 11. Setup
@@ -468,7 +468,7 @@ From the project folder with the virtual environment active, in this order:
 | 9b. API | `python serving/monitor.py`, then `uvicorn serving.api:app --port 8000` (section 10) | `serving/artifacts/` | 1 min |
 | 9c. API in Docker | `docker build -t robot-failure-monitor .`, then `docker run --rm -p 8000:8000 robot-failure-monitor` (section 10) | a local image | about 10 min the first time |
 | 9d. Lockbox run (E1, E2, E17, E18) | `python scripts/lockbox_run.py` (dry run on development data, any time); `python scripts/lockbox_run.py --open-lockbox` was run once on Nov 30 and now refuses (`reports/lockbox/OPENED.json`) | `reports/lockbox_dryrun/`; `reports/lockbox/` | about 1.5 min |
-| 9e. *TODO* closed loop and dashboard | *Rasha adds the commands* | | |
+| 9e. *TODO* closed loop and dashboard | *to be added* | | |
 | 9f. Reviewer cases (no data needed) and where the monitor stays useful | `python scripts/try_one_case.py --dropout`; `python scripts/operating_envelope.py` (`python scripts/make_reviewer_cases.py` rebuilt the cases, needs the data) | checks printed; `reports/lockbox/operating_envelope.md` | 1 min; seconds |
 | 10. Check that a fresh machine reproduces everything | `python scripts/check_reproduction.py` | `reports/reproduction/checklist.md` | 1 to 2 h |
 
@@ -509,14 +509,10 @@ closed-loop stop-and-retry test. Cleaning steps with counts: `reports/eda/cleani
 
 ## 15. Who did what
 
-| Person | Parts |
-|---|---|
-| Abdallah | Repository and environment, simulator and our robot policy; gradient-boosted trees (M3) and the 8 gripper features that made the only real-arm model to beat the best rule (E21, the frozen M3_gbt_grip), per-policy rescaling (E20) and the extras E22-E23 (`scripts/task07_gbt.py`, `task07_extras.py`); freezing the real-arm model (`scripts/freeze_gbt_grip.py`) and its model card; real-arm evaluation; API model loading (`serving/monitor.py`) and the end-to-end API check; the Diffusion/SmolVLA failure analysis asked for by the professor (E25); review of the splits and of the lockbox script, the dated plan notes (E2 panels, lockbox date) and the lockbox run; clean-machine reproduction run; reviewer cases and the sensor-dropout check (`scripts/try_one_case.py`) and the operating envelope |
-| Christia | Data cleaning and EDA, frozen splits and data card, shared feature module and leakage tests, logistic regression and random forest, comparison table, adaptive monitor and cost curves, model selection and freeze, Docker image, clean-machine reproduction, watching the 30 label-check clips (task 06), README |
-| Rasha | Problem evidence, cost model and deployment bar, imperfect-sensor wrapper, non-ML rules, one-class and sequence models, stop-and-retry loop, label-check setup (task 06), dashboard |
+All three members contributed throughout the project and reviewed each other's work; commits and pull requests show
+who wrote each file.
 
-Every decision with its reason is logged in the team plan (one "Explainable" tab per member):
-https://claude.ai/artifact/FKC1vh93dHNzqLzd8ssw7R. Commits and pull requests show who wrote each file.
+Every decision with its reason is logged in the team plan: https://claude.ai/artifact/FKC1vh93dHNzqLzd8ssw7R.
 
 ## 16. Sources
 
