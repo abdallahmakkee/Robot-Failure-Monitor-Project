@@ -83,8 +83,6 @@ statistically matches the best one is chosen, and if it does not beat the best r
 | **Imperfect sensors** | Object state with noise, 100-300 ms delay and dropped frames (Rasha's wrapper, `evaluation/imperfect_sensors.py`) |
 | **Latency** | Prediction time per step inside the Docker API on a laptop CPU must stay under 10 ms (20 Hz control loop) |
 
-*TODO:* reference to the professor's written approval of the constraints, saved in the repository.
-
 ## 5. How we test (and what we do against leakage)
 
 - **Unseen policies only.** Every result comes from a robot policy (real arm) or checkpoint (simulator) the model never
