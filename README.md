@@ -9,8 +9,9 @@ the monitor has never seen.
 
 EECE 490, Fall 2026-27, Path A (application-oriented ML system). Team: Abdallah Makke, Christia Daoud, Rasha Massoud.
 
-> **Status:** sections marked *TODO* are filled in after the lockbox is opened on Dec 1. Section 6 also lists the development
-> results so far (Nov 26), which are updated as the remaining models and rules arrive. Everything else is final.
+> **Status:** the lockbox was opened once on Nov 30 (moved from Dec 1 by a dated plan note) and its results are in
+> section 6 (`reports/lockbox/RESULT.md`). Section 6 also lists the development results. Sections still marked *TODO*
+> are being written.
 
 **Contents:** [Problem](#1-the-problem) · [What good enough means](#2-what-good-enough-means) ·
 [Baselines and models](#3-baselines-and-ml-approach) · [Constraints](#4-real-world-constraints) ·
@@ -95,8 +96,9 @@ statistically matches the best one is chosen, and if it does not beat the best r
   cannot yet see the failure. In an earlier exploration on the Lift task the gap was much larger (0.90-0.95 against
   0.31-0.64).
 - **Lockbox.** Simulator checkpoints 8 and 11 plus 20% of checkpoints 7, 9, 10 and 12, and 2 whole real-arm policies
-  (molmoact2 and grootn1.7, drawn by a rule fixed before any model existed), are opened once on Dec 1, after the model,
-  threshold and code are frozen and signed. Split rules and counts: `reports/data_card.md`.
+  (molmoact2 and grootn1.7, drawn by a rule fixed before any model existed), were opened once, on Nov 30 (moved from
+  Dec 1 by a dated note in the plan, agreed by the team), after the model, threshold and code were frozen and signed.
+  Split rules and counts: `reports/data_card.md`; the opening record: `reports/lockbox/OPENED.json`.
 - **Fixed early prefixes.** Real-arm failures run much longer than successes, so length alone gives the answer away.
   Models see only the first T seconds (2, 4, 5, 6 or 8 s on the real arm; 0.75 to 3 s in the simulator), and attempts
   that already ended before T are dropped at that time.
@@ -110,17 +112,18 @@ statistically matches the best one is chosen, and if it does not beat the best r
 
 ## 6. Results
 
-*TODO (after Dec 1).* Filled from these files only, never typed by hand:
+**Lockbox results (the headline; opened once, Nov 30).** Frozen models and thresholds from the signed memo, scored once
+by `scripts/lockbox_run.py --open-lockbox` on attempts nobody had looked at. Every figure is copied from
+`reports/lockbox/RESULT.md`. "Beats" and "clearly beats" as defined below.
 
-| Question | Source |
+| Question | Lockbox result |
 |---|---|
-| Real arm: does ML beat the best rule on unseen policies? (E1, headline) | lockbox run; `reports/task02/combined_armnetbench.md` for development |
-| Simulator: does the adaptive monitor beat the best rule? (E2) | lockbox run; `reports/task03/decision_robomimic_t45.md` |
-| Is object tracking worth its cost? (E12) | `reports/task03/cost_curve_robomimic_t45.png`, decision table |
-| Does each ML step earn its place? (E10) | `reports/task02/ladder_*.csv` |
-| Deployment bar verdict (E18) | lockbox run, `evaluation/costs.py` |
-| Closed loop: successful picks per hour (E3) | Rasha's stop-and-retry runs |
-| Latency (E14) | `reports/e14/RESULT.md` (done Nov 28, see the development results) |
+| **Real arm, 2 unseen policies (grootn1.7, molmoact2), 5 s, 10% false-alarm target: ML vs the best rule (E1)** | **M3_gbt_grip catches 48.9% of failures (95% CI 44.8 to 53.1%), the best rule R1 33.5% (29.7 to 37.4%): +15.4 points (CI +11.0 to +20.2), ML clearly beats the rule.** ROC-AUC 0.810 vs 0.593 (DeLong p = 3.7e-14). ML wins on both policies (grootn1.7 42.1% vs 25.5%, molmoact2 51.4% vs 36.4%). As on development data, part of the lead is extra alarms: ML alarms on 11.7% of successes (CI 6.7 to 17.4%), R1 on 6.5% (2.7 to 10.5%). 700 attempts still running at 5 s, 546 failures |
+| **Simulator, unseen checkpoints 8 and 11, 2.25 s, 5% target (E2, panel A, headline)** | Full sensors: RF (M2_rf) 45.7% vs the best rule R5 39.6%: +6.1 points (CI +1.5 to +10.9), **ML clearly beats the rule**; ROC-AUC 0.864 vs 0.744. Cheap sensors, the deployed rule R11: 31.8%. 600 attempts, 374 failures |
+| Simulator, held-out attempts of checkpoints 7, 9, 10, 12 (E2, panel B, secondary, never pooled with A) | RF 47.2% vs R5 37.3%: +9.9 points (CI +0.0 to +18.6), **no clear difference** (the interval touches 0); ROC-AUC 0.908 vs 0.756. 239 attempts, 142 failures |
+| Cost (E17), share of the no-monitor cost removed at 10 : 1 : 0.2 | Real arm: ML 27%, 38%, 44% at 5%, 10%, 20% failures, R1 21%, 28%, 31%. **The ranking flips inside the 5-20 weight range:** with a missed failure worth 5 false alarms or less, R1 is cheaper; from 10 up, ML. Simulator panel A: R11 (cheap) ranks first for weights 5 to 20 (robust), then M2_rf, then R5 |
+| **Deployment bar (E18)**: at least 12 resets prevented per 8-h shift and at most 6 false alarms per hour (300 attempts/h, 5% failures) | **Fail for every deployed monitor, on false alarms only.** Real arm M3_gbt_grip: 58.6 resets prevented per shift (CI 53.3 to 63.6) but 33.3 false alarms per hour (20.3 to 48.1). Simulator panel A: R11 35.7 and 26.5; M2_rf 52.2 and 24.0. Saved shares from E16 (1.9 s stop): 0.93 to 1.00, upper bounds |
+| Not run on the lockbox | The plan's E1 panel at 2, 4, 6, 8 s (only the 5 s model was frozen); the cheap-sensor ML model and the adaptive monitor A5 (not frozen; R11 is deployed there). Every other experiment is development data only |
 
 **Development results (Nov 27, lockbox not opened).** These come from the development data only, with unseen-policy
 folds, and are not the headline numbers. Each figure is copied from the file named next to it. "Beats" means the paired
@@ -144,9 +147,11 @@ folds, and are not the headline numbers. Each figure is copied from the file nam
 
 **What the development results say so far.** Machine learning earns its place in two cases only: when it can see where
 the can is (simulator, full sensors), and on the real arm when gradient-boosted trees get gripper features. With the
-robot's own sensors alone, a well-built rule does as well. Both are pre-registered outcomes; the lockbox (Dec 1) decides.
+robot's own sensors alone, a well-built rule does as well. Both are pre-registered outcomes. The lockbox (above)
+confirmed both ML gains on unseen data, and the real-arm gain was larger there (+15.4 points) than on development data
+(+5.6).
 
-Still missing: the closed-loop test (E3) and the lockbox run. Rasha's one-class and sequence models (M4, M5) are in since Nov 28.
+Still missing: the closed-loop test (E3). Rasha's one-class and sequence models (M4, M5) are in since Nov 28.
 
 ## 7. Error analysis and failure cases
 
@@ -184,7 +189,8 @@ Source: `reports/e15/RESULT.md`.
   misses failures that come after a good lift and flags slow but correct grasps.
 
 Early enough to stop in time, with the stop time from the Task 08 run (E16, median 1.9 s): R11 stops 62% of the drops
-it catches, 11.8% of all drops; RF 55%, 9.0% (section 6). *TODO:* the same analysis on the lockbox.
+it catches, 11.8% of all drops; RF 55%, 9.0% (section 6). The plan opens the lockbox only for E1, E2, E17 and E18, so
+this analysis is not repeated there; the deployment bar (E18) uses these development saved shares.
 
 ## 8. Responsible ML
 
@@ -209,7 +215,11 @@ it catches, 11.8% of all drops; RF 55%, 9.0% (section 6). *TODO:* the same analy
    be re-tuned on each new real-arm policy (`reports/e4/RESULT.md`).
 3. **Human oversight and the cost of wrong predictions.** The monitor suggests an abort; the operator stays in the loop.
    A false alarm costs about 11 s, a missed failure about 109 s, and too many alarms get ignored, so the operating point
-   is set by false alarms per hour, not by accuracy. *TODO:* the deployment-bar verdict and what it means for a real cell.
+   is set by false alarms per hour, not by accuracy. On the lockbox every deployed monitor fails the deployment bar on
+   false alarms (24 to 33 per hour against at most 6), while it prevents far more resets than required (36 to 59 per
+   shift against 12). By the plan's pre-registered reading, a fail on false alarms with a pass on resets means the
+   monitor needs a slower cell or a stricter threshold, not that it is useless. In a real cell it should run with an
+   operator who confirms each stop, not abort on its own.
 4. **Explainability.** Each alarm shows the sensors that drove it (per-feature contributions), so an operator or integrator
    can check whether the reason makes physical sense. The section 7 case studies show the reasons do make physical sense but also show the monitor's limit: every confident miss and false alarm comes down mainly to the can's height at 2.25 s (`reports/e15/case_explanations.md`). An operator seeing "can not lifted yet" as the reason can tell a slow grasp from a real failure, which is the point of showing it.
 5. **Checking our own results.** Two scripts that should agree are checked against each other on every run. On Nov 26 this
@@ -221,9 +231,21 @@ it catches, 11.8% of all drops; RF 55%, 9.0% (section 6). *TODO:* the same analy
 
 ## 9. Recommendation and when not to use it
 
-*TODO (after Dec 1):* the final recommendation from the lockbox, with its evidence.
+**Final recommendation (lockbox, Nov 30; `reports/lockbox/RESULT.md`).**
+- **Real arm: use the ML monitor (M3_gbt_grip) instead of the best rule.** On 2 policies it never saw it catches 48.9%
+  of failures at 5 s against R1's 33.5% (+15.4 points, CI +11.0 to +20.2), with ROC-AUC 0.81 against 0.59. Say with it
+  that it raises more false alarms than the rule at this setting (11.7% against 6.5% of successes), and that the
+  ranking by cost depends on the cell: where a missed failure costs no more than about 5 false alarms, R1 is cheaper.
+- **Simulator: with object tracking, use the random forest** (+6.1 points over the best rule on unseen checkpoints,
+  clearly beats). With the robot's own sensors only, the rule R11 stays deployed.
+- **Not as an automatic abort yet.** Every deployed monitor fails the deployment bar on false alarms (24 to 33 per hour,
+  bar 6) while passing on resets prevented. Run it as a warning that an operator confirms, or in a slower cell, or with
+  a stricter threshold set on that cell's own successes.
+- **On a new robot policy, collect some labelled attempts first.** The lockbox policies worked, but on development data
+  two of five policies (Diffusion, SmolVLA) did not (E25: `reports/e25/RESULT.md`); adding some of the new policy's own
+  attempts fixed both. Until then, compare the monitor with the rule on that robot's first attempts.
 
-**Where the development data points (preview memo, not signed).** Real arm: gradient-boosted trees with gripper features
+**What the development data pointed to before the lockbox (preview memo).** Real arm: gradient-boosted trees with gripper features
 (M3_gbt_grip), the only model that beats the best rule, with its higher false-alarm rate stated next to it. Simulator,
 robot's own sensors only: the rule R11, because no model beats it (the best, M5, by +4.4 points, not clearly). Simulator with object state: random forest.  Whether
 any of them is worth deploying is still open: that is the deployment-bar verdict (E18), which needs the lead times (E16)
@@ -349,7 +371,8 @@ From the project folder with the virtual environment active, in this order:
 | 9a. Simulator (WSL or Linux, see `sim/requirements-sim.txt`): train our robot policy, replay attempts as video | `python sim/make_bc_rnn_config.py`, then `python -m robomimic.scripts.train --config configs/bc_rnn_can_ph.json`; `python sim/show_arm.py` | `experiments/results/bc_rnn_can_ph/`, `sim/videos/` | about 10 h (CPU); minutes |
 | 9b. API | `python serving/monitor.py`, then `uvicorn serving.api:app --port 8000` (section 10) | `serving/artifacts/` | 1 min |
 | 9c. API in Docker | `docker build -t robot-failure-monitor .`, then `docker run --rm -p 8000:8000 robot-failure-monitor` (section 10) | a local image | about 10 min the first time |
-| 9d. *TODO* lockbox run, closed loop and dashboard | *Abdallah and Rasha add their commands* | | |
+| 9d. Lockbox run (E1, E2, E17, E18) | `python scripts/lockbox_run.py` (dry run on development data, any time); `python scripts/lockbox_run.py --open-lockbox` was run once on Nov 30 and now refuses (`reports/lockbox/OPENED.json`) | `reports/lockbox_dryrun/`; `reports/lockbox/` | about 1.5 min |
+| 9e. *TODO* closed loop and dashboard | *Rasha adds the commands* | | |
 | 10. Check that a fresh machine reproduces everything | `python scripts/check_reproduction.py` | `reports/reproduction/checklist.md` | 1 to 2 h |
 
 Add `--quick` to steps 4 and 7 for a few-minute smoke test. `python -m pytest -q` runs the unit and leakage tests.
