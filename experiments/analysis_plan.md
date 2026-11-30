@@ -29,6 +29,10 @@ change it after that experiment has produced numbers. Cost weights and the deplo
   checkpoints 10–13 are 9–12 here.
 - **Lockbox.** Opened once, on Dec 1, only for E1, E2, E17 and E18. No entry below is re-run on the lockbox
   after it is opened.
+  - **Dated note, Nov 30 (Abdallah, agreed by Christia and Rasha), written before the lockbox is opened.** The
+    lockbox run moves from Dec 1 to Nov 30, to leave all of Dec 1 for the write-up before the Dec 2 deadline. Nothing
+    else changes: still opened once, only for E1, E2, E17 and E18, with the frozen models and thresholds of the signed
+    memo, by `scripts/lockbox_run.py --open-lockbox` from a clean main, with the team together.
 
 ## Primary experiments
 
