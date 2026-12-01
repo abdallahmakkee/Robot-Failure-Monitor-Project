@@ -550,8 +550,7 @@ analysis plan and the selection memo, signed by all three). Main ownership:
 **Abdallah Makke**
 - Repository setup (structure, pinned versions, data download, simulator replay) and the simulator robot policy
   (BC-RNN training)
-- Real-arm ML model: gradient-boosted trees with SHAP; E20–E23; the gripper features (E21) that made the ML beat the
-  rule; freezing the final model
+- Real-arm ML model: gradient-boosted trees with SHAP; E20–E23; the gripper features (E21); freezing the final model
 - First version of the API; end-to-end API check; model card
 - Closed-loop test E3 on our own robot policy
 - E25 (the professor's question about the Diffusion robot)
