@@ -20,9 +20,10 @@ is reset by hand. This monitor reads the robot's own joint sensors and, 5 s into
 to fail, so the operator (or the cell) can stop and retry early. The current practice it is compared with is the best
 hand-written rule a robot engineer would use (R1: "the gripper closed fully, so it holds nothing").
 
-[![The dashboard on a failed attempt: the ML monitor alarms at 5 s (click to watch the video)](reports/figures/dashboard_two_attempts.png)](reports/figures/dashboard_two_attempts.mp4)
+![The dashboard on two real-arm attempts: a failure alarmed at 5 s, then a success with no alarm](reports/figures/dashboard_two_attempts.gif)
 
-*Click the picture to watch (46 s): the dashboard replaying two real-arm attempts, both called correctly. Episode 32
+*The dashboard replaying two real-arm attempts at 1.5x speed, both called correctly (full video:
+[`dashboard_two_attempts.mp4`](reports/figures/dashboard_two_attempts.mp4)). Episode 32
 (robot policy ACT) fails: the ML monitor's risk crosses its threshold and it alarms at 5 s. Episode 228 (pi0.5)
 succeeds: the risk stays below the threshold and there is no alarm. The risk shown is each attempt's held-out score
 (its robot was left out of training). The headline numbers on robots the model never saw are in section 6.*
