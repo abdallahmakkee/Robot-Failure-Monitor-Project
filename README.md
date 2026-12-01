@@ -497,6 +497,10 @@ clean copy: `reports/reproduction/dashboard_check.md`.
 
 ![Dashboard: a failed attempt, ML alarm at 5 s](reports/reproduction/dashboard_video_fail_ep0.png)
 
+Screen recording of the dashboard (85 s): [`reports/figures/dashboard_demo.mp4`](reports/figures/dashboard_demo.mp4).
+It shows development attempts, robots the model saw in training, so the risk there is optimistic (the page says so);
+the honest numbers are the lockbox results in section 6.
+
 ## 11. Setup
 
 Requires Python 3.11 to 3.13 and Git. Docker Desktop is needed for the API.
