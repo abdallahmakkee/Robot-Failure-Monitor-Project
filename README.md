@@ -20,11 +20,12 @@ is reset by hand. This monitor reads the robot's own joint sensors and, 5 s into
 to fail, so the operator (or the cell) can stop and retry early. The current practice it is compared with is the best
 hand-written rule a robot engineer would use (R1: "the gripper closed fully, so it holds nothing").
 
-![A failed attempt on a robot the model never saw: the ML monitor alarms at 5 s, the rule does not](reports/figures/episode170_alarm.gif)
+[![The dashboard on a failed attempt: the ML monitor alarms at 5 s (click to watch the video)](reports/figures/dashboard_two_attempts.png)](reports/figures/dashboard_two_attempts.mp4)
 
-*Lockbox attempt 170 (grootn1.7, a robot policy the model never saw), front camera at 2x speed. The ring is never
-placed. The ML monitor alarms at 5 s (risk 0.62, threshold 0.598); the rule R1 does not. Without a monitor the attempt
-runs for about 22 s and then needs a manual reset.*
+*Click the picture to watch (46 s): the dashboard replaying two real-arm attempts, both called correctly. Episode 32
+(robot policy ACT) fails: the ML monitor's risk crosses its threshold and it alarms at 5 s. Episode 228 (pi0.5)
+succeeds: the risk stays below the threshold and there is no alarm. The risk shown is each attempt's held-out score
+(its robot was left out of training). The headline numbers on robots the model never saw are in section 6.*
 
 **1. Try it (2 minutes, no dataset, no server).** After `pip install -r requirements.txt`:
 ```
@@ -498,8 +499,8 @@ clean copy: `reports/reproduction/dashboard_check.md`.
 ![Dashboard: a failed attempt, ML alarm at 5 s](reports/reproduction/dashboard_video_fail_ep0.png)
 
 Screen recording of the dashboard (85 s): [`reports/figures/dashboard_demo.mp4`](reports/figures/dashboard_demo.mp4).
-It shows development attempts, robots the model saw in training, so the risk there is optimistic (the page says so);
-the honest numbers are the lockbox results in section 6.
+It replays three development attempts with their held-out scores (each attempt's robot left out of training): a
+failure caught at 5 s, a success with no alarm, and a missed failure. The lockbox results are in section 6.
 
 ## 11. Setup
 
