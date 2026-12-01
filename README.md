@@ -557,16 +557,21 @@ analysis plan and the selection memo, signed by all three). Main ownership:
 - Clean-machine reproduction check; running the lockbox; reviewer cases and sensor-dropout test
 
 **Christia Daoud**
-- Data cleaning and exploration; the frozen train/test splits and data card; shared feature module, prediction-file
-  format and leakage tests
-- Baseline ML models: logistic regression and random forest, with calibration (the random forest is the frozen
-  simulator model); adaptive monitor; the comparison table of all models and rules
-- Evaluation design: analysis plan, selection memo and the E24 comparison; first full README write-up
-- Leakage and shortcut checks (E5, E6), within-robot upper bound (E4), imperfect sensors (E13), case studies (E15),
-  lead times (E16)
-- Final freeze script and the lockbox script (E1, E2, E17, E18) with a dry run
-- Docker image and speed checks (E14); clean-machine reproduction script and first runs; dashboard check and backup demo
-  video; label check (watching the 30 clips)
+- Data cleaning and exploration; the frozen train/test splits, the leave-one-task-out folds (E19) and the data card;
+  shared feature module, prediction-file format and leakage tests
+- Logistic regression and random forest with three class-balance options and calibration (the random forest is the
+  frozen simulator model); adaptive monitor and cost curves (E7, E12, E17); the comparison table of all models and
+  rules; two calibration bugs found and fixed by cross-checking scripts
+- Evaluation design: the project plan and checklist, the analysis plan (with a dated note written before each
+  experiment ran), the pre-registered selection rules, the selection memo and the E24 comparison; the final freeze
+  script and the lockbox script (E1, E2, E17, E18) with a dry run
+- Leakage and shortcut checks (E5, E6), within-robot upper bound (E4), imperfect sensors (E13), failure types and case
+  studies (E15), lead times (E16); the label check (watched and labelled the 30 replay clips blind)
+- Docker image and its prediction check, speed checks (E14) and the end-to-end API check against the container;
+  clean-machine reproduction script and first runs (found and fixed a Windows bug in the data cleaning); closed-loop
+  reproduction on a second computer (identical results)
+- First full README write-up and the final report; dashboard check on a clean copy and the backup demo video; reviews
+  of teammates' pull requests
 
 **Rasha Massoud**
 - Problem evidence and the deployment bar
