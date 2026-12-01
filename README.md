@@ -497,6 +497,10 @@ clean copy: `reports/reproduction/dashboard_check.md`.
 
 ![Dashboard: a failed attempt, ML alarm at 5 s](reports/reproduction/dashboard_video_fail_ep0.png)
 
+Screen recording of the dashboard (85 s): [`reports/figures/dashboard_demo.mp4`](reports/figures/dashboard_demo.mp4).
+It shows development attempts, robots the model saw in training, so the risk there is optimistic (the page says so);
+the honest numbers are the lockbox results in section 6.
+
 ## 11. Setup
 
 Requires Python 3.11 to 3.13 and Git. Docker Desktop is needed for the API.
@@ -580,13 +584,24 @@ All three of us worked on every stage, reviewed each other's pull requests, and 
 analysis plan and the selection memo, signed by all three). Main ownership:
 
 **Abdallah Makke**
-- Repository setup (structure, pinned versions, data download, simulator replay) and the simulator robot policy
-  (BC-RNN training)
-- Real-arm ML model: gradient-boosted trees with SHAP; E20–E23; the gripper features (E21); freezing the final model
-- First version of the API; end-to-end API check; model card
-- Closed-loop test E3 on our own robot policy
-- E25 (the professor's question about the Diffusion robot)
-- Clean-machine reproduction check; running the lockbox; reviewer cases and sensor-dropout test
+- Repository setup: structure, pinned requirements, the data download script (real arm and simulator, with the human
+  demonstrations), the simulator replay script and pinned simulator versions
+- Simulator robot policy: BC-RNN training config and the trained policy (committed so teammates can run the closed
+  loop); the reset fix that matches robomimic's own rollout (6/20 to 16/20 picks on tuning seeds); disturbances frozen
+  as none before any comparison run
+- Real-arm ML model: gradient-boosted trees (M3) with SHAP; from the SHAP results, the 8 gripper features (E21);
+  per-robot normalisation (E20), majority vote (E22) and the ten-attempt setup (E23), each reported though they did not
+  help; the freeze script for `M3_gbt_grip`; reported the calibrated-risk-above-1 bug
+- Serving: the first version of the API (session, step and predict endpoints) serving the frozen model with its
+  SHA-256 check; the end-to-end API check (10 real-arm attempts streamed step by step match the frozen model 10/10,
+  invalid requests refused); the frozen model files committed so the API, Docker and tests work from a fresh clone
+- Closed loop E3 setup (three dated plan notes, the loop pipeline and real-time checks, monitors re-fitted on our own
+  policy as a labelled extra) and E25, the professor's question on why the Diffusion and SmolVLA robots are hard (own-
+  robot data fixes both; rescaling does not)
+- Lockbox and final results: the dated note moving the run to Nov 30 (agreed by all three), the one lockbox run and its
+  results, the deployment-bar verdict, final recommendation and decision trace; the model card for the frozen model;
+  the clean-machine reproduction checklist; reviewer material (8 lockbox cases runnable without the dataset, the
+  sensor-dropout test, the operating envelope, the attempt walkthrough and GIF); reviews of teammates' pull requests
 
 **Christia Daoud**
 - Data cleaning and exploration; the frozen train/test splits, the leave-one-task-out folds (E19) and the data card;
