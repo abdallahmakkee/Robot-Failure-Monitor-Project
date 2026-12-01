@@ -602,7 +602,7 @@ analysis plan and the selection memo, signed by all three). Main ownership:
 - Lockbox and final results: the dated note moving the run to Nov 30 (agreed by all three), the one lockbox run and its
   results, the deployment-bar verdict, final recommendation and decision trace; the model card for the frozen model;
   the clean-machine reproduction checklist; reviewer material (8 lockbox cases runnable without the dataset, the
-  sensor-dropout test, the operating envelope, the attempt walkthrough and GIF); reviews of teammates' pull requests
+  sensor-dropout test, the operating envelope, the attempt walkthrough and the README demo video); reviews of teammates' pull requests
 
 **Christia Daoud**
 - Data cleaning and exploration; the frozen train/test splits, the leave-one-task-out folds (E19) and the data card;
