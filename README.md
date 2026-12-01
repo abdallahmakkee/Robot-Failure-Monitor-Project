@@ -544,8 +544,37 @@ closed-loop stop-and-retry test. Cleaning steps with counts: `reports/eda/cleani
 
 ## 15. Who did what
 
-All three members contributed throughout the project and reviewed each other's work; commits and pull requests show
-who wrote each file.
+All three of us worked on every stage, reviewed each other's pull requests, and made the main decisions together (the
+analysis plan and the selection memo, signed by all three). Main ownership:
+
+**Abdallah Makke**
+- Repository setup (structure, pinned versions, data download, simulator replay) and the simulator robot policy
+  (BC-RNN training)
+- Real-arm ML model: gradient-boosted trees with SHAP; E20–E23; the gripper features (E21) that made the ML beat the
+  rule; freezing the final model
+- First version of the API; end-to-end API check; model card
+- Closed-loop test E3 on our own robot policy
+- E25 (the professor's question about the Diffusion robot)
+- Clean-machine reproduction check; running the lockbox; reviewer cases and sensor-dropout test
+
+**Christia Daoud**
+- Data cleaning and exploration; the frozen train/test splits and data card; shared feature module, prediction-file
+  format and leakage tests
+- Baseline ML models: logistic regression and random forest, with calibration (the random forest is the frozen
+  simulator model); adaptive monitor
+- Evaluation design: analysis plan, selection memo and the E24 comparison; first full README write-up
+- Leakage and shortcut checks (E5, E6), within-robot upper bound (E4), imperfect sensors (E13), case studies (E15),
+  lead times (E16)
+- Final freeze script and the lockbox script (E1, E2, E17, E18) with a dry run
+- Docker and speed checks (E14); dashboard check; label check (watching the 30 clips)
+
+**Rasha Massoud**
+- Problem evidence and the deployment bar
+- Simple rules R1–R11, including the deployed simulator rule (R11) and its freeze
+- One-class (M4) and sequence (M5) models
+- Stop-and-retry loop through the API, with disturbance hooks
+- Stop time, imperfect-sensor and repeatability results; label-check setup and robot-guessing scripts
+- The dashboard (video playback with live risk) and serving improvements
 
 Decisions and their reasons are recorded in the repository: `experiments/analysis_plan.md` (with dated notes) and
 `reports/selection_memo.md`.
