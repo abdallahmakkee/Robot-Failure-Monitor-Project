@@ -93,7 +93,7 @@ setup: `reports/reproduction/checklist.md`.
 | **Cost** | A missed failure costs about 109 s of cell time (19 s running + 90 s reset); a false alarm costs about 11 s (one success cycle lost). So a missed failure costs about 10 false alarms. |
 | **Why ML might help** | Simple rules (timeouts, "gripper not closed in time", "arm not rising") each read one signal. A failing grasp can show up as a pattern across many joints, speeds and commands at once, which a learned model can combine. Whether that is worth the added complexity is the question this project answers, against the strongest rule we can build. |
 
-**One real attempt, today and with the monitor** (lockbox attempt 170, above; the cost figures are the project's cost
+**One real attempt, today and with the monitor** (lockbox attempt 170, a robot the model never saw; the cost figures are the project's cost
 model, `configs/costs_and_bar.json`):
 - *Today:* the robot misses the ring and keeps going. Nothing in the cell flags it, so the attempt runs to its end at
   about 22 s, some 17 s after the monitor's check time, and then an operator clears and resets the cell (90 s). About 107 s
