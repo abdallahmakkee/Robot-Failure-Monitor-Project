@@ -611,9 +611,9 @@ analysis plan and the selection memo, signed by all three). Main ownership:
 - Logistic regression and random forest with three class-balance options and calibration (the random forest is the
   frozen simulator model); adaptive monitor and cost curves (E7, E12, E17); the comparison table of all models and
   rules; two calibration bugs found and fixed by cross-checking scripts
-- Evaluation design: the project plan and checklist, the analysis plan (with a dated note written before each
-  experiment ran), the pre-registered selection rules, the selection memo and the E24 comparison; the final freeze
-  script and the lockbox script (E1, E2, E17, E18) with a dry run
+- Evaluation design: the project plan and checklist, the analysis plan's dated notes (E4-E7, E13, E16, E24), each
+  written before the experiment ran, the pre-registered selection rules, the selection memo and the E24 comparison; the
+  final freeze script and the lockbox script (E1, E2, E17, E18) with a dry run
 - Leakage and shortcut checks (E5, E6), within-robot upper bound (E4), imperfect sensors (E13), failure types and case
   studies (E15), lead times (E16); the label check (watched and labelled the 30 replay clips blind)
 - Docker image and its prediction check, speed checks (E14) and the end-to-end API check against the container;
