@@ -160,9 +160,11 @@ def main() -> None:
            "(rebuilt from task 02's saved settings; every rebuilt score matches `cases.csv`). Contributions are path "
            "contributions of the forest: base rate + contributions = score. Positive = pushed towards failure. "
            "Threshold for 5% false alarms is about 0.78-0.80 depending on the fold.", "",
-           "Failure types come from the can-height rule, which the task 06 replay check (set up by Rasha, 30 clips "
-           "watched blind by Christia) found unreliable for drops "
-           "(22/30 agree, `reports/task06/label_check.md`), so \"lifted then dropped\" below is the automatic label.", ""]
+           "Failure types come from the automatic can-height rule. The task 06 replay check (set up by Rasha, 30 clips "
+           "watched blind by Christia) agreed on only 22 of 30 and confirmed only 4 of 10 automatic \"lifted then "
+           "dropped\" as real drops (`reports/task06/label_check.md`). None of the 5 missed failures below was in the "
+           "watched sample, so \"lifted then dropped\" is an unverified automatic label: they are confident misses, "
+           "not confirmed drops. The sensor contributions come from recorded states and do not depend on the label.", ""]
     md += ["## Per-sensor summary (sum of contributions)", "",
            "| case | id | score | " + " | ".join(sorted(long.sensor.unique())) + " |",
            "|---|---|---|" + "---|" * long.sensor.nunique()]

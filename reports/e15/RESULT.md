@@ -1,60 +1,66 @@
 # E15: error analysis by failure type (simulator, development data only)
 
-**Label caveat:** the failure types are task 01's automatic estimates from the can's height. E15 trusts them only if the task 06 replay check (set up by Rasha, 30 clips watched blind by Christia) agrees on at least 27 of 30. It agreed on 22 of 30 (only 4 of 10 automatic 'lifted then dropped' were real drops; `reports/task06/label_check.md`), so the per-type numbers below use the automatic labels.
+**Primary analysis: the watched sample.** The plan's gate (task 06): automatic failure types may be used for per-type results only if the blind replay check agrees on at least 27 of 30. It agreed on 22 of 30, so per-type results below use only the 30 watched attempts and their watched labels (`reports/task06/label_check_results.csv`). The analysis on all 569 development failures with the automatic labels is kept, unchanged, as an exploratory analysis: `RESULT_exploratory_automatic_labels.md`.
 
-Operating point: 5% false alarms, thresholds from validation folds only. Development attempts at 2.25 s per type (full sensors): {'never lifted': 362, 'lifted then dropped': 178, 'lifted, not placed': 29}.
+Nothing is retrained or re-thresholded: saved development predictions, frozen 5%-false-alarm thresholds from validation folds. Every watched attempt is a development attempt (checked against the splits file); the lockbox is not read.
 
-## Detection per failure type at 2.25 s
+## The watched sample
 
-| tier | model | (false-alarm rate) | lifted then dropped | lifted, not placed | never lifted |
-|---|---|---|---|---|---|
-| cheap | M1_logreg | 0.059 | 0.23 | 0.207 | 0.445 |
-| cheap | M2_rf | 0.074 | 0.169 | 0.241 | 0.472 |
-| cheap | M3_gbt | 0.043 | 0.124 | 0.207 | 0.345 |
-| cheap | best rule (R11) | 0.051 | 0.191 | 0.207 | 0.436 |
-| full | M1_logreg | 0.061 | 0.236 | 0.31 | 0.552 |
-| full | M2_rf | 0.072 | 0.163 | 0.207 | 0.63 |
-| full | M3_gbt | 0.038 | 0.157 | 0.172 | 0.5 |
-| full | best rule (R5) | 0.049 | 0.18 | 0.207 | 0.511 |
+Drawn 10 per **automatic** type, not at random, so its type proportions and unweighted rates describe these 30 attempts only. 8 of the 30 watched labels are marked 'not sure'.
 
-Every time, with 95% intervals: `reports/e15/detection_by_type.csv`.
+Automatic (rows) against watched (columns):
 
-## Prediction written in advance: object state helps more for 'lifted then dropped' than for 'never lifted'
+| failure_type_estimate | never lifted | lifted then dropped | lifted, not placed |
+|---|---|---|---|
+| never lifted | 10 | 0 | 0 |
+| lifted then dropped | 2 | 4 | 4 |
+| lifted, not placed | 2 | 0 | 8 |
 
-Gain = detection with full sensors minus cheap sensors, same model, same attempts. 'Confirmed' = the 95% interval of (gain on dropped - gain on never lifted) lies above 0 (the plan's definition of 'beats').
+## Detection by watched type, random forest at 2.25 s (5% false-alarm threshold)
 
-| model | t | seconds | gain_dropped | gain_never_lifted | n_dropped | n_never_lifted | difference | ci_low | ci_high | verdict |
+| watched type | watched attempts | RF cheap: caught (95% Wilson) | RF full: caught (95% Wilson) | RF full, weighted to all dev failures (95%) |
+|---|---|---|---|---|
+| never lifted | 14 | 4/14 = 29% (12%-55%) | 4/14 = 29% (12%-55%) | 23% (1%-50%) |
+| lifted then dropped | 4 | 1/4 = 25% (5%-70%) | 1/4 = 25% (5%-70%) | 25% (0%-75%) |
+| lifted, not placed | 12 | 3/12 = 25% (9%-53%) | 1/12 = 8% (1%-35%) | 3% (0%-11%) |
+
+The weighted column weights each watched attempt by (development failures of its automatic type) / 10, a stratified estimate for all development failures; with 10 attempts per stratum and only 4 watched drops its interval is wide and it is not a substitute for a larger watched sample. Every model, tier and time: `watched_detection_by_type.csv`.
+
+**How noisy 10 per type is.** In the one stratum where the labels fully agree (automatic 'never lifted', 10 of 10 confirmed), the random forest with full sensors caught 2 of the 10 watched attempts, against 63% of all 362 such development failures. Drawing 2 or fewer by chance has probability 0.007: the watched sample happened to contain hard never-lifted attempts (task 06 drew them uniformly at random within each automatic type). So per-type rates from this sample, weighted or not, are imprecise, and differences between types on it should not be read as real.
+
+## Prediction written in advance: object state helps more for drops than for never-lifted
+
+Same test as before (gain = full minus cheap detection, same model, same attempts; 'confirmed' if the 95% interval lies above 0, 'opposite' if below), on the watched labels, stratified bootstrap. 'Inconclusive' when the interval spans 0.
+
+| model | t | seconds | n_dropped | n_never_lifted | gain_dropped | gain_never_lifted | difference | ci_low | ci_high | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M1_logreg | 15 | 0.75 | 0.045 | 0.052 | 178 | 362 | -0.008 | -0.053 | 0.04 | not confirmed |
-| M1_logreg | 30 | 1.5 | -0.017 | 0.077 | 178 | 362 | -0.094 | -0.16 | -0.03 | opposite |
-| M1_logreg | 45 | 2.25 | 0.006 | 0.108 | 178 | 362 | -0.102 | -0.156 | -0.048 | opposite |
-| M1_logreg | 60 | 3.0 | 0.039 | 0.124 | 178 | 362 | -0.085 | -0.148 | -0.024 | opposite |
-| M2_rf | 15 | 0.75 | 0.039 | 0.036 | 178 | 362 | 0.003 | -0.036 | 0.045 | not confirmed |
-| M2_rf | 30 | 1.5 | -0.017 | 0.028 | 178 | 362 | -0.044 | -0.095 | 0.005 | not confirmed |
-| M2_rf | 45 | 2.25 | -0.006 | 0.157 | 178 | 362 | -0.163 | -0.235 | -0.083 | opposite |
-| M2_rf | 60 | 3.0 | 0.011 | 0.185 | 178 | 362 | -0.174 | -0.244 | -0.113 | opposite |
-| M3_gbt | 15 | 0.75 | -0.034 | -0.041 | 178 | 362 | 0.008 | -0.031 | 0.049 | not confirmed |
-| M3_gbt | 30 | 1.5 | 0.028 | 0.083 | 178 | 362 | -0.055 | -0.105 | 0.001 | not confirmed |
-| M3_gbt | 45 | 2.25 | 0.034 | 0.155 | 178 | 362 | -0.121 | -0.194 | -0.05 | opposite |
-| M3_gbt | 60 | 3.0 | 0.039 | 0.141 | 178 | 362 | -0.102 | -0.169 | -0.027 | opposite |
+| M1_logreg | 15 | 0.75 | 4 | 14 | 0.0 | 0.071 | -0.071 | -0.25 | 0.0 | inconclusive |
+| M1_logreg | 30 | 1.5 | 4 | 14 | 0.0 | 0.071 | -0.071 | -0.333 | 0.143 | inconclusive |
+| M1_logreg | 45 | 2.25 | 4 | 14 | -0.25 | -0.071 | -0.179 | -0.8 | 0.254 | inconclusive |
+| M1_logreg | 60 | 3.0 | 4 | 14 | 0.0 | 0.071 | -0.071 | -0.232 | 0.0 | inconclusive |
+| M2_rf | 15 | 0.75 | 4 | 14 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | inconclusive |
+| M2_rf | 30 | 1.5 | 4 | 14 | 0.0 | 0.0 | 0.0 | -0.214 | 0.16 | inconclusive |
+| M2_rf | 45 | 2.25 | 4 | 14 | 0.0 | 0.0 | 0.0 | -0.288 | 0.333 | inconclusive |
+| M2_rf | 60 | 3.0 | 4 | 14 | 0.25 | 0.286 | -0.036 | -0.5 | 0.6 | inconclusive |
+| M3_gbt | 15 | 0.75 | 4 | 14 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | inconclusive |
+| M3_gbt | 30 | 1.5 | 4 | 14 | 0.25 | -0.143 | 0.393 | 0.0 | 0.968 | inconclusive |
+| M3_gbt | 45 | 2.25 | 4 | 14 | 0.0 | 0.071 | -0.071 | -0.308 | 0.154 | inconclusive |
+| M3_gbt | 60 | 3.0 | 4 | 14 | 0.25 | 0.286 | -0.036 | -0.44 | 0.588 | inconclusive |
 
-**Headline (M2_rf, 2.25 s): opposite.**
+**Headline (M2_rf, 2.25 s): inconclusive.** With 4 watched drops the test has very little power, so this neither confirms nor rejects the prediction.
 
-## Case studies (M2_rf, full sensors, 2.25 s)
+## Before and after
 
-The 5 most confident missed failures (lowest score) and the 5 most confident false alarms (highest score), with their calibrated risk at every prediction time.
+|  | Before (automatic labels) | After (watched sample) |
+|---|---|---|
+| Labels | automatic (height rule), failed the gate | watched (blind replay check) |
+| Attempts | 569 development failures (362 / 178 / 29 by automatic type) | 30 watched failures (14 / 4 / 12 by watched type) |
+| RF full, 2.25 s: never lifted caught | 63% | 29% of watched |
+| RF full, 2.25 s: lifted then dropped caught | 16% | 25% of watched (n = 4) |
+| RF full, 2.25 s: lifted, not placed caught | 21% | 8% of watched |
+| Prediction test (gain dropped - gain never lifted) | -16.3 pts (-23.5 to -8.3): opposite | +0.0 pts (-28.8 to +33.3), n = 4 drops / 14 never lifted: inconclusive |
+| Status | exploratory (labels failed the gate) | primary (the plan's fallback); inconclusive |
 
-| case | id | checkpoint | ftype | score | thr_fa05 | risk_at_0.75s | risk_at_1.50s | risk_at_2.25s | risk_at_3.00s |
-|---|---|---|---|---|---|---|---|---|---|
-| missed failure (lowest score) | demo_2760 | 9.0 | lifted then dropped | 0.023 | 0.797 | 0.613 | 0.531 | 0.019 | 0.086 |
-| missed failure (lowest score) | demo_3020 | 10.0 | lifted then dropped | 0.032 | 0.776 | 0.544 | 0.04 | 0.025 | 0.145 |
-| missed failure (lowest score) | demo_3265 | 10.0 | lifted then dropped | 0.047 | 0.776 | 0.58 | 0.432 | 0.039 | 0.084 |
-| missed failure (lowest score) | demo_3059 | 10.0 | lifted then dropped | 0.053 | 0.776 | 0.58 | 0.471 | 0.046 | 0.261 |
-| missed failure (lowest score) | demo_3867 | 12.0 | lifted then dropped | 0.055 | 0.791 | 0.538 | 0.076 | 0.044 | 0.109 |
-| false alarm (highest score) | demo_2986 | 9.0 | success | 0.931 | 0.797 | 0.613 | 0.549 | 0.97 | 0.614 |
-| false alarm (highest score) | demo_3858 | 12.0 | success | 0.93 | 0.791 | 0.784 | 0.922 | 0.986 | 0.98 |
-| false alarm (highest score) | demo_2842 | 9.0 | success | 0.93 | 0.797 | 0.613 | 0.338 | 0.969 | 0.949 |
-| false alarm (highest score) | demo_3717 | 12.0 | success | 0.918 | 0.791 | 0.657 | 0.876 | 0.982 | 0.991 |
-| false alarm (highest score) | demo_3610 | 12.0 | success | 0.905 | 0.791 | 0.739 | 0.948 | 0.978 | 0.948 |
+## Case studies
 
-The sensors behind each case: `reports/e15/case_explanations.md`.
+The 10 case studies (`cases.csv`, `case_explanations.md`) are the most confident misses and false alarms on all development attempts. Their sensor explanations come from recorded states and stay valid. The 5 missed failures carry the automatic label 'lifted then dropped'; none of them is in the watched sample, so that label is unverified (the check confirmed 4 of 10 such labels as real drops).

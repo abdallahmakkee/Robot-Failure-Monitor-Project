@@ -16,8 +16,10 @@ can's height alone:
 | lifted then dropped | it rose, then ended within 2 cm of its resting height or fell 8 cm or more after its highest point |
 | lifted, not placed | it rose and did neither |
 
-Christia's E15 (`reports/e15/RESULT.md`) gives detection per type and is marked **provisional** until this check
-agrees on at least 27 of 30.
+The check agreed on 22 of 30 (below the gate of 27), so Christia's E15 uses the plan's fallback: per-type results
+come from the 30 watched attempts with their watched labels only (`scripts/e15_watched_sample.py`,
+`reports/e15/RESULT.md`); the analysis with automatic labels is kept as exploratory
+(`reports/e15/RESULT_exploratory_automatic_labels.md`).
 
 **How.**
 - **Sample.** [`scripts/task06_label_check.py`](../../scripts/task06_label_check.py) `pick` draws 10 development
