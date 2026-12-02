@@ -606,21 +606,30 @@ analysis plan and the selection memo, signed by all three). Main ownership:
   sensor-dropout test, the operating envelope, the attempt walkthrough and the README demo video); reviews of teammates' pull requests
 
 **Christia Daoud**
-- Data cleaning and exploration; the frozen train/test splits, the leave-one-task-out folds (E19) and the data card;
-  shared feature module, prediction-file format and leakage tests
+- Data cleaning and exploration of both datasets (removed the human demonstrations and "suboptimal" attempts; checked
+  missing values, frame order, duplicates and sign flips), with the cleaning log and EDA figures
+- The frozen train/test splits with SHA-256 fingerprints, the leave-one-task-out folds (E19) and the data card
+- The shared feature module, the prediction-file format and the leakage tests (no reading past time T, no dependence on
+  attempt length)
 - Logistic regression and random forest with three class-balance options and calibration (the random forest is the
-  frozen simulator model); adaptive monitor and cost curves (E7, E12, E17); the comparison table of all models and
-  rules; two calibration bugs found and fixed by cross-checking scripts
-- Evaluation design: the project plan and checklist, the analysis plan's dated notes (E4-E7, E13, E16, E24), each
-  written before the experiment ran, the pre-registered selection rules, the selection memo and the E24 comparison; the
-  final freeze script and the lockbox script (E1, E2, E17, E18) with a dry run
+  frozen simulator model); the comparison table of all models and rules
+- The adaptive monitor (cost-based, uncertainty-band and random gates at the same camera budget) and cost curves:
+  learning curve (E7), detection test (E12), cost score (E17)
+- Two calibration bugs found and fixed by cross-checking scripts, before the lockbox was opened
+- The project plan and checklist; the analysis plan's dated notes (E4-E7, E13, E16, E24), each written before the
+  experiment ran
+- The pre-registered selection rules, the selection memo and the E24 comparison; the final freeze script
+- The lockbox script (E1, E2, E17, E18), with a dry run and a once-only open enforced in code
 - Leakage and shortcut checks (E5, E6), within-robot upper bound (E4), imperfect sensors (E13), failure types and case
-  studies (E15), lead times (E16); the label check (watched and labelled the 30 replay clips blind)
-- Docker image and its prediction check, speed checks (E14) and the end-to-end API check against the container;
-  clean-machine reproduction script and first runs (found and fixed a Windows bug in the data cleaning); closed-loop
-  reproduction on a second computer (identical results)
-- First full README write-up and the final report; dashboard check on a clean copy and the backup demo video; reviews
-  of teammates' pull requests
+  studies with per-sensor explanations of each alarm (E15), lead times (E16); the label check (watched and labelled the
+  30 replay clips blind)
+- The Docker image and its prediction check (5/5), speed checks (E14) and the end-to-end API check against the container
+  (12/12)
+- The clean-machine reproduction script and first runs (found and fixed a Windows bug in the data cleaning); closed-loop
+  agreement check on the tuning seeds before the main run, and reproduction of 20 of its seeds on a second computer
+  (identical results)
+- First full README write-up and the final report; dashboard check on a clean copy (with a fix for video playback) and
+  the backup demo video; reviews of teammates' pull requests
 
 **Rasha Massoud**
 - Problem evidence, cost model (10 : 1 : 0.2), deployment bar and their scoring code (`evaluation/costs.py`)
