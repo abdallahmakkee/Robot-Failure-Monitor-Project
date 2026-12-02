@@ -201,7 +201,10 @@ def write_result(sv: pd.DataFrame, lead: pd.DataFrame, aborts: list[float], prov
               "can-height rule. In the blind check of 30 watched replays only 4 of 10 automatic 'lifted then dropped' "
               "attempts were real drops: 4 were cans lowered while still held (or set on the divider) and 2 were tiny or "
               "ungripped lifts (reports/task06/label_check.md). So the dropped-can numbers below mix real drops with "
-              "other failures, and the drop moment can be wrong for those.", ""]
+              "other failures, and the drop moment can be wrong for those. Because the labels failed the plan's gate (22 of 30, "
+              "needed 27), the dropped-can numbers are **exploratory**: they cannot be recomputed on the watched sample (it "
+              "has no verified drop moment), so they are kept as they are and no conclusion about drops is drawn from them. "
+              "The primary E15 per-type analysis uses the watched sample only (reports/e15/RESULT.md).", ""]
     lines += ["Alarm at the headline check only (Can 2.25 s, real arm 5 s), as the frozen monitors do. Lead time = failure "
               "moment - alarm. Only 'lifted then dropped' has a real failure moment on Can; the other types and the "
               "real arm use the attempt's end, an upper bound. Dated plan note, Nov 28.", "",

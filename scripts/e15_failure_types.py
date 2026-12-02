@@ -1,4 +1,8 @@
-"""E15 (analysis plan): error analysis by failure type, simulator (RoboMimic Can), development data only.
+"""E15, EXPLORATORY analysis (automatic labels): error analysis by failure type, simulator (RoboMimic Can), dev data.
+
+Not the primary E15 result. The automatic failure types failed the plan's label gate (task 06: 22 of 30 agree, gate
+27), so the primary per-type analysis is scripts/e15_watched_sample.py (watched sample, watched labels). This script
+is kept unchanged in its numbers and reported as exploratory only.
 
 Trains nothing: it reads the saved prediction files (reports/predictions/, shared format) and the failure types
 estimated in task 01 (data/processed/robomimic_attempts_clean.csv, column failure_type_estimate, from the can's
@@ -19,7 +23,7 @@ What it answers (E15):
 Gate (E15): the automatic types are trusted only if the task 06 replay check (set up by Rasha, 30 clips watched
 blind by Christia) agrees on at least 27 of 30. It agreed on 22 of 30, so the per-type numbers use the automatic labels.
 
-Writes reports/e15/: detection_by_type.csv, prediction_test.csv, cases.csv, RESULT.md
+Writes reports/e15/: detection_by_type.csv, prediction_test.csv, cases.csv, RESULT_exploratory_automatic_labels.md
 
 Usage (project folder, virtual environment active):
     python scripts/e15_failure_types.py
@@ -149,12 +153,15 @@ def main() -> None:
     pth = pt[pt.t == head]
     main_row = pth[pth.model == HEADLINE_MODEL]
     verdict = main_row.verdict.iloc[0] if len(main_row) else "not computed"
-    (OUT / "RESULT.md").write_text(
-        "# E15: error analysis by failure type (simulator, development data only)\n\n"
-        "**Label caveat:** the failure types are task 01's automatic estimates from the can's height. E15 trusts them "
-        "only if the task 06 replay check (set up by Rasha, 30 clips watched blind by Christia) agrees on at least 27 of "
-        "30. It agreed on 22 of 30 (only 4 of 10 automatic 'lifted then dropped' were real drops; "
-        "`reports/task06/label_check.md`), so the per-type numbers below use the automatic labels.\n\n"
+    (OUT / "RESULT_exploratory_automatic_labels.md").write_text(
+        "# E15 (exploratory, automatic labels): error analysis by failure type (simulator, development data)\n\n"
+        "**EXPLORATORY. Not the primary E15 result.** The failure types here are task 01's automatic estimates from "
+        "the can's height. The plan trusts them for per-type results only if the task 06 replay check (set up by "
+        "Rasha, 30 clips watched blind by Christia) agrees on at least 27 of 30. It agreed on 22 of 30 (only 4 of 10 "
+        "automatic 'lifted then dropped' were real drops; `reports/task06/label_check.md`), so by the plan's fallback "
+        "the primary analysis uses the watched sample only (`scripts/e15_watched_sample.py`, `RESULT.md`). The numbers "
+        "below use the unverified automatic labels on all 569 development failures and are kept only as exploratory "
+        "context; per-type conclusions should not be drawn from them.\n\n"
         f"Operating point: 5% false alarms, thresholds from validation folds only. Development attempts at "
         f"{head * STEP_S:.2f} s per type (full sensors): {n.drop('(false-alarm rate)', errors='ignore').to_dict()}.\n\n"
         f"## Detection per failure type at {head * STEP_S:.2f} s\n\n{tb.md_table(hd.reset_index())}\n\n"
@@ -171,7 +178,7 @@ def main() -> None:
         "The sensors behind each case: `reports/e15/case_explanations.md`.\n",
         encoding="utf-8")
     print(f"Headline prediction test ({HEADLINE_MODEL}, {head * STEP_S:.2f} s): {verdict}")
-    print(f"Result: {OUT / 'RESULT.md'}")
+    print(f"Result (exploratory): {OUT / 'RESULT_exploratory_automatic_labels.md'}")
 
 
 if __name__ == "__main__":

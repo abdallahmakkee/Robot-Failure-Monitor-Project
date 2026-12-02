@@ -242,7 +242,7 @@ folds, and are not the headline numbers. Each figure is copied from the file nam
 | Does the camera survive real-world faults? (E13) | Yes. At the realistic setting (10 mm and 5 deg noise, 200 ms delay, 15% lost frames) no detection is lost (always-on tracking keeps 1.09 of its clean detection, the 10% uncertainty band 1.00). Across the sweep every setting keeps at least 90% of its clean detection, but at 20 mm camera noise the ratio falls to 0.94-0.99 for A1 at 10-50% tracking and for full sensors. For three of these four monitors the interval reaches below 0.90 there, so the pass is not certain. False alarms rise from 7.2% to 9.7% for always-on tracking. R11 is not affected (it reads only the arm commands). Tested on recorded attempts, not in the closed loop; a repeat on a second computer gave the same 352 rows | `reports/e13/RESULT.md`, `evaluation/IMPERFECT_SENSORS.md` |
 | More training policies? (E7) | 27%, 24% and 31% detection with 1, 2 and 3 training checkpoints, with a wide spread: no evidence that more help | `reports/task03/learning_curve_robomimic.csv` |
 | Within one policy vs a new one (E4) | Gain of GBT over the best rule in ROC-AUC, inside one policy against on an unseen policy, same attempts. Can: similar (cheap +0.036 vs +0.057, full +0.105 vs +0.129), so the monitor transfers between checkpoints. Real arm at 5 s: much larger within a policy (+0.239 vs +0.167, difference +0.072, CI +0.036 to +0.108), so a new policy costs about a third of ML's advantage, and the plan recommends retraining or re-tuning per policy | `reports/e4/RESULT.md` |
-| Is the warning early enough? (E16, with the stop time measured in the Task 08 run: median 1.9 s, 95th percentile 3.35 s, longest 3.75 s, hold + return home, 81 stops, all from the timeout at step 131; a stop at step 45 was not measured) | Can, dropped cans, single check at 2.25 s: 16-22% of the 178 automatic 'drops' are caught. With a 1.9 s stop, R11 (deployed, cheap) stops 62% of the drops it catches in time, 11.8% of all drops; RF (full) 55%, 9.0% of all; M5 only 33%, 7.3% of all, because many of the drops it catches happen too soon after the alarm; R5 31%, 5.6% of all. R11 and RF are above the plan's 50% line, but their intervals reach below it. False alarms on the 391 successes: R11 5.1%, RF 7.2%, M5 4.9%, R5 4.9%. So the deployed monitors stop about 1 drop in 10 in time: the headline limitation. A rerun gave the same result rows. Caveat (task 06): only 4 of 10 watched 'lifted then dropped' attempts were real drops, so these numbers mix real drops with held, lowered cans. Never-lifted and not-placed failures leave 5.25 s to the attempt's end, and on the real arm 19-24 s remain (both upper bounds) | `reports/e16/RESULT.md` |
+| Is the warning early enough? (E16, with the stop time measured in the Task 08 run: median 1.9 s, 95th percentile 3.35 s, longest 3.75 s, hold + return home, 81 stops, all from the timeout at step 131; a stop at step 45 was not measured) | Can, dropped cans, single check at 2.25 s: 16-22% of the 178 automatic 'drops' are caught. With a 1.9 s stop, R11 (deployed, cheap) stops 62% of the drops it catches in time, 11.8% of all drops; RF (full) 55%, 9.0% of all; M5 only 33%, 7.3% of all, because many of the drops it catches happen too soon after the alarm; R5 31%, 5.6% of all. R11 and RF are above the plan's 50% line, but their intervals reach below it. False alarms on the 391 successes: R11 5.1%, RF 7.2%, M5 4.9%, R5 4.9%. A rerun gave the same result rows. **Exploratory:** these use the automatic 'drop' labels, which failed the task 06 gate (only 4 of 10 watched 'lifted then dropped' were real drops), so they mix real drops with held, lowered cans and say nothing reliable about real drops. Never-lifted and not-placed failures leave 5.25 s to the attempt's end, and on the real arm 19-24 s remain (both upper bounds) | `reports/e16/RESULT.md` |
 | Fast enough for a 20 Hz loop? (E14) | Yes. Inside the Docker container the per-step round trip is 1.0 ms median and 3.0 ms at the 99th percentile; the step where the frozen real-arm model runs takes 3.3 ms median, 7.1 ms worst (target: under 10 ms). Called from Windows through Docker Desktop's port mapping each request takes about 44 ms whatever the model does, which is transport: run the caller next to the container (same Docker network, WSL or Linux) | `reports/e14/RESULT.md` |
 | Deployment bar (E18) | Not decided yet. At the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
 
@@ -285,40 +285,56 @@ trained ourselves (200 attempts per setup, the same seeds 3003-3202, run once, `
 ## 7. Error analysis and failure cases
 
 **Development data (E15).** The failure types are task 01's automatic estimates from the can's height. The plan trusts
-them only if a blind check of 30 watched replays (10 per type) agrees on at least 27. **It did not: 22 of 30 agree (73%,
-95% CI 56-86%)**, so by the plan's rule the per-type numbers below hold only as estimates, and per-type results are
-reported for the watched sample (`reports/task06/label_check.md`, watched blind, Nov 28; labels committed before
-scoring). "Never lifted" agrees 10 of 10, "lifted, not placed" 8 of 10, "lifted then dropped" only 4 of 10. The
-misses are systematic, not noise: the rule looks at the can's height only, so a can lowered while still held (or set on
-the divider) counts as dropped (4 clips), and a can shoved or flung upward without being gripped counts as lifted (3
-clips, plus one 6 cm lift just over the 5 cm cut-off). So the "lifted then dropped" group mixes real drops with held,
-lowered cans, and every figure built on it (below, and E16's dropped-can lead times) carries that caveat. A rule that
-also uses the gripper would fix both patterns, but it was found by looking at these clips, so it would be exploratory.
-Source: `reports/e15/RESULT.md`.
+them only if a blind check of 30 watched replays (10 per automatic type) agrees on at least 27, and otherwise says to
+report per-type results only for the watched sample. **It did not: 22 of 30 agree (73%, 95% CI 56-86%)**
+(`reports/task06/label_check.md`, watched blind, Nov 28; labels written before scoring). "Never lifted" agrees 10 of 10,
+"lifted, not placed" 8 of 10, "lifted then dropped" only 4 of 10. The misses are systematic, not noise: the rule looks at
+the can's height only, so a can lowered while still held (or set on the divider) counts as dropped (4 clips), and a can
+shoved or flung upward without being gripped counts as lifted (3 clips, plus one 6 cm lift just over the 5 cm cut-off).
+A rule that also uses the gripper would fix both patterns, but it was found by looking at these clips, so it would be
+exploratory.
 
-- **Which failures are missed.** At 2.25 s, RF with full sensors catches 63% of "never lifted" failures (362 attempts) but
-  only 16% of "lifted then dropped" (178) and 21% of "lifted, not placed" (29). Every model and rule shows the same order.
-- **The prediction written in advance was wrong.** We expected object state to help most for dropped cans. The opposite
-  holds: the camera adds 16 points for "never lifted" and none for "dropped" (difference -16 points, CI -24 to -8; LR and
-  GBT agree at 2.25 and 3 s). Most drops happen after the prediction time, so an early monitor cannot see them; the
-  camera's real value is seeing early that the gripper never reached the can.
-- **Case studies** (RF, full sensors, 2.25 s; `reports/e15/cases.csv`). The 5 most confident missed failures are all drops:
-  their risk falls from about 0.6 at 0.75 s to about 0.03 at 2.25 s, as the can is lifted and the attempt looks fine. The
-  5 most confident false alarms are successes that looked like failures from early on (risk 0.9 or more by 2.25 s).
+**Correction (Dec 2).** An earlier version of E15 still reported per-type results on all 569 development failures with
+the automatic labels. That did not follow the plan's rule and has been corrected: the primary E15 analysis
+(`scripts/e15_watched_sample.py`, `reports/e15/RESULT.md`) now uses only the 30 watched attempts and their watched labels
+(14 never lifted, 4 dropped, 12 lifted but not placed). The gate is enforced in code and tested
+(`tests/test_e15_watched.py`). Nothing was retrained or re-thresholded; the saved development predictions, the binary
+labels, the splits and every lockbox result are unchanged. The automatic-label analysis is kept, unchanged, as
+exploratory only (`reports/e15/RESULT_exploratory_automatic_labels.md`).
+
+- **Which failures are missed (watched sample).** At 2.25 s, RF with full sensors catches 4 of 14 watched "never lifted"
+  (29%, 95% CI 12-55%), 1 of 4 real drops (25%, 5-70%) and 1 of 12 "lifted, not placed" (8%, 1-35%). The intervals
+  overlap widely, so the sample cannot rank the types. It was drawn 10 per automatic type, not at random, so these rates
+  describe the 30 watched attempts; a stratum-weighted estimate for all development failures is in the result file and
+  is just as wide. The sample is also noisy in a way we can measure: in the one type where labels fully agree (automatic
+  "never lifted"), the 10 watched attempts were caught 2 times, against 63% of all 362 such failures (chance of 2 or
+  fewer: 0.007).
+- **The prediction written in advance is inconclusive.** We expected object state to help most for dropped cans. On the
+  watched sample the difference in gain (drops minus never lifted) is 0 points, 95% CI -29 to +33, for RF at 2.25 s, and
+  every model and time is inconclusive. With 4 real drops the test cannot confirm or reject the prediction. (The
+  exploratory automatic-label analysis showed the opposite direction, -16 points, but on labels that failed the gate.)
+- **Case studies** (RF, full sensors, 2.25 s; `reports/e15/cases.csv`). The 5 most confident missed failures carry the
+  automatic label "lifted then dropped", but none was in the watched sample, so whether they are real drops is
+  unverified: they are confident misses in which the can had been lifted. Their risk falls from about 0.6 at 0.75 s to
+  about 0.03 at 2.25 s, as the can is lifted and the attempt looks fine. The 5 most confident false alarms are successes
+  that looked like failures from early on (risk 0.9 or more by 2.25 s).
 - **The sensors behind each case** (`scripts/e15_case_explanations.py`, `reports/e15/case_explanations.md`). Each case
   was rescored by its own held-out fold model, rebuilt from task 02's saved settings (all 10 scores match `cases.csv`),
   and the score was split into per-feature path contributions (base rate + contributions = score). In all 10 cases the
   camera's can position carries most of the decision (0.29 to 0.41 of the 0.40 to 0.48 move away from the base rate),
-  mostly the can's height (95-100% of the camera's part for the missed drops, 76-93% for the false alarms). The 5 missed
-  drops: the can was already 0.19 to 0.33 m up at 2.25 s, so the model saw a lifted can and said "fine"; by the
-  automatic labels the drop came later, and the task 06 check confirmed only 4 of 10 such labels as real drops. The 5
+  mostly the can's height (95-100% of the camera's part for the missed failures, 76-93% for the false alarms). The 5
+  missed failures: the can was already 0.19 to 0.33 m up at 2.25 s, so the model saw a lifted can and said "fine"; what
+  went wrong afterwards is labelled only automatically (a drop, by the height rule) and was not watched. The 5
   false alarms: at 2.25 s the can was at its starting height (three never moved; demo_2842 and demo_2986 had risen about
   3 and 2 cm and come back down), the hand was 4 to 17 cm from it and the gripper command was still "open"; these were
   slow successes that grasped late. So at 2.25 s the full-sensor monitor works mainly as an "is the can up yet?" check: it
-  misses failures that come after a good lift and flags slow but correct grasps.
+  can miss failures that come after a good lift and flags slow but correct grasps. This reading rests on the recorded
+  sensor values, not on the failure-type labels.
 
-Early enough to stop in time, with the stop time from the Task 08 run (E16, median 1.9 s): R11 stops 62% of the drops
-it catches, 11.8% of all drops; RF 55%, 9.0% (section 6). The plan opens the lockbox only for E1, E2, E17 and E18, so
+Early enough to stop in time (E16, stop time from the Task 08 run, median 1.9 s): the dropped-can lead times use the
+automatic "lifted then dropped" group and its automatic drop moment, which the watched sample cannot replace (it has no
+verified drop moment). They are therefore **exploratory**: R11 stops 62% of the automatic "drops" it catches, 11.8% of
+all of them; RF 55%, 9.0% (section 6). No conclusion about real drops is drawn from them. The plan opens the lockbox only for E1, E2, E17 and E18, so
 this analysis is not repeated there; the deployment bar (E18) uses these development saved shares.
 
 ## 8. Responsible ML
@@ -408,8 +424,9 @@ Known in advance; not to be used:
 - on a new robot policy with the threshold tuned elsewhere: on development data, a held-out policy's false-alarm rate
   ranged from 2% to 40% at a 10% target, so the threshold has to be reset on that policy's own successful attempts first.
 
-- to catch drops: on development data it catches only about 16% of cans that are lifted and then dropped, because most
-  drops happen after the prediction time (section 7).
+- to catch failures that happen after a good lift (such as drops): its decision at 2.25 s rests mainly on whether the can
+  is up yet (section 7 case studies). How well it catches real drops is not established: only 4 real drops were
+  watched (1 caught), and the 16% on the automatic "drop" group is exploratory, on labels that failed the check.
 
 Known limitations: the lockbox holds 34% of the real-arm attempts (2 whole policies of 7) and 47% of simulator checkpoints
 7 to 12, so development has only 5 real-arm policies and its intervals are wide (kept as built: it was frozen before any
