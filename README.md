@@ -530,6 +530,10 @@ From the project folder with the virtual environment active, in this order:
 | 9f. Reviewer cases (no data needed) and where the monitor stays useful | `python scripts/try_one_case.py --dropout`; `python scripts/operating_envelope.py` (`python scripts/make_reviewer_cases.py` rebuilt the cases, needs the data) | checks printed; `reports/lockbox/operating_envelope.md` | 1 min; seconds |
 | 10. Check that a fresh machine reproduces everything | `python scripts/check_reproduction.py` | `reports/reproduction/checklist.md` | 1 to 2 h |
 
+**Independent rerun (Dec 3):** a fresh clone of the reviewed commit, rerun from the raw data (steps 1, 3, 5b and 5c),
+reproduces the main development comparison exactly: every per-attempt score of GBT + gripper and of R1 at 5 s is
+identical, and so are 45.8% against 40.2% (`reports/reproduction/rerun_dec3.md`, `scripts/compare_rerun.py`).
+
 Add `--quick` to steps 4 and 7 for a few-minute smoke test. `python -m pytest -q` runs the unit and leakage tests.
 The frozen models are in `models/`, with their checksums in `configs/frozen_model.json`.
 
