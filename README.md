@@ -298,8 +298,9 @@ the arm holds still, returns home with a joint-space move and retries, at most t
   part 3, `reports/e25/RESULT_part3.md`): each robot's attempts split 40% train / 30% calibration (sets the threshold
   at 10% false alarms) / 30% test (used only to score), 10 splits. Diffusion goes from 21% to 48% of test failures
   caught (false alarms 14% to 7%), SmolVLA from 33% to 63% (14% to 16%); the rule R1 gets 45% and 40% on the same
-  attempts. ACT and pi0 also gain (60% to 73%, 44% to 51%); pi0.5 does not (45% to 33%), so the gain is not
-  automatic and must be checked on each robot.
+  attempts. ACT and pi0 also gain (60% to 73%, 44% to 51%); pi0.5 does not (45% to 33%): its ranking is unchanged
+  (ROC-AUC 0.79 vs 0.77) and the drop comes from a noisier threshold, so the gain is not automatic and must be checked
+  on each robot.
 - **What remains, and when a person must act:** even with its own data, the monitor still misses about half of
   Diffusion's failures and a third of SmolVLA's, and on Diffusion it only matches the rule. So on a new robot the
   operator confirms every alarm, the monitor and the rule are compared on that robot's own calibration attempts, and the
@@ -575,24 +576,32 @@ All three of us worked on every stage, reviewed each other's pull requests, and 
 analysis plan and the selection memo, signed by all three). Main ownership:
 
 **Abdallah Makke**
-- Repository setup: structure, pinned requirements, the data download script (real arm and simulator, with the human
-  demonstrations), the simulator replay script and pinned simulator versions
-- Simulator robot policy: BC-RNN training config and the trained policy (committed so teammates can run the closed
-  loop); the reset fix that matches robomimic's own rollout (6/20 to 16/20 picks on tuning seeds); disturbances frozen
-  as none before any comparison run
-- Real-arm ML model: gradient-boosted trees (M3) with SHAP; from the SHAP results, the 8 gripper features (E21);
-  per-robot normalisation (E20), majority vote (E22) and the ten-attempt setup (E23), each reported though they did not
-  help; the freeze script for `M3_gbt_grip`; reported the calibrated-risk-above-1 bug
-- Serving: the first version of the API (session, step and predict endpoints) serving the frozen model with its
-  SHA-256 check; the end-to-end API check (10 real-arm attempts streamed step by step match the frozen model 10/10,
-  invalid requests refused); the frozen model files committed so the API, Docker and tests work from a fresh clone
-- Closed loop E3 setup (three dated plan notes, the loop pipeline and real-time checks, monitors re-fitted on our own
-  policy as a labelled extra) and E25, the professor's question on why the Diffusion and SmolVLA robots are hard (own-
-  robot data fixes both; rescaling does not)
-- Lockbox and final results: the dated note moving the run to Nov 30 (agreed by all three), the one lockbox run and its
-  results, the deployment-bar verdict, final recommendation and decision trace; the model card for the frozen model;
-  the clean-machine reproduction checklist; reviewer material (8 lockbox cases runnable without the dataset, the
-  sensor-dropout test, the operating envelope, the attempt walkthrough and the README demo video); reviews of teammates' pull requests
+- Repository structure, pinned requirements and the data download script for both datasets (with the RoboMimic human
+  demonstrations); the simulator replay script and pinned simulator versions
+- Our simulator robot policy: BC-RNN training config and the trained policy, committed so teammates can run the loop;
+  the reset fix that matches robomimic's own rollout (6/20 to 16/20 picks on tuning seeds); disturbances frozen as
+  none before any comparison run
+- Gradient-boosted trees (M3) in the shared pipeline, with Optuna search and SHAP explanations (task 07)
+- From the SHAP results, the 8 gripper features (E21) that made GBT the first model to beat the rule; per-robot
+  normalisation (E20), majority vote (E22) and the ten-attempt setup (E23), each reported though they did not help
+- The freeze script for the real-arm model (`M3_gbt_grip`) and its SHA-256 entry; reported the calibrated-risk-above-1
+  bug
+- The API (session, step and predict endpoints) serving the frozen model with its SHA-256 check; the end-to-end API
+  check (10 real-arm attempts streamed step by step match the frozen model 10/10, invalid requests refused); the frozen
+  model files committed so the API, Docker and tests work from a fresh clone
+- Closed loop E3: three dated plan notes, the loop pipeline and real-time checks, and the monitor re-fitted on our own
+  policy (a labelled extra); the simulator demo video (`sim/record_loop_video.py`)
+- E25, the professor's question on why Diffusion and SmolVLA are hard: the causes (a task shortcut; a different
+  gripper behaviour), the fixes tested, and part 3 with a frozen threshold (40% train, 30% calibration, 30% test)
+- The dated note moving the lockbox to Nov 30 (agreed by all three), the one lockbox run and its results, the
+  deployment-bar verdict, the final recommendation and the decision trace; the operating envelope
+- The model card for the frozen model, and the shuffled-labels check behind its chance level
+- The clean-machine reproduction checklist (Nov 29) and the independent rerun from a fresh clone (Dec 3: every
+  per-attempt score of the main comparison identical)
+- Reviewer material: 8 lockbox cases runnable without the dataset with their expected answers, the sensor-dropout test
+  (refused, recovered, same decision 8/8), the attempt walkthrough and the README demo
+- Test file `tests/test_api.py` (API, frozen model, reviewer cases, dropout); the README for reviewers and the review
+  fixes of Dec 3; reviews of teammates' pull requests
 
 **Christia Daoud**
 - Data cleaning and exploration of both datasets (removed the human demonstrations and "suboptimal" attempts; checked
