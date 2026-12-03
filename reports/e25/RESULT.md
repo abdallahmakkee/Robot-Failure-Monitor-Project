@@ -137,3 +137,28 @@ What it shows:
 - **Own data alone is worse than combined.** Diffusion gets 35% alone vs 63% combined, and ACT 63% vs 70%. The other robots'
   data is still useful.
 - pi0 and pi0.5 gain little: the model already transfers well to them (pi0 and pi0.5 are similar policies).
+
+## Part 3: the same fix with a frozen threshold (added Dec 3, `scripts/e25_held_out_threshold.py`)
+
+Added after a review pointed out that part 2's "failures caught" set the threshold on the test half's own successes.
+Exploratory, development data only, nothing tuned (task 07's saved settings per fold). Each robot's attempts are split
+40% train / 30% calibration / 30% test, stratified by task and outcome, 10 splits. The threshold is set on the
+calibration part's successes at 10% false alarms and frozen; the test part is used only to score. Full table:
+`RESULT_part3.md`, rows: `held_out_threshold.csv`.
+
+| Robot | New robot (other 4 only) | + 40% of this robot | Rule R1 |
+|---|---|---|---|
+| Diffusion | 21% caught, 14% false alarms | **48%**, 7% | 45%, 14% |
+| SmolVLA | 33%, 14% | **63%**, 16% | 40%, 21% |
+| ACT | 60%, 14% | 73%, 15% | 24%, 12% |
+| pi0 | 44%, 9% | 51%, 11% | 12%, 14% |
+| pi0.5 | 45%, 8% | 33%, 6% | 15%, 11% |
+
+What it shows:
+- **The fix holds with a frozen threshold, but it is smaller than part 2 suggested** (Diffusion 48% instead of 63%,
+  SmolVLA 63% instead of 67%). False alarms on the test parts stay near the 10% target (6-16%).
+- **What remains:** Diffusion still misses about half of its failures and only matches the rule (48% vs 45%, spreads
+  of 12 and 17 points across splits); SmolVLA misses about a third. pi0.5 gets worse with its own data, so the gain must
+  be checked on each robot.
+- **When a person must act:** on a new robot, an operator confirms each alarm, and the monitor is compared with the rule
+  on that robot's own calibration attempts before either is trusted.

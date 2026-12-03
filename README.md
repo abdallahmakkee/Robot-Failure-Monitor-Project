@@ -293,12 +293,16 @@ the arm holds still, returns home with a joint-space move and retries, at most t
   failures), so its failures look like grasps. The rule R1, which reads the gripper position, catches 55% here.
 - **What does not fix it:** waiting longer (Diffusion's false alarms stay at 34-42% from 5 to 8 s), a separate threshold
   per robot (Diffusion's catch rate falls to 18%), or rescaling each robot's sensors (E20: ROC-AUC drops to 0.60-0.61).
-- **What fixes it (tested on held-out halves of each robot, 10 random splits):** adding some of the robot's own labelled
-  attempts to training. Diffusion goes from 19% to 63% of failures caught, SmolVLA from 31% to 67%, both far above the
-  rule (29% and 33%). A quarter of SmolVLA's attempts already gives most of the gain (31% to 60%): about 30 to 80
-  labelled attempts per robot here.
-- **When a person must act:** on a new robot, until some of its attempts are labelled, the operator compares the monitor
-  with the rule on its first attempts and uses whichever works better there (section 9).
+- **What fixes it: adding some of the robot's own labelled attempts to training**, tested with a frozen threshold (E25
+  part 3, `reports/e25/RESULT_part3.md`): each robot's attempts split 40% train / 30% calibration (sets the threshold
+  at 10% false alarms) / 30% test (used only to score), 10 splits. Diffusion goes from 21% to 48% of test failures
+  caught (false alarms 14% to 7%), SmolVLA from 33% to 63% (14% to 16%); the rule R1 gets 45% and 40% on the same
+  attempts. ACT and pi0 also gain (60% to 73%, 44% to 51%); pi0.5 does not (45% to 33%), so the gain is not
+  automatic and must be checked on each robot.
+- **What remains, and when a person must act:** even with its own data, the monitor still misses about half of
+  Diffusion's failures and a third of SmolVLA's, and on Diffusion it only matches the rule. So on a new robot the
+  operator confirms every alarm, the monitor and the rule are compared on that robot's own calibration attempts, and the
+  better one is used there (section 9).
 
 Simulator failure analysis (failure types, the blind label check of 30 watched clips, dropped cans):
 `reports/e15/RESULT.md`, `reports/e16/RESULT.md`.
@@ -318,7 +322,8 @@ Simulator failure analysis (failure types, the blind label check of 30 watched c
    measured that way, and the lockbox adds two never-touched policies. Development data already shows the cost of this: a
    threshold set for 5% false alarms on the training policies gives 1% to 18% on a held-out simulator checkpoint, and 2%
    to 40% on a held-out real-arm policy (`diffusion`), even though the average lands near the target. So a deployed
-   monitor needs its threshold reset on a few successful attempts of each new policy before it is trusted.
+   monitor needs its threshold set on some of each new policy's own labelled attempts before it is trusted (ten
+   successes were not enough, E23; E25 part 3 used 30% of a policy's attempts).
    Imperfect sensors (E13): with camera noise, delay and lost frames at the realistic setting the monitor keeps all its
    detection (at least 90% everywhere in the sweep; 0.94-0.99 at 20 mm noise for A1 and full sensors), but always-on
    tracking raises false alarms from 7.2% to 9.7%, so faults cost alarms rather than catches (`reports/e13/RESULT.md`).
@@ -390,7 +395,7 @@ Known in advance; not to be used:
 - in cells much faster than the reference cell without retuning: the same false-alarm rate gives more false alarms per hour;
 - as a safety system: it predicts task failure, not collisions or harm to people;
 - on a new robot policy with the threshold tuned elsewhere: on development data, a held-out policy's false-alarm rate
-  ranged from 2% to 40% at a 10% target, so the threshold has to be reset on that policy's own successful attempts first.
+  ranged from 2% to 40% at a 10% target, so the threshold has to be set on that policy's own labelled attempts first (E25 part 3).
 
 Known limitations: the lockbox holds 34% of the real-arm attempts (2 whole policies of 7) and 47% of simulator checkpoints
 7 to 12, so development has only 5 real-arm policies and its intervals are wide (kept as built: it was frozen before any
