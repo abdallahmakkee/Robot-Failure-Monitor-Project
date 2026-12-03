@@ -162,3 +162,9 @@ What it shows:
   be checked on each robot.
 - **When a person must act:** on a new robot, an operator confirms each alarm, and the monitor is compared with the rule
   on that robot's own calibration attempts before either is trusted.
+- **Why pi0.5 gets worse (our reading, not tested separately):** its ranking of attempts does not change (mean ROC-AUC
+  over the 10 test parts 0.79 with the other 4 robots only, 0.77 with 40% of its own attempts; `auc` column of
+  `held_out_threshold.csv`). Failures caught (45% to 33%) and false alarms (8% to 6%) both fall, so the threshold moved
+  up. It is set from about 34 successes per split, so the top 3 or 4 decide it, and failures caught vary from 5 to 18
+  of 37 across splits. pi0.5 already transferred well when unseen (close to pi0, which is in training), so its own
+  data adds little new and the threshold noise dominates. Diffusion and SmolVLA differ: their ranking improves.

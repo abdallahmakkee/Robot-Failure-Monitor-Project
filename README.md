@@ -298,8 +298,9 @@ the arm holds still, returns home with a joint-space move and retries, at most t
   part 3, `reports/e25/RESULT_part3.md`): each robot's attempts split 40% train / 30% calibration (sets the threshold
   at 10% false alarms) / 30% test (used only to score), 10 splits. Diffusion goes from 21% to 48% of test failures
   caught (false alarms 14% to 7%), SmolVLA from 33% to 63% (14% to 16%); the rule R1 gets 45% and 40% on the same
-  attempts. ACT and pi0 also gain (60% to 73%, 44% to 51%); pi0.5 does not (45% to 33%), so the gain is not
-  automatic and must be checked on each robot.
+  attempts. ACT and pi0 also gain (60% to 73%, 44% to 51%); pi0.5 does not (45% to 33%): its ranking is unchanged
+  (ROC-AUC 0.79 vs 0.77) and the drop comes from a noisier threshold, so the gain is not automatic and must be checked
+  on each robot.
 - **What remains, and when a person must act:** even with its own data, the monitor still misses about half of
   Diffusion's failures and a third of SmolVLA's, and on Diffusion it only matches the rule. So on a new robot the
   operator confirms every alarm, the monitor and the rule are compared on that robot's own calibration attempts, and the
