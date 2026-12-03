@@ -1,8 +1,9 @@
 # Model card: real-arm failure monitor (M3_gbt_grip)
 
 The model the API serves for the real SO-101 arm. Chosen in the signed selection memo (`reports/selection_memo.md`),
-frozen on Nov 28 (`configs/frozen_model.json`). Owner: Abdallah. Development results only; the lockbox (2 unseen
-robot policies) is opened once on Dec 1 and its result is added below, whatever it is.
+frozen on Nov 28 (`configs/frozen_model.json`). Owner: Abdallah. The lockbox (2 unseen robot policies) was opened
+once, on Nov 30 (moved from Dec 1 by a dated note in the analysis plan); its result is in the section "Lockbox result
+(Nov 30)" below.
 
 ## What it does
 - **Input:** the first 5 seconds (100 steps at 20 Hz) of one pick-and-place attempt: the 6 joint positions and
