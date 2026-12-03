@@ -260,6 +260,19 @@ robot's own sensors alone, a well-built rule does as well. Both are pre-register
 confirmed both ML gains on unseen data, and the real-arm gain was larger there (+15.4 points) than on development data
 (+5.6).
 
+**Closed loop (E3), simulator.** We also ran the monitor live, inside a stop-and-retry loop with a robot policy we
+trained ourselves (BC-RNN on RoboMimic Can; 200 attempts per setup, seeds 3003-3202,
+`reports/closed_loop/stop_and_retry_s3003_n200.md`). The simulator asks the API for the risk at every step; on an alarm
+the arm holds still, returns home with a joint-space move and retries, at most twice.
+- *The loop works end to end.* 58,784 API calls, median 4.2 ms each; a stop and return home takes a median 1.9 s (95th
+  percentile 3.35 s), the stop time used in E16 and in the cost model. A rerun on a second computer gave identical rows.
+- *A new robot needs some of its own data.* Our policy moves much more smoothly than the dataset's robots, so we
+  trained the monitor on 1,000 of its own attempts (an extra run, added after the plan): it then catches 60% of failures
+  at 2.25 s at 5% false alarms, against 20% for the best rule (`reports/closed_loop/RESULT.md`). The same lesson as E25
+  on the real arm.
+- *Video* (`reports/figures/sim_stop_and_retry.mp4`, 11 s): in a fresh attempt the gripper misses the can, the monitor
+  alarms at 2.25 s (risk 0.99), the arm returns home, and the retry places the can.
+
 ## 7. Error analysis and failure cases
 
 **Where the real-arm monitor fails, and why (E25, development data; `reports/e25/RESULT.md`).** Per held-out robot at
@@ -600,8 +613,8 @@ analysis plan and the selection memo, signed by all three). Main ownership:
 - One-class (M4) and sequence (M5) models, searched and tested at every prediction time
 - Stop-and-retry loop through the API, with disturbance hooks, the joint-space return home, the frozen loop monitors, the
   sensor-reading fix and the offline fallback estimate
-- Main closed-loop run (E3, Task 08: 200 attempts for each of four setups), the stop-time measurement, the check of why no
-  monitor alarmed, and the row-by-row check of Christia's rerun
+- Main closed-loop run (E3, Task 08: 200 attempts for each of four setups), the stop-time measurement, the check of how the
+  monitors transfer to our robot, and the row-by-row check of Christia's rerun
 - Independent rerun of E16 at the final stop time; review corrections to the E13 and E15 write-ups
 - Label-check setup (sample, 30 blind clips, scoring) and the independent policy-guessing check (E6, with a random forest)
 - The dashboard (videos, risk through the API, SHAP reasons, held-out scores)
