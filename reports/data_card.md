@@ -6,7 +6,7 @@ Made by `scripts/make_splits.py` from the task 01 cleaned lists. Nothing in this
 
 - 3,900 attempts, 13 checkpoints of one learning policy (0-based numbering, 300 each), 150 steps (7.5 s) at 20 Hz.
 - Checkpoints 0 to 6 are excluded: 0 to 3 successes in 300 each, so they cannot teach the monitor anything and would make it look good just for spotting a robot that never lifts the can.
-- Lockbox: whole checkpoints [8, 11] (one weak, one strong robot) plus 20% of each development checkpoint, drawn within checkpoint and outcome. Opened once, on Dec 1.
+- Lockbox: whole checkpoints [8, 11] (one weak, one strong robot) plus 20% of each development checkpoint, drawn within checkpoint and outcome. Opened once, on Nov 30 (moved from Dec 1 by a dated note in the analysis plan).
 - Development: the remaining attempts of checkpoints 7, 9, 10, 12; models are compared by leaving one checkpoint out.
 
 | split | attempts | successes | failures | success_rate |
@@ -33,7 +33,7 @@ Made by `scripts/make_splits.py` from the task 01 cleaned lists. Nothing in this
 - 2,499 recorded episodes; task 01 removed 400 teleoperated human demonstrations and 52 'suboptimal' attempts, leaving 2,047 robot-policy attempts from 7 policies on 8 tasks, 20 Hz.
 - Attempt length gives the outcome away (failures run until stopped), so every model sees fixed early prefixes only.
 - The 'Push the Displayport cable' task has no successes: no per-task threshold or false-alarm rate there.
-- Lockbox: 2 whole policies, ['molmoact2', 'grootn1.7']. Rule, fixed before any model exists: rank the policies by success rate; among those with at least 15 successes and 15 failures, draw one at random from the weaker half and one from the stronger half (seed above). Opened once, on Dec 1.
+- Lockbox: 2 whole policies, ['molmoact2', 'grootn1.7']. Rule, fixed before any model exists: rank the policies by success rate; among those with at least 15 successes and 15 failures, draw one at random from the weaker half and one from the stronger half (seed above). Opened once, on Nov 30 (moved from Dec 1 by a dated note in the analysis plan).
 - Development: the other 5 policies; models are compared by leaving one policy out.
 
 | policy_type | attempts | successes | failures | success_rate | half | eligible | lockbox |

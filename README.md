@@ -59,8 +59,9 @@ monitor catches **48.9%** of failures at 5 s against the best rule's **33.5%**: 
 with more false alarms (11.7% against 6.5% of successes). Files: `reports/lockbox/RESULT.md` (all four lockbox
 experiments), `reports/lockbox/scores.csv` (every attempt's score), `reports/lockbox/OPENED.json` (the one opening),
 `experiments/analysis_plan.md` (written before any result). The acceptance condition (deployment bar, section 2) is
-**not** met: 33 false alarms per hour against 6 allowed, so the recommendation is a warning that an operator confirms,
-not an automatic abort (section 9).
+**not** met in the fast reference cell (300 attempts per hour): 33 false alarms per hour against 6 allowed. With its
+stricter threshold it is met in slower cells (about 45 to 180 attempts per hour with 10-20% failures, section 4). So
+the recommendation is a warning that an operator confirms, not an automatic abort (section 9).
 
 **3. A difficult case.** Two of the five development robots are where the monitor struggles: on Diffusion it raises 32%
 false alarms and on SmolVLA it catches only 28% of failures. Cause found, fix tested and the remaining gap measured in
@@ -194,8 +195,7 @@ point estimates):
   the ROC-AUC is 0.88 against 0.83 on Can with cheap sensors (+0.05), 0.88 against 0.85 with full sensors (+0.03), and
   0.81 against 0.73 on the real arm (+0.08); every gap is above zero (paired DeLong). The gap is largest at the earliest
   times (about +0.15 at 0.75 s on Can and 2 s on the real arm), when the model can tell which policy is running but
-  cannot yet see the failure. In an earlier exploration on the Lift task the gap was much larger (0.90-0.95 against
-  0.31-0.64).
+  cannot yet see the failure.
 - **Lockbox.** Simulator checkpoints 8 and 11 plus 20% of checkpoints 7, 9, 10 and 12, and 2 whole real-arm policies
   (molmoact2 and grootn1.7, drawn by a rule fixed before any model existed), were opened once, on Nov 30 (moved from
   Dec 1 by a dated note in the plan, agreed by the team), after the model, threshold and code were frozen and signed.
@@ -244,7 +244,7 @@ folds, and are not the headline numbers. Each figure is copied from the file nam
 | Within one policy vs a new one (E4) | Gain of GBT over the best rule in ROC-AUC, inside one policy against on an unseen policy, same attempts. Can: similar (cheap +0.036 vs +0.057, full +0.105 vs +0.129), so the monitor transfers between checkpoints. Real arm at 5 s: much larger within a policy (+0.239 vs +0.167, difference +0.072, CI +0.036 to +0.108), so a new policy costs about a third of ML's advantage, and the plan recommends retraining or re-tuning per policy | `reports/e4/RESULT.md` |
 | Is the warning early enough? (E16, with the stop time measured in the Task 08 run: median 1.9 s, 95th percentile 3.35 s) | Yes on the real arm. A failed attempt still runs 19-24 s after the 5 s check, so a 1.9 s stop leaves time: 99.8% of the failures the model catches can be stopped in time (upper bound: the attempt's end is used as the failure moment) | `reports/e16/RESULT.md` |
 | Fast enough for a 20 Hz loop? (E14) | Yes. Inside the Docker container the per-step round trip is 1.0 ms median and 3.0 ms at the 99th percentile; the step where the frozen real-arm model runs takes 3.3 ms median, 7.1 ms worst (target: under 10 ms). Called from Windows through Docker Desktop's port mapping each request takes about 44 ms whatever the model does, which is transport: run the caller next to the container (same Docker network, WSL or Linux) | `reports/e14/RESULT.md` |
-| Deployment bar (E18) | Not decided yet. At the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
+| Deployment bar (E18) | Decided by the lockbox (table above): fail in the reference cell, on false alarms. Before it, on development data: at the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
 
 | Real arm, unseen policies: detection vs false alarms | Deployment bar (E18) |
 |---|---|
@@ -266,12 +266,17 @@ trained ourselves (BC-RNN on RoboMimic Can; 200 attempts per setup, seeds 3003-3
 the arm holds still, returns home with a joint-space move and retries, at most twice.
 - *The loop works end to end.* 58,784 API calls, median 4.2 ms each; a stop and return home takes a median 1.9 s (95th
   percentile 3.35 s), the stop time used in E16 and in the cost model. A rerun on a second computer gave identical rows.
-- *A new robot needs some of its own data.* Our policy moves much more smoothly than the dataset's robots, so we
-  trained the monitor on 1,000 of its own attempts (an extra run, added after the plan): it then catches 60% of failures
-  at 2.25 s at 5% false alarms, against 20% for the best rule (`reports/closed_loop/RESULT.md`). The same lesson as E25
-  on the real arm.
-- *Video* (`reports/figures/sim_stop_and_retry.mp4`, 11 s): in a fresh attempt the gripper misses the can, the monitor
-  alarms at 2.25 s (risk 0.99), the arm returns home, and the retry places the can.
+- *A new robot needs some of its own data.* The frozen monitors, trained on the dataset's robots, raised no alarm on
+  our policy (0 of 23 failures), so they gave the same picks per hour as no monitor: our policy moves much more smoothly
+  than the dataset's robots (`reports/closed_loop/why_no_alarm.md`). Trained on 1,000 of our policy's own attempts (an
+  extra run, added after the plan), the monitor catches 60% of failures at 2.25 s at 5% false alarms (best rule: 20%)
+  and raises successful picks per hour from 163 to 252 (+90, CI +58 to +133). A simple 6.6 s timeout gives more still
+  (488), because in this simulated cell a failing attempt does no damage before it fires
+  (`reports/closed_loop/RESULT.md`). The same lesson as E25 on the real arm.
+- *Video* (`reports/figures/sim_stop_and_retry.mp4`, 11 s), an illustration: in a fresh attempt (seed 2004, not used
+  in training) the gripper misses the can; the retrained monitor's risk for that attempt at 2.25 s is 0.99, computed
+  from its first 2.25 s of readings, and the film replays the stop there; the arm returns home and the retry places
+  the can (`sim/record_loop_video.py`).
 
 ## 7. Error analysis and failure cases
 
@@ -289,12 +294,19 @@ the arm holds still, returns home with a joint-space move and retries, at most t
   failures), so its failures look like grasps. The rule R1, which reads the gripper position, catches 55% here.
 - **What does not fix it:** waiting longer (Diffusion's false alarms stay at 34-42% from 5 to 8 s), a separate threshold
   per robot (Diffusion's catch rate falls to 18%), or rescaling each robot's sensors (E20: ROC-AUC drops to 0.60-0.61).
-- **What fixes it (tested on held-out halves of each robot, 10 random splits):** adding some of the robot's own labelled
-  attempts to training. Diffusion goes from 19% to 63% of failures caught, SmolVLA from 31% to 67%, both far above the
-  rule (29% and 33%). A quarter of SmolVLA's attempts already gives most of the gain (31% to 60%): about 30 to 80
-  labelled attempts per robot here.
-- **When a person must act:** on a new robot, until some of its attempts are labelled, the operator compares the monitor
-  with the rule on its first attempts and uses whichever works better there (section 9).
+- **What fixes it: adding some of the robot's own labelled attempts to training**, tested with a frozen threshold (E25
+  part 3, `reports/e25/RESULT_part3.md`): each robot's attempts split 40% train / 30% calibration (sets the threshold
+  at 10% false alarms) / 30% test (used only to score), 10 splits. Diffusion goes from 21% to 48% of test failures
+  caught (false alarms 14% to 7%), SmolVLA from 33% to 63% (14% to 16%); the rule R1 gets 45% and 40% on the same
+  attempts. ACT and pi0 also gain (60% to 73%, 44% to 51%); pi0.5 does not (45% to 33%), so the gain is not
+  automatic and must be checked on each robot.
+- **What remains, and when a person must act:** even with its own data, the monitor still misses about half of
+  Diffusion's failures and a third of SmolVLA's, and on Diffusion it only matches the rule. So on a new robot the
+  operator confirms every alarm, the monitor and the rule are compared on that robot's own calibration attempts, and the
+  better one is used there (section 9).
+
+Simulator failure analysis (failure types, the blind label check of 30 watched clips, dropped cans):
+`reports/e15/RESULT.md`, `reports/e16/RESULT.md`.
 
 ## 8. Responsible ML
 
@@ -311,7 +323,8 @@ the arm holds still, returns home with a joint-space move and retries, at most t
    measured that way, and the lockbox adds two never-touched policies. Development data already shows the cost of this: a
    threshold set for 5% false alarms on the training policies gives 1% to 18% on a held-out simulator checkpoint, and 2%
    to 40% on a held-out real-arm policy (`diffusion`), even though the average lands near the target. So a deployed
-   monitor needs its threshold reset on a few successful attempts of each new policy before it is trusted.
+   monitor needs its threshold set on some of each new policy's own labelled attempts before it is trusted (ten
+   successes were not enough, E23; E25 part 3 used 30% of a policy's attempts).
    Imperfect sensors (E13): with camera noise, delay and lost frames at the realistic setting the monitor keeps all its
    detection (at least 90% everywhere in the sweep; 0.94-0.99 at 20 mm noise for A1 and full sensors), but always-on
    tracking raises false alarms from 7.2% to 9.7%, so faults cost alarms rather than catches (`reports/e13/RESULT.md`).
@@ -383,7 +396,7 @@ Known in advance; not to be used:
 - in cells much faster than the reference cell without retuning: the same false-alarm rate gives more false alarms per hour;
 - as a safety system: it predicts task failure, not collisions or harm to people;
 - on a new robot policy with the threshold tuned elsewhere: on development data, a held-out policy's false-alarm rate
-  ranged from 2% to 40% at a 10% target, so the threshold has to be reset on that policy's own successful attempts first.
+  ranged from 2% to 40% at a 10% target, so the threshold has to be set on that policy's own labelled attempts first (E25 part 3).
 
 Known limitations: the lockbox holds 34% of the real-arm attempts (2 whole policies of 7) and 47% of simulator checkpoints
 7 to 12, so development has only 5 real-arm policies and its intervals are wide (kept as built: it was frozen before any
@@ -516,6 +529,10 @@ From the project folder with the virtual environment active, in this order:
 | 9e. Closed loop (WSL or Linux) and dashboard | see `sim/STOP_AND_RETRY.md` (`python sim/stop_and_retry.py ... --seed 3003 --tag s3003_n200`); `streamlit run dashboard/app.py` with the API running | `reports/closed_loop/`; the dashboard page | about 2 h; seconds |
 | 9f. Reviewer cases (no data needed) and where the monitor stays useful | `python scripts/try_one_case.py --dropout`; `python scripts/operating_envelope.py` (`python scripts/make_reviewer_cases.py` rebuilt the cases, needs the data) | checks printed; `reports/lockbox/operating_envelope.md` | 1 min; seconds |
 | 10. Check that a fresh machine reproduces everything | `python scripts/check_reproduction.py` | `reports/reproduction/checklist.md` | 1 to 2 h |
+
+**Independent rerun (Dec 3):** a fresh clone of the reviewed commit, rerun from the raw data (steps 1, 3, 5b and 5c),
+reproduces the main development comparison exactly: every per-attempt score of GBT + gripper and of R1 at 5 s is
+identical, and so are 45.8% against 40.2% (`reports/reproduction/rerun_dec3.md`, `scripts/compare_rerun.py`).
 
 Add `--quick` to steps 4 and 7 for a few-minute smoke test. `python -m pytest -q` runs the unit and leakage tests.
 The frozen models are in `models/`, with their checksums in `configs/frozen_model.json`.

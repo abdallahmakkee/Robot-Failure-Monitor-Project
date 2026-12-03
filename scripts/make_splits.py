@@ -187,7 +187,7 @@ def data_card(can: pd.DataFrame, real: pd.DataFrame, picks: list[str], ptable: p
         "- Checkpoints 0 to 6 are excluded: 0 to 3 successes in 300 each, so they cannot teach the monitor anything and "
         "would make it look good just for spotting a robot that never lifts the can.",
         f"- Lockbox: whole checkpoints {CAN_LOCKBOX} (one weak, one strong robot) plus {CAN_HOLDOUT_SHARE:.0%} of each development "
-        "checkpoint, drawn within checkpoint and outcome. Opened once, on Dec 1.",
+        "checkpoint, drawn within checkpoint and outcome. Opened once, on Nov 30 (moved from Dec 1 by a dated note in the analysis plan).",
         "- Development: the remaining attempts of checkpoints 7, 9, 10, 12; models are compared by leaving one checkpoint out.\n",
         md(counts(can, ["split"])), "", md(counts(can[can.split != "excluded"], ["checkpoint", "split"])), "",
         "## Real arm: ArmNetBench v0.1 (SO-101)\n",
@@ -197,7 +197,7 @@ def data_card(can: pd.DataFrame, real: pd.DataFrame, picks: list[str], ptable: p
         "- The 'Push the Displayport cable' task has no successes: no per-task threshold or false-alarm rate there.",
         f"- Lockbox: 2 whole policies, {picks}. Rule, fixed before any model exists: rank the policies by success rate; among "
         f"those with at least {MIN_EACH} successes and {MIN_EACH} failures, draw one at random from the weaker half and one from "
-        "the stronger half (seed above). Opened once, on Dec 1.",
+        "the stronger half (seed above). Opened once, on Nov 30 (moved from Dec 1 by a dated note in the analysis plan).",
         "- Development: the other 5 policies; models are compared by leaving one policy out.\n",
         md(t), "", md(counts(real, ["split"])), "", md(counts(real, ["task", "split"])), "",
         "## Fold columns\n",
