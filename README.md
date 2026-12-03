@@ -59,8 +59,9 @@ monitor catches **48.9%** of failures at 5 s against the best rule's **33.5%**: 
 with more false alarms (11.7% against 6.5% of successes). Files: `reports/lockbox/RESULT.md` (all four lockbox
 experiments), `reports/lockbox/scores.csv` (every attempt's score), `reports/lockbox/OPENED.json` (the one opening),
 `experiments/analysis_plan.md` (written before any result). The acceptance condition (deployment bar, section 2) is
-**not** met: 33 false alarms per hour against 6 allowed, so the recommendation is a warning that an operator confirms,
-not an automatic abort (section 9).
+**not** met in the fast reference cell (300 attempts per hour): 33 false alarms per hour against 6 allowed. With its
+stricter threshold it is met in slower cells (about 45 to 180 attempts per hour with 10-20% failures, section 4). So
+the recommendation is a warning that an operator confirms, not an automatic abort (section 9).
 
 **3. A difficult case.** Two of the five development robots are where the monitor struggles: on Diffusion it raises 32%
 false alarms and on SmolVLA it catches only 28% of failures. Cause found, fix tested and the remaining gap measured in
@@ -266,10 +267,13 @@ trained ourselves (BC-RNN on RoboMimic Can; 200 attempts per setup, seeds 3003-3
 the arm holds still, returns home with a joint-space move and retries, at most twice.
 - *The loop works end to end.* 58,784 API calls, median 4.2 ms each; a stop and return home takes a median 1.9 s (95th
   percentile 3.35 s), the stop time used in E16 and in the cost model. A rerun on a second computer gave identical rows.
-- *A new robot needs some of its own data.* Our policy moves much more smoothly than the dataset's robots, so we
-  trained the monitor on 1,000 of its own attempts (an extra run, added after the plan): it then catches 60% of failures
-  at 2.25 s at 5% false alarms, against 20% for the best rule (`reports/closed_loop/RESULT.md`). The same lesson as E25
-  on the real arm.
+- *A new robot needs some of its own data.* The frozen monitors, trained on the dataset's robots, raised no alarm on
+  our policy (0 of 23 failures), so they gave the same picks per hour as no monitor: our policy moves much more smoothly
+  than the dataset's robots (`reports/closed_loop/why_no_alarm.md`). Trained on 1,000 of our policy's own attempts (an
+  extra run, added after the plan), the monitor catches 60% of failures at 2.25 s at 5% false alarms (best rule: 20%)
+  and raises successful picks per hour from 163 to 252 (+90, CI +58 to +133). A simple 6.6 s timeout gives more still
+  (488), because in this simulated cell a failing attempt does no damage before it fires
+  (`reports/closed_loop/RESULT.md`). The same lesson as E25 on the real arm.
 - *Video* (`reports/figures/sim_stop_and_retry.mp4`, 11 s): in a fresh attempt the gripper misses the can, the monitor
   alarms at 2.25 s (risk 0.99), the arm returns home, and the retry places the can.
 
@@ -295,6 +299,9 @@ the arm holds still, returns home with a joint-space move and retries, at most t
   labelled attempts per robot here.
 - **When a person must act:** on a new robot, until some of its attempts are labelled, the operator compares the monitor
   with the rule on its first attempts and uses whichever works better there (section 9).
+
+Simulator failure analysis (failure types, the blind label check of 30 watched clips, dropped cans):
+`reports/e15/RESULT.md`, `reports/e16/RESULT.md`.
 
 ## 8. Responsible ML
 
