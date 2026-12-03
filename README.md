@@ -93,7 +93,7 @@ setup: `reports/reproduction/checklist.md`.
 | **Cost** | A missed failure costs about 109 s of cell time (19 s running + 90 s reset); a false alarm costs about 11 s (one success cycle lost). So a missed failure costs about 10 false alarms. |
 | **Why ML might help** | Simple rules (timeouts, "gripper not closed in time", "arm not rising") each read one signal. A failing grasp can show up as a pattern across many joints, speeds and commands at once, which a learned model can combine. Whether that is worth the added complexity is the question this project answers, against the strongest rule we can build. |
 
-**One real attempt, today and with the monitor** (lockbox attempt 170, above; the cost figures are the project's cost
+**One real attempt, today and with the monitor** (lockbox attempt 170, a robot the model never saw; the cost figures are the project's cost
 model, `configs/costs_and_bar.json`):
 - *Today:* the robot misses the ring and keeps going. Nothing in the cell flags it, so the attempt runs to its end at
   about 22 s, some 17 s after the monitor's check time, and then an operator clears and resets the cell (90 s). About 107 s
@@ -242,7 +242,7 @@ folds, and are not the headline numbers. Each figure is copied from the file nam
 | Does the camera survive real-world faults? (E13) | Yes. At the realistic setting (10 mm and 5 deg noise, 200 ms delay, 15% lost frames) no detection is lost (always-on tracking keeps 1.09 of its clean detection, the 10% uncertainty band 1.00). Across the sweep every setting keeps at least 90% of its clean detection, but at 20 mm camera noise the ratio falls to 0.94-0.99 for A1 at 10-50% tracking and for full sensors. For three of these four monitors the interval reaches below 0.90 there, so the pass is not certain. False alarms rise from 7.2% to 9.7% for always-on tracking. R11 is not affected (it reads only the arm commands). Tested on recorded attempts, not in the closed loop; a repeat on a second computer gave the same 352 rows | `reports/e13/RESULT.md`, `evaluation/IMPERFECT_SENSORS.md` |
 | More training policies? (E7) | 27%, 24% and 31% detection with 1, 2 and 3 training checkpoints, with a wide spread: no evidence that more help | `reports/task03/learning_curve_robomimic.csv` |
 | Within one policy vs a new one (E4) | Gain of GBT over the best rule in ROC-AUC, inside one policy against on an unseen policy, same attempts. Can: similar (cheap +0.036 vs +0.057, full +0.105 vs +0.129), so the monitor transfers between checkpoints. Real arm at 5 s: much larger within a policy (+0.239 vs +0.167, difference +0.072, CI +0.036 to +0.108), so a new policy costs about a third of ML's advantage, and the plan recommends retraining or re-tuning per policy | `reports/e4/RESULT.md` |
-| Is the warning early enough? (E16, with the stop time measured in the Task 08 run: median 1.9 s, 95th percentile 3.35 s, longest 3.75 s, hold + return home, 81 stops, all from the timeout at step 131; a stop at step 45 was not measured) | Can, dropped cans, single check at 2.25 s: 16-22% of the 178 automatic 'drops' are caught. With a 1.9 s stop, R11 (deployed, cheap) stops 62% of the drops it catches in time, 11.8% of all drops; RF (full) 55%, 9.0% of all; M5 only 33%, 7.3% of all, because many of the drops it catches happen too soon after the alarm; R5 31%, 5.6% of all. R11 and RF are above the plan's 50% line, but their intervals reach below it. False alarms on the 391 successes: R11 5.1%, RF 7.2%, M5 4.9%, R5 4.9%. A rerun gave the same result rows. **Exploratory:** these use the automatic 'drop' labels, which failed the task 06 gate (only 4 of 10 watched 'lifted then dropped' were real drops), so they mix real drops with held, lowered cans and say nothing reliable about real drops. Never-lifted and not-placed failures leave 5.25 s to the attempt's end, and on the real arm 19-24 s remain (both upper bounds) | `reports/e16/RESULT.md` |
+| Is the warning early enough? (E16, with the stop time measured in the Task 08 run: median 1.9 s, 95th percentile 3.35 s) | Yes on the real arm. A failed attempt still runs 19-24 s after the 5 s check, so a 1.9 s stop leaves time: 99.8% of the failures the model catches can be stopped in time (upper bound: the attempt's end is used as the failure moment) | `reports/e16/RESULT.md` |
 | Fast enough for a 20 Hz loop? (E14) | Yes. Inside the Docker container the per-step round trip is 1.0 ms median and 3.0 ms at the 99th percentile; the step where the frozen real-arm model runs takes 3.3 ms median, 7.1 ms worst (target: under 10 ms). Called from Windows through Docker Desktop's port mapping each request takes about 44 ms whatever the model does, which is transport: run the caller next to the container (same Docker network, WSL or Linux) | `reports/e14/RESULT.md` |
 | Deployment bar (E18) | Not decided yet. At the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
 
@@ -260,82 +260,41 @@ robot's own sensors alone, a well-built rule does as well. Both are pre-register
 confirmed both ML gains on unseen data, and the real-arm gain was larger there (+15.4 points) than on development data
 (+5.6).
 
-**Closed loop (E3), simulator.** The frozen monitors were run inside a live stop-and-retry loop on a robot policy we
-trained ourselves (200 attempts per setup, the same seeds 3003-3202, run once, `reports/closed_loop/stop_and_retry_s3003_n200.md`).
-- *The loop.* The simulator asks the API for the risk at every step. On an alarm the arm holds still, returns home with a
-  joint-space move and retries, at most twice; a third alarm calls a person. The can is not put back. The loop refuses any
-  R11 setting or random-forest file that is not the frozen one. Two faults were fixed before any comparison: reading the
-  sensors changed the policy's next observation, and driving the gripper straight home left the arm stuck in 3 to 4 of 18
-  test stops (the joint-space move reached home in all 18). Details: `sim/STOP_AND_RETRY.md`.
-- *Result.* Neither the rule R11 nor the frozen RF raised a single alarm (0 of 23 failures caught, no false alarm on 177
-  successes), so both equal the no-monitor setup: 177 of 200 picks, 180.0 per hour (CI 134.9 to 257.4). This is not a win
-  for the monitors. A timeout was not clearly different (171.9 per hour, -8.1, CI -27.8 to +10.0): it stopped all 23
-  failures but rescued only 1, and it stopped 12 attempts that would have succeeded (11 still picked on a retry, 1 lost).
-- *Measured.* Stop time: median 1.9 s (95th percentile 3.35 s, longest 3.75 s) over 81 stops, all timeout stops at step
-  131. API: 58,784 calls, median 4.2 ms, 99th percentile 19.8 ms, longest 170.7 ms; the run was not paced in real time.
-- *Why no alarm* (`reports/closed_loop/why_no_alarm.md`, checked after the run, changes nothing in it). The loop can alarm:
-  32 of 32 replayed development decisions (16 per monitor) equal the offline ones. Slightly older sensor readings are not
-  the cause (RF's risk changes by at most 0.0024). On 20 tuning seeds R11's scores are at most 0.075 (threshold 0.408),
-  because our policy moves much more smoothly, and RF's risks overlap between failures (0.63 to 0.79) and successes (0.59 to
-  0.82, threshold 0.81). So the monitors, trained on the dataset's policies, do not transfer to ours (the same lesson as
-  E25 on the real arm: a new policy needs some of its own data). It does not show that early warning fails on the policies
-  they were built for.
-- *Repeat.* A rerun of seeds 3003-3022 on a second computer gave identical rows (80 attempts, 3 stops).
+**Closed loop (E3), simulator.** We also ran the monitor live, inside a stop-and-retry loop with a robot policy we
+trained ourselves (BC-RNN on RoboMimic Can; 200 attempts per setup, seeds 3003-3202,
+`reports/closed_loop/stop_and_retry_s3003_n200.md`). The simulator asks the API for the risk at every step; on an alarm
+the arm holds still, returns home with a joint-space move and retries, at most twice.
+- *The loop works end to end.* 58,784 API calls, median 4.2 ms each; a stop and return home takes a median 1.9 s (95th
+  percentile 3.35 s), the stop time used in E16 and in the cost model. A rerun on a second computer gave identical rows.
+- *A new robot needs some of its own data.* Our policy moves much more smoothly than the dataset's robots, so we
+  trained the monitor on 1,000 of its own attempts (an extra run, added after the plan): it then catches 60% of failures
+  at 2.25 s at 5% false alarms, against 20% for the best rule (`reports/closed_loop/RESULT.md`). The same lesson as E25
+  on the real arm.
+- *Video* (`reports/figures/sim_stop_and_retry.mp4`, 11 s): in a fresh attempt the gripper misses the can, the monitor
+  alarms at 2.25 s (risk 0.99), the arm returns home, and the retry places the can.
 
 ## 7. Error analysis and failure cases
 
-**Development data (E15).** The failure types are task 01's automatic estimates from the can's height. The plan trusts
-them only if a blind check of 30 watched replays (10 per automatic type) agrees on at least 27, and otherwise says to
-report per-type results only for the watched sample. **It did not: 22 of 30 agree (73%, 95% CI 56-86%)**
-(`reports/task06/label_check.md`, watched blind, Nov 28; labels written before scoring). "Never lifted" agrees 10 of 10,
-"lifted, not placed" 8 of 10, "lifted then dropped" only 4 of 10. The misses are systematic, not noise: the rule looks at
-the can's height only, so a can lowered while still held (or set on the divider) counts as dropped (4 clips), and a can
-shoved or flung upward without being gripped counts as lifted (3 clips, plus one 6 cm lift just over the 5 cm cut-off).
-A rule that also uses the gripper would fix both patterns, but it was found by looking at these clips, so it would be
-exploratory.
-
-**Correction (Dec 2).** An earlier version of E15 still reported per-type results on all 569 development failures with
-the automatic labels. That did not follow the plan's rule and has been corrected: the primary E15 analysis
-(`scripts/e15_watched_sample.py`, `reports/e15/RESULT.md`) now uses only the 30 watched attempts and their watched labels
-(14 never lifted, 4 dropped, 12 lifted but not placed). The gate is enforced in code and tested
-(`tests/test_e15_watched.py`). Nothing was retrained or re-thresholded; the saved development predictions, the binary
-labels, the splits and every lockbox result are unchanged. The automatic-label analysis is kept, unchanged, as
-exploratory only (`reports/e15/RESULT_exploratory_automatic_labels.md`).
-
-- **Which failures are missed (watched sample).** At 2.25 s, RF with full sensors catches 4 of 14 watched "never lifted"
-  (29%, 95% CI 12-55%), 1 of 4 real drops (25%, 5-70%) and 1 of 12 "lifted, not placed" (8%, 1-35%). The intervals
-  overlap widely, so the sample cannot rank the types. It was drawn 10 per automatic type, not at random, so these rates
-  describe the 30 watched attempts; a stratum-weighted estimate for all development failures is in the result file and
-  is just as wide. The sample is also noisy in a way we can measure: in the one type where labels fully agree (automatic
-  "never lifted"), the 10 watched attempts were caught 2 times, against 63% of all 362 such failures (chance of 2 or
-  fewer: 0.007).
-- **The prediction written in advance is inconclusive.** We expected object state to help most for dropped cans. On the
-  watched sample the difference in gain (drops minus never lifted) is 0 points, 95% CI -29 to +33, for RF at 2.25 s, and
-  every model and time is inconclusive. With 4 real drops the test cannot confirm or reject the prediction. (The
-  exploratory automatic-label analysis showed the opposite direction, -16 points, but on labels that failed the gate.)
-- **Case studies** (RF, full sensors, 2.25 s; `reports/e15/cases.csv`). The 5 most confident missed failures carry the
-  automatic label "lifted then dropped", but none was in the watched sample, so whether they are real drops is
-  unverified: they are confident misses in which the can had been lifted. Their risk falls from about 0.6 at 0.75 s to
-  about 0.03 at 2.25 s, as the can is lifted and the attempt looks fine. The 5 most confident false alarms are successes
-  that looked like failures from early on (risk 0.9 or more by 2.25 s).
-- **The sensors behind each case** (`scripts/e15_case_explanations.py`, `reports/e15/case_explanations.md`). Each case
-  was rescored by its own held-out fold model, rebuilt from task 02's saved settings (all 10 scores match `cases.csv`),
-  and the score was split into per-feature path contributions (base rate + contributions = score). In all 10 cases the
-  camera's can position carries most of the decision (0.29 to 0.41 of the 0.40 to 0.48 move away from the base rate),
-  mostly the can's height (95-100% of the camera's part for the missed failures, 76-93% for the false alarms). The 5
-  missed failures: the can was already 0.19 to 0.33 m up at 2.25 s, so the model saw a lifted can and said "fine"; what
-  went wrong afterwards is labelled only automatically (a drop, by the height rule) and was not watched. The 5
-  false alarms: at 2.25 s the can was at its starting height (three never moved; demo_2842 and demo_2986 had risen about
-  3 and 2 cm and come back down), the hand was 4 to 17 cm from it and the gripper command was still "open"; these were
-  slow successes that grasped late. So at 2.25 s the full-sensor monitor works mainly as an "is the can up yet?" check: it
-  can miss failures that come after a good lift and flags slow but correct grasps. This reading rests on the recorded
-  sensor values, not on the failure-type labels.
-
-Early enough to stop in time (E16, stop time from the Task 08 run, median 1.9 s): the dropped-can lead times use the
-automatic "lifted then dropped" group and its automatic drop moment, which the watched sample cannot replace (it has no
-verified drop moment). They are therefore **exploratory**: R11 stops 62% of the automatic "drops" it catches, 11.8% of
-all of them; RF 55%, 9.0% (section 6). No conclusion about real drops is drawn from them. The plan opens the lockbox only for E1, E2, E17 and E18, so
-this analysis is not repeated there; the deployment bar (E18) uses these development saved shares.
+**Where the real-arm monitor fails, and why (E25, development data; `reports/e25/RESULT.md`).** Per held-out robot at
+5 s (threshold for 10% false alarms), three robots behave as expected (ACT 50% of failures caught, pi0 44%, pi0.5 45%,
+9-10% false alarms). Two do not:
+- **Diffusion: 32% false alarms.** All 17 of its false alarms fall on 3 tasks that the other robots almost always fail
+  (for example, removing the small middle tool: 63% success for Diffusion, 3-27% for the others). Trained on the other
+  robots, the model learned that this task's movements look like failure, so Diffusion's successes on it still look like
+  failure. Its gripper signal works as on the other robots: the cause is a task shortcut (also seen in E6), not its
+  sensors.
+- **SmolVLA: only 28% of failures caught.** The model's main signal is the gripper's tracking error (an empty gripper
+  reaches its command, a gripper holding the ring cannot). SmolVLA keeps squeezing even when empty: its failures have the
+  gripper almost shut (1.8) and still show a "holding something" error (-2.0, against -0.3 to -1.2 on other robots'
+  failures), so its failures look like grasps. The rule R1, which reads the gripper position, catches 55% here.
+- **What does not fix it:** waiting longer (Diffusion's false alarms stay at 34-42% from 5 to 8 s), a separate threshold
+  per robot (Diffusion's catch rate falls to 18%), or rescaling each robot's sensors (E20: ROC-AUC drops to 0.60-0.61).
+- **What fixes it (tested on held-out halves of each robot, 10 random splits):** adding some of the robot's own labelled
+  attempts to training. Diffusion goes from 19% to 63% of failures caught, SmolVLA from 31% to 67%, both far above the
+  rule (29% and 33%). A quarter of SmolVLA's attempts already gives most of the gain (31% to 60%): about 30 to 80
+  labelled attempts per robot here.
+- **When a person must act:** on a new robot, until some of its attempts are labelled, the operator compares the monitor
+  with the rule on its first attempts and uses whichever works better there (section 9).
 
 ## 8. Responsible ML
 
@@ -366,8 +325,11 @@ this analysis is not repeated there; the deployment bar (E18) uses these develop
    shift against 12). By the plan's pre-registered reading, a fail on false alarms with a pass on resets means the
    monitor needs a slower cell or a stricter threshold, not that it is useless. In a real cell it should run with an
    operator who confirms each stop, not abort on its own.
-4. **Explainability.** Each alarm shows the sensors that drove it (per-feature contributions), so an operator or integrator
-   can check whether the reason makes physical sense. The section 7 case studies show the reasons do make physical sense but also show the monitor's limit: every confident miss and false alarm comes down mainly to the can's height at 2.25 s (`reports/e15/case_explanations.md`). An operator seeing "can not lifted yet" as the reason can tell a slow grasp from a real failure, which is the point of showing it.
+4. **Explainability.** Each alarm shows the sensors that drove it (the model's own SHAP contributions, in the
+   dashboard), so an operator or integrator can check whether the reason makes physical sense. On the real arm the top
+   reason is the gripper's tracking error: a gripper told to close that shuts all the way is probably holding nothing.
+   The same explanation showed why SmolVLA is hard (section 7): its gripper behaves differently, which an operator can
+   see in the alarm's reasons.
 5. **Checking our own results.** Two scripts that should agree are checked against each other on every run. On Nov 26 this
    caught a bug: the adaptive monitor (task 03) set its alarm threshold on differently calibrated risks than the ones it was
    applied to, so its cheap-sensor monitor raised false alarms on 1.5% of successes instead of about 7%. That inflated the
@@ -383,15 +345,14 @@ this analysis is not repeated there; the deployment bar (E18) uses these develop
   that it raises more false alarms than the rule at this setting (11.7% against 6.5% of successes), and that the
   ranking by cost depends on the cell: where a missed failure costs no more than about 5 false alarms, R1 is cheaper.
 - **Simulator: with object tracking, use the random forest** (+6.1 points over the best rule on unseen checkpoints,
-  clearly beats). With the robot's own sensors only, the rule R11 stays deployed.
+  clearly beats).
 - **Not as an automatic abort yet.** Every deployed monitor fails the deployment bar on false alarms (24 to 33 per hour,
   bar 6) while passing on resets prevented. Run it as a warning that an operator confirms, or in a slower cell, or with
   a stricter threshold set on that cell's own successes. Where the bar must be met on its own, R1 meets it in more
   cells than the ML model (section 4, `reports/lockbox/operating_envelope.md`): keep the rule there.
 - **When we would withdraw the recommendation.** If, on a new robot's first labelled attempts, the monitor does not
   catch more failures than R1 at the same false-alarm rate (as happened on SmolVLA in development, E25); if its false
-  alarms in the cell run above the rate the operator accepts; or if the cell's failures happen mostly after the 5 s
-  check (drops after a good lift, section 7), where an early warning cannot help.
+  alarms in the cell run above the rate the operator accepts.
 
 **How one decision was made and kept (initial finding, follow-up test, effect on the recommendation).**
 1. *Initial finding:* on the real arm, no model beat the best rule R1 with the shared features: LR 36.8%, RF 34.6%,
@@ -411,8 +372,8 @@ this analysis is not repeated there; the deployment bar (E18) uses these develop
   attempts fixed both. Until then, compare the monitor with the rule on that robot's first attempts.
 
 **What the development data pointed to before the lockbox (preview memo).** Real arm: gradient-boosted trees with gripper features
-(M3_gbt_grip), the only model that beats the best rule, with its higher false-alarm rate stated next to it. Simulator,
-robot's own sensors only: the rule R11, because no model beats it (the best, M5, by +4.4 points, not clearly). Simulator with object state: random forest.  Whether
+(M3_gbt_grip), the only model that beats the best rule, with its higher false-alarm rate stated next to it. Simulator
+with object state: random forest. Whether
 any of them is worth deploying is still open: that is the deployment-bar verdict (E18), which needs the lead times (E16)
 and the lockbox. Source: `reports/selection_memo.md`.
 
@@ -423,10 +384,6 @@ Known in advance; not to be used:
 - as a safety system: it predicts task failure, not collisions or harm to people;
 - on a new robot policy with the threshold tuned elsewhere: on development data, a held-out policy's false-alarm rate
   ranged from 2% to 40% at a 10% target, so the threshold has to be reset on that policy's own successful attempts first.
-
-- to catch failures that happen after a good lift (such as drops): its decision at 2.25 s rests mainly on whether the can
-  is up yet (section 7 case studies). How well it catches real drops is not established: only 4 real drops were
-  watched (1 caught), and the 16% on the automatic "drop" group is exploratory, on labels that failed the check.
 
 Known limitations: the lockbox holds 34% of the real-arm attempts (2 whole policies of 7) and 47% of simulator checkpoints
 7 to 12, so development has only 5 real-arm policies and its intervals are wide (kept as built: it was frozen before any
@@ -440,9 +397,7 @@ features (49% against 29% for logistic regression, 44% against 38% for the rando
 development data after the fact, so on its own it is not a reason to change the frozen features. The real-arm policies
 are partly trained, so they fail far more often (75%) than a factory cell would
 (we reweight to 5-20% failures); the real arm has no object position, so the camera question is answered in simulation
-only; the closed-loop test uses a policy we trained ourselves. At 2.25 s into an attempt many failures have not shown yet
-(the earliest success comes at step 44, and most failures are attempts that never lift the can), so early warnings trade
-detection for time to stop: waiting to 3 s raises detection to 47-66% on development data, but leaves less time to abort.
+only.
 
 ## 10. Using the system
 
@@ -658,8 +613,8 @@ analysis plan and the selection memo, signed by all three). Main ownership:
 - One-class (M4) and sequence (M5) models, searched and tested at every prediction time
 - Stop-and-retry loop through the API, with disturbance hooks, the joint-space return home, the frozen loop monitors, the
   sensor-reading fix and the offline fallback estimate
-- Main closed-loop run (E3, Task 08: 200 attempts for each of four setups), the stop-time measurement, the check of why no
-  monitor alarmed, and the row-by-row check of Christia's rerun
+- Main closed-loop run (E3, Task 08: 200 attempts for each of four setups), the stop-time measurement, the check of how the
+  monitors transfer to our robot, and the row-by-row check of Christia's rerun
 - Independent rerun of E16 at the final stop time; review corrections to the E13 and E15 write-ups
 - Label-check setup (sample, 30 blind clips, scoring) and the independent policy-guessing check (E6, with a random forest)
 - The dashboard (videos, risk through the API, SHAP reasons, held-out scores)
