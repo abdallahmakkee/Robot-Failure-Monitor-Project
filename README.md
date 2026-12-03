@@ -273,10 +273,14 @@ the arm holds still, returns home with a joint-space move and retries, at most t
   and raises successful picks per hour from 163 to 252 (+90, CI +58 to +133). A simple 6.6 s timeout gives more still
   (488), because in this simulated cell a failing attempt does no damage before it fires
   (`reports/closed_loop/RESULT.md`). The same lesson as E25 on the real arm.
-- *Video* (`reports/figures/sim_stop_and_retry.mp4`, 11 s), an illustration: in a fresh attempt (seed 2004, not used
-  in training) the gripper misses the can; the retrained monitor's risk for that attempt at 2.25 s is 0.99, computed
-  from its first 2.25 s of readings, and the film replays the stop there; the arm returns home and the retry places
-  the can (`sim/record_loop_video.py`).
+- *Video* ([`reports/figures/sim_stop_and_retry.mp4`](reports/figures/sim_stop_and_retry.mp4), 11 s, shown below),
+  an illustration: in a fresh attempt (seed 2004, not used in training) the gripper misses the can; the retrained
+  monitor's risk for that attempt at 2.25 s is 0.99, computed from its first 2.25 s of readings, and the film replays
+  the stop there; the arm returns home and the retry places the can (`sim/record_loop_video.py`). The retrained
+  monitors are committed (`experiments/results/closed_loop/monitors.joblib`), so the video can be filmed again without
+  retraining.
+
+![Simulator, stop and retry: the gripper misses the can, the retrained monitor alarms at 2.25 s, the arm returns home and the retry places the can](reports/figures/sim_stop_and_retry.gif)
 
 ## 7. Error analysis and failure cases
 
@@ -566,8 +570,9 @@ The frozen models are in `models/`, with their checksums in `configs/frozen_mode
 | Role | The only data with object position: is tracking worth its cost? | The headline real-life result |
 | Source | `amandlek/robomimic` on Hugging Face (recorded in a simulator by its authors) | `armnet/armnetbench_v01_lerobot_so101` on Hugging Face |
 
-No new simulator data is used for training or offline testing; the live simulator only runs the frozen monitor in the
-closed-loop stop-and-retry test. Cleaning steps with counts: `reports/eda/cleaning_log.csv`; quality checks:
+No new simulator data is used for the main results. The one exception is the extra closed-loop run (section 6): our
+own robot policy (BC-RNN, trained on RoboMimic's Can human demonstrations, `v1.5/can/ph/low_dim_v15.hdf5`) is run in
+the simulator, and the monitor is retrained on 1,000 of its attempts. Cleaning steps with counts: `reports/eda/cleaning_log.csv`; quality checks:
 `reports/eda/quality_checks.csv`.
 
 ## 15. Who did what
