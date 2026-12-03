@@ -195,8 +195,7 @@ point estimates):
   the ROC-AUC is 0.88 against 0.83 on Can with cheap sensors (+0.05), 0.88 against 0.85 with full sensors (+0.03), and
   0.81 against 0.73 on the real arm (+0.08); every gap is above zero (paired DeLong). The gap is largest at the earliest
   times (about +0.15 at 0.75 s on Can and 2 s on the real arm), when the model can tell which policy is running but
-  cannot yet see the failure. In an earlier exploration on the Lift task the gap was much larger (0.90-0.95 against
-  0.31-0.64).
+  cannot yet see the failure.
 - **Lockbox.** Simulator checkpoints 8 and 11 plus 20% of checkpoints 7, 9, 10 and 12, and 2 whole real-arm policies
   (molmoact2 and grootn1.7, drawn by a rule fixed before any model existed), were opened once, on Nov 30 (moved from
   Dec 1 by a dated note in the plan, agreed by the team), after the model, threshold and code were frozen and signed.
@@ -245,7 +244,7 @@ folds, and are not the headline numbers. Each figure is copied from the file nam
 | Within one policy vs a new one (E4) | Gain of GBT over the best rule in ROC-AUC, inside one policy against on an unseen policy, same attempts. Can: similar (cheap +0.036 vs +0.057, full +0.105 vs +0.129), so the monitor transfers between checkpoints. Real arm at 5 s: much larger within a policy (+0.239 vs +0.167, difference +0.072, CI +0.036 to +0.108), so a new policy costs about a third of ML's advantage, and the plan recommends retraining or re-tuning per policy | `reports/e4/RESULT.md` |
 | Is the warning early enough? (E16, with the stop time measured in the Task 08 run: median 1.9 s, 95th percentile 3.35 s) | Yes on the real arm. A failed attempt still runs 19-24 s after the 5 s check, so a 1.9 s stop leaves time: 99.8% of the failures the model catches can be stopped in time (upper bound: the attempt's end is used as the failure moment) | `reports/e16/RESULT.md` |
 | Fast enough for a 20 Hz loop? (E14) | Yes. Inside the Docker container the per-step round trip is 1.0 ms median and 3.0 ms at the 99th percentile; the step where the frozen real-arm model runs takes 3.3 ms median, 7.1 ms worst (target: under 10 ms). Called from Windows through Docker Desktop's port mapping each request takes about 44 ms whatever the model does, which is transport: run the caller next to the container (same Docker network, WSL or Linux) | `reports/e14/RESULT.md` |
-| Deployment bar (E18) | Not decided yet. At the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
+| Deployment bar (E18) | Decided by the lockbox (table above): fail in the reference cell, on false alarms. Before it, on development data: at the operating points false alarms run at 25 to 38 per hour on the real arm (bar: 6). At the bar's own rate (2.1% of successes, 6 per hour) the bar needs at least 10% of failures caught and stopped in time (12 resets per 8-hour shift at 5% failures). Some models catch more than that on development data (real-arm LR 15.7% at 5 s), but whether the warnings come early enough to stop (E16) is not measured yet. The verdict comes from the lockbox | `reports/task02/combined_*.md`, `configs/costs_and_bar.json` |
 
 | Real arm, unseen policies: detection vs false alarms | Deployment bar (E18) |
 |---|---|
@@ -274,8 +273,10 @@ the arm holds still, returns home with a joint-space move and retries, at most t
   and raises successful picks per hour from 163 to 252 (+90, CI +58 to +133). A simple 6.6 s timeout gives more still
   (488), because in this simulated cell a failing attempt does no damage before it fires
   (`reports/closed_loop/RESULT.md`). The same lesson as E25 on the real arm.
-- *Video* (`reports/figures/sim_stop_and_retry.mp4`, 11 s): in a fresh attempt the gripper misses the can, the monitor
-  alarms at 2.25 s (risk 0.99), the arm returns home, and the retry places the can.
+- *Video* (`reports/figures/sim_stop_and_retry.mp4`, 11 s), an illustration: in a fresh attempt (seed 2004, not used
+  in training) the gripper misses the can; the retrained monitor's risk for that attempt at 2.25 s is 0.99, computed
+  from its first 2.25 s of readings, and the film replays the stop there; the arm returns home and the retry places
+  the can (`sim/record_loop_video.py`).
 
 ## 7. Error analysis and failure cases
 
