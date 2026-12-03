@@ -162,9 +162,12 @@ What it shows:
   be checked on each robot.
 - **When a person must act:** on a new robot, an operator confirms each alarm, and the monitor is compared with the rule
   on that robot's own calibration attempts before either is trusted.
-- **Why pi0.5 gets worse (our reading, not tested separately):** its ranking of attempts does not change (mean ROC-AUC
-  over the 10 test parts 0.79 with the other 4 robots only, 0.77 with 40% of its own attempts; `auc` column of
-  `held_out_threshold.csv`). Failures caught (45% to 33%) and false alarms (8% to 6%) both fall, so the threshold moved
-  up. It is set from about 34 successes per split, so the top 3 or 4 decide it, and failures caught vary from 5 to 18
-  of 37 across splits. pi0.5 already transferred well when unseen (close to pi0, which is in training), so its own
-  data adds little new and the threshold noise dominates. Diffusion and SmolVLA differ: their ranking improves.
+- **Why pi0.5 gets worse: not established (hypothesis only, corrected Dec 4).** What is measured: its ranking of
+  attempts does not change (mean ROC-AUC over the 10 test parts 0.79 with the other 4 robots only, 0.77 with 40% of
+  its own attempts; `auc` column of `held_out_threshold.csv`), while failures caught (45% to 33%) and false alarms
+  (8% to 6%) both fall, so the test parts land at a stricter operating point than the 10% target. An earlier version
+  said the threshold "moved up"; that was wrong: the mean saved threshold falls slightly (0.722 to 0.697), and
+  thresholds of two different fitted models are not comparable anyway. One possible reason, not tested: the threshold
+  is set from about 34 calibration successes per split (failures caught vary from 5 to 18 of 37 across splits).
+  pi0.5 already transferred well when unseen, so its own data had little to add. Diffusion and SmolVLA differ: their
+  ranking improves (ROC-AUC 0.70 to 0.85 and 0.74 to 0.86).

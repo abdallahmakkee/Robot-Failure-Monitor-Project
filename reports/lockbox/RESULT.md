@@ -86,3 +86,7 @@ Saved shares: E16 M3_gbt_grip, all failures, abort 1.9 s: 0.998 (upper bound); E
 
 ![E18](e18_bar.png)
 
+## Checksum convention (added Dec 4)
+`OPENED.json`'s `results_sha256` is the SHA-256 of `results.json` as written at the opening on Windows, with CRLF line
+endings (`591a95cd...`). Git stores the file with LF line endings, whose SHA-256 is `76691a8e...`. To check it from a
+clone, hash the file with its line endings converted to CRLF; the content is otherwise identical.
