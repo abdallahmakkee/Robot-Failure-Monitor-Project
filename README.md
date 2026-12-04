@@ -104,6 +104,10 @@ model, `configs/costs_and_bar.json`):
   suggested stop-and-retry. Stopping takes about 1.9 s (measured in the stop-and-retry runs), so most of those 107 s
   are saved if the retry succeeds. The price is false alarms: in 700 unseen attempts, 11.7% of successes were also
   flagged, about 11 s lost each.
+- *A success, same robot and same task* (lockbox attempt 165): the robot places the ring and finishes at 9.6 s. At 5 s
+  the API returns risk 0.43, below the 0.598 threshold, so there is no alarm and the robot is left alone; R1 does not
+  alarm either. Not every success goes this way: attempt 171 (same robot) succeeded but scored 0.645, a false alarm
+  that would cost about 11 s if the operator stopped it (all 8 cases in the table above).
 - *How often it matters:* in the reference cell (300 attempts per hour, 5% failures) that is 15 failed attempts and
   about 27 minutes of lost cell time per hour without a monitor (15 x 109 s).
 
