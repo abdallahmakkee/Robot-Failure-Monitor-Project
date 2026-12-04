@@ -48,6 +48,10 @@ the first attempt of each outcome), so they include the model's mistakes. Expect
 | molmoact2 (107) | succeeded | 0.531 | no alarm | no alarm |
 | molmoact2 (1051) | succeeded | 0.605 | false alarm | no alarm |
 
+The table shows one attempt of each kind per policy, so it does not show how often each happens. Over all 700 lockbox
+attempts: 267 failures caught and 136 successes left alone (58% of decisions correct), 279 failures missed, and 18 false
+alarms (`reports/lockbox/scores.csv`).
+
 `--dropout` repeats each attempt with one joint reading lost at 2.5 s (a dropped sensor message): the API refuses that
 step with HTTP 422 naming the bad reading, stores nothing, and the controller resends its last good reading. Every
 attempt still gets its check at 5 s, the risk moves by at most 0.015 and no alarm decision changes. The same
@@ -60,9 +64,18 @@ with more false alarms (11.7% against 6.5% of successes). Files: `reports/lockbo
 experiments), `reports/lockbox/scores.csv` (every attempt's score), `reports/lockbox/OPENED.json` (the one opening),
 `experiments/analysis_plan.md` (written before any result). The acceptance condition (deployment bar, section 2) is
 **not** met in the fast reference cell (300 attempts per hour): 33 false alarms per hour against 6 allowed. With its
-stricter threshold it is met in slower cells (about 45 to 180 attempts per hour with 10-20% failures, section 4), on
-point estimates from the cell model, so this is provisional until checked in the actual cell. So
+stricter threshold (24.7% caught, 3.2% false alarms) it is met in slower cells (90 to 180 attempts per hour with 10%
+failures, 45 to 180 with 20%; section 4), on point estimates from the cell model, so this is provisional until checked
+in the actual cell. At that threshold R1 catches 22.5% and meets the bar in the same cells. So
 the recommendation is a warning that an operator confirms, not an automatic abort (section 9).
+
+**What an integrator can decide.** On two unseen robot policies, ML catches 48.9% of failures versus R1's 33.5%, with
+more false alarms: 11.7% versus 6.5%. For an illustrative cell running 60 attempts/hour with 20% failures, our cost
+model estimates about 77 versus 54 net minutes saved per eight-hour shift. These are projections; uncertainty crosses
+the acceptable alarm limit. Evaluate ML as an operator-confirmed warning after local validation, retain R1 where its
+lower alarm burden is preferable, and compare against a timeout where failures remain harmless. For a new policy,
+separate training, threshold calibration, and testing before choosing a monitor (`reports/lockbox/operating_envelope.md`,
+`reports/e25/RESULT_part3.md`).
 
 **3. A difficult case.** Two of the five development robots are where the monitor struggles: on Diffusion it raises 32%
 false alarms and on SmolVLA it catches only 28% of failures. Cause found, fix tested and the remaining gap measured in
@@ -104,6 +117,10 @@ model, `configs/costs_and_bar.json`):
   suggested stop-and-retry. Stopping takes about 1.9 s (measured in the stop-and-retry runs), so most of those 107 s
   are saved if the retry succeeds. The price is false alarms: in 700 unseen attempts, 11.7% of successes were also
   flagged, about 11 s lost each.
+- *A success, same robot and same task* (lockbox attempt 165): the robot places the ring and finishes at 9.6 s. At 5 s
+  the API returns risk 0.43, below the 0.598 threshold, so there is no alarm and the robot is left alone; R1 does not
+  alarm either. Not every success goes this way: attempt 171 (same robot) succeeded but scored 0.645, a false alarm
+  that would cost about 11 s if the operator stopped it (all 8 cases in the table above).
 - *How often it matters:* in the reference cell (300 attempts per hour, 5% failures) that is 15 failed attempts and
   about 27 minutes of lost cell time per hour without a monitor (15 x 109 s).
 
